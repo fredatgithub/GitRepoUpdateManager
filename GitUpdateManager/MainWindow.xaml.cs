@@ -24,7 +24,6 @@ namespace GitUpdateManager
       InitializeComponent();
       Title = Title + " - v" + typeof(MainWindow).Assembly.GetName().Version;
       RepositoriesGrid.ItemsSource = _repositories;
-      Loaded += MainWindowLoaded;
       Closing += MainWindowClosing;
 
       try
@@ -76,14 +75,6 @@ namespace GitUpdateManager
       foreach (RepositoryItem repository in _repositories)
       {
         repository.UpdateLocalPath(RepositoryPathBox.Text);
-      }
-    }
-
-    private async void MainWindowLoaded(object sender, RoutedEventArgs e)
-    {
-      if (!String.IsNullOrEmpty(_token))
-      {
-        await RefreshRepositoriesAsync();
       }
     }
 
