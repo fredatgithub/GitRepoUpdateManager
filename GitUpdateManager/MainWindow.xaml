@@ -75,10 +75,21 @@
                                                 IsHitTestVisible="False"
                                                 Visibility="Collapsed"
                                                 ToolTip="Dépôt Git local absent." />
+                                            <TextBlock x:Name="SuccessfulUpdateMark" Text="✓"
+                                                Foreground="Green" FontWeight="Bold"
+                                                FontSize="16" HorizontalAlignment="Center"
+                                                VerticalAlignment="Center"
+                                                IsHitTestVisible="False"
+                                                Visibility="Collapsed"
+                                                ToolTip="Dernière mise à jour réussie." />
                                         </Grid>
                                         <DataTemplate.Triggers>
                                             <DataTrigger Binding="{Binding CanUpdate}" Value="False">
                                                 <Setter TargetName="MissingRepositoryMark"
+                                                    Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding UpdateSucceeded}" Value="True">
+                                                <Setter TargetName="SuccessfulUpdateMark"
                                                     Property="Visibility" Value="Visible" />
                                             </DataTrigger>
                                         </DataTemplate.Triggers>

@@ -10,6 +10,7 @@ namespace GitUpdateManager
   {
     private bool _updateSelected;
     private bool _cloneSelected;
+    private bool _updateSucceeded;
     private bool _canUpdate;
     private bool _canClone;
 
@@ -76,6 +77,24 @@ namespace GitUpdateManager
         {
           _updateSelected = value;
           OnPropertyChanged();
+          if (!value)
+          {
+            UpdateSucceeded = false;
+          }
+        }
+      }
+    }
+
+    [DataMember]
+    public bool UpdateSucceeded
+    {
+      get { return _updateSucceeded; }
+      set
+      {
+        if (_updateSucceeded != value)
+        {
+          _updateSucceeded = value;
+          OnPropertyChanged();
         }
       }
     }
@@ -137,6 +156,10 @@ namespace GitUpdateManager
       if (!CanUpdate && UpdateSelected)
       {
         UpdateSelected = false;
+      }
+      if (!CanUpdate)
+      {
+        UpdateSucceeded = false;
       }
     }
 

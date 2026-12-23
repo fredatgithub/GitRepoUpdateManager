@@ -229,10 +229,8 @@ namespace GitUpdateManager
 
     private void ResetTokenTestStatus()
     {
-      TestTokenButton.ClearValue(
-        System.Windows.Controls.Control.BackgroundProperty);
-      TestTokenButton.ClearValue(
-        System.Windows.Controls.Control.ForegroundProperty);
+      TestTokenButton.ClearValue(System.Windows.Controls.Control.BackgroundProperty);
+      TestTokenButton.ClearValue(System.Windows.Controls.Control.ForegroundProperty);
     }
 
     private async void RefreshRepositoriesClick(object sender, RoutedEventArgs e)
@@ -274,6 +272,7 @@ namespace GitUpdateManager
               {
                 repository.UpdateSelected = previous.UpdateSelected;
                 repository.CloneSelected = previous.CloneSelected;
+                repository.UpdateSucceeded = previous.UpdateSucceeded;
               }
             }
 
@@ -381,6 +380,14 @@ namespace GitUpdateManager
       List<string> failures = new List<string>();
       int completed = 0;
 
+      if (!clone)
+      {
+        foreach (RepositoryItem repository in selected)
+        {
+          repository.UpdateSucceeded = false;
+        }
+      }
+
       await RunWithWaitingAsync(
         clone ? "Clonage des dépôts sélectionnés…" :
           "Mise à jour des dépôts sélectionnés…",
@@ -419,6 +426,7 @@ namespace GitUpdateManager
                 }
 
                 await RunGitAsync("pull --ff-only", destination, _token);
+                repository.UpdateSucceeded = true;
               }
               completed++;
             }
