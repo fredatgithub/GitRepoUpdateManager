@@ -24,6 +24,20 @@ namespace GitUpdateManager
       _httpClient.DefaultRequestHeaders.Add("X-GitHub-Api-Version", "2022-11-28");
     }
 
+    public async Task TestTokenAsync()
+    {
+      using (HttpResponseMessage response = await _httpClient.GetAsync("user"))
+      {
+        if (!response.IsSuccessStatusCode)
+        {
+          string content = await response.Content.ReadAsStringAsync();
+          throw new InvalidOperationException(
+            "GitHub a répondu " + (int)response.StatusCode + " (" +
+            response.ReasonPhrase + "). " + content);
+        }
+      }
+    }
+
     public async Task<List<RepositoryItem>> GetRepositoriesAsync()
     {
       List<RepositoryItem> repositories = new List<RepositoryItem>();

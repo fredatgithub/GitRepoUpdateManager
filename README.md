@@ -4,7 +4,7 @@ Application WPF permettant de gérer les dépôts GitHub accessibles avec un jet
 
 ## Utilisation
 
-1. Dans l’onglet **GitHub**, saisissez un jeton d’accès personnel et cliquez sur **Enregistrer le jeton et charger les dépôts**. Le jeton doit autoriser la lecture des dépôts que vous souhaitez gérer.
+1. Dans l’onglet **GitHub**, saisissez un jeton d’accès personnel. Cliquez sur **Enregistrer et tester le jeton** pour le chiffrer et vérifier son accès à GitHub ; le bouton devient vert si le test réussit. Cliquez ensuite sur **Charger les dépôts**. Le jeton doit autoriser la lecture des dépôts que vous souhaitez gérer.
 2. Dans l’onglet **Dépôts**, choisissez le dossier racine. Les dépôts sont rangés dans un sous-dossier par propriétaire, puis par nom.
 3. Cochez les dépôts dans **À cloner** ou **À mettre à jour**, puis lancez l’action correspondante. Git doit être installé et accessible dans le `PATH`.
 

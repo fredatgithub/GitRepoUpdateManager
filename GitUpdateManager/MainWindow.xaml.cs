@@ -8,6 +8,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Media;
 
 namespace GitUpdateManager
 {
@@ -159,7 +160,7 @@ namespace GitUpdateManager
       return !Double.IsNaN(value) && !Double.IsInfinity(value);
     }
 
-    private async void SaveTokenAndLoadClick(object sender, RoutedEventArgs e)
+    private async void SaveTokenAndTestClick(object sender, RoutedEventArgs e)
     {
       string token = TokenBox.Password.Trim();
       if (String.IsNullOrWhiteSpace(token))
@@ -170,6 +171,7 @@ namespace GitUpdateManager
         return;
       }
 
+      ResetTokenTestStatus();
       try
       {
         RepositorySettingsStore.SaveToken(token);
@@ -186,7 +188,46 @@ namespace GitUpdateManager
         return;
       }
 
-      await RefreshRepositoriesAsync();
+      try
+      {
+        await RunWithWaitingAsync(
+          "Vérification du jeton GitHub…",
+          async delegate
+          {
+            using (GitHubRepositoryClient client =
+              new GitHubRepositoryClient(token))
+            {
+              await client.TestTokenAsync();
+            }
+          });
+        TestTokenButton.Background = Brushes.ForestGreen;
+        TestTokenButton.Foreground = Brushes.White;
+        StatusText.Text = "Le jeton est valide et a été enregistré.";
+      }
+      catch (Exception exception)
+      {
+        StatusText.Text = "La vérification du jeton a échoué.";
+        MessageBox.Show(
+          this,
+          "Le jeton n’a pas pu être validé : " + exception.Message,
+          "Jeton invalide",
+          MessageBoxButton.OK,
+          MessageBoxImage.Error);
+      }
+    }
+
+    private void TokenChanged(object sender, RoutedEventArgs e)
+    {
+      ResetTokenTestStatus();
+      StatusText.Text = String.Empty;
+    }
+
+    private void ResetTokenTestStatus()
+    {
+      TestTokenButton.ClearValue(
+        System.Windows.Controls.Control.BackgroundProperty);
+      TestTokenButton.ClearValue(
+        System.Windows.Controls.Control.ForegroundProperty);
     }
 
     private async void RefreshRepositoriesClick(object sender, RoutedEventArgs e)
