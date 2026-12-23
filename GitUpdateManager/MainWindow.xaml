@@ -5,17 +5,36 @@
         MinHeight="420" MinWidth="650" WindowStartupLocation="Manual">
     <Grid Margin="12">
         <TabControl x:Name="MainTabs">
-            <TabItem Header="GitHub">
+            <TabItem x:Name="GitHubTab" Header="GitHub">
                 <Grid Margin="18">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="*" />
                     </Grid.RowDefinitions>
-                    <TextBlock Text="Jeton d’accès personnel GitHub"
+                    <TextBlock x:Name="TokenSectionTitle"
+                               Text="Jeton d’accès personnel GitHub"
                                FontSize="18" FontWeight="SemiBold" />
                     <StackPanel Grid.Row="1" Margin="0,16,0,0">
-                        <TextBlock Text="Le jeton est chiffré pour votre compte Windows et enregistré dans tokent.txt, à côté de l’application."
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Name="LanguageLabel" Text="Langue de l’interface :"
+                                       VerticalAlignment="Center" Margin="0,0,10,0" />
+                            <ComboBox x:Name="LanguageComboBox" Grid.Column="1"
+                                      Width="160" HorizontalAlignment="Left"
+                                      SelectedValuePath="Tag"
+                                      SelectionChanged="LanguageSelectionChanged">
+                                <ComboBoxItem Content="Français" Tag="fr" />
+                                <ComboBoxItem Content="English" Tag="en" />
+                                <ComboBoxItem Content="Español" Tag="es" />
+                                <ComboBoxItem Content="Deutsch" Tag="de" />
+                            </ComboBox>
+                        </Grid>
+                        <TextBlock x:Name="TokenDescription"
+                                   Text="Le jeton est chiffré pour votre compte Windows et enregistré dans tokent.txt, à côté de l’application."
                                    TextWrapping="Wrap" Margin="0,0,0,10" />
                         <PasswordBox x:Name="TokenBox" Height="28"
                                      VerticalContentAlignment="Center"
@@ -24,7 +43,8 @@
                             <Button x:Name="TestTokenButton"
                                     Content="Enregistrer et tester le jeton"
                                     Padding="12,6" Click="SaveTokenAndTestClick" />
-                            <Button Content="Charger les dépôts"
+                            <Button x:Name="LoadRepositoriesButton"
+                                    Content="Charger les dépôts"
                                     Margin="10,0,0,0" Padding="12,6"
                                     Click="RefreshRepositoriesClick" />
                         </StackPanel>
@@ -33,7 +53,7 @@
                                TextWrapping="Wrap" VerticalAlignment="Top" />
                 </Grid>
             </TabItem>
-            <TabItem Header="Dépôts">
+            <TabItem x:Name="RepositoriesTab" Header="Dépôts">
                 <Grid Margin="12">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
@@ -46,12 +66,13 @@
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Text="Dossier des dépôts :" VerticalAlignment="Center"
+                        <TextBlock x:Name="RepositoryFolderLabel"
+                                   Text="Dossier des dépôts :" VerticalAlignment="Center"
                                    Margin="0,0,8,0" />
                         <TextBox x:Name="RepositoryPathBox" Grid.Column="1"
                                  VerticalContentAlignment="Center"
                                  TextChanged="RepositoryPathChanged" />
-                        <Button Grid.Column="2" Content="Parcourir..."
+                        <Button x:Name="BrowsePathButton" Grid.Column="2" Content="Parcourir..."
                                 Margin="8,0,0,0" Padding="10,4"
                                 Click="BrowsePathClick" />
                     </Grid>
@@ -74,14 +95,14 @@
                                                 VerticalAlignment="Center"
                                                 IsHitTestVisible="False"
                                                 Visibility="Collapsed"
-                                                ToolTip="Dépôt Git local absent." />
+                                                />
                                             <TextBlock x:Name="SuccessfulUpdateMark" Text="✓"
                                                 Foreground="Green" FontWeight="Bold"
                                                 FontSize="16" HorizontalAlignment="Center"
                                                 VerticalAlignment="Center"
                                                 IsHitTestVisible="False"
                                                 Visibility="Collapsed"
-                                                ToolTip="Dernière mise à jour réussie." />
+                                                />
                                         </Grid>
                                         <DataTemplate.Triggers>
                                             <DataTrigger Binding="{Binding CanUpdate}" Value="False">
@@ -103,7 +124,7 @@
                                             VerticalAlignment="Center"
                                             IsChecked="{Binding CloneSelected, UpdateSourceTrigger=PropertyChanged}"
                                             IsEnabled="{Binding CanClone}"
-                                            ToolTip="Le clonage est désactivé si la destination existe déjà." />
+                                            />
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
@@ -116,13 +137,16 @@
                         </DataGrid.Columns>
                     </DataGrid>
                     <DockPanel Grid.Row="2" Margin="0,10,0,0">
-                        <Button DockPanel.Dock="Right" Content="Actualiser"
+                        <Button x:Name="RefreshRepositoriesButton"
+                                DockPanel.Dock="Right" Content="Actualiser"
                                 Padding="10,5" Margin="8,0,0,0"
                                 Click="RefreshRepositoriesClick" />
-                        <Button DockPanel.Dock="Right" Content="Cloner les dépôts cochés"
+                        <Button x:Name="CloneRepositoriesButton"
+                                DockPanel.Dock="Right" Content="Cloner les dépôts cochés"
                                 Padding="10,5" Margin="8,0,0,0"
                                 Click="CloneRepositoriesClick" />
-                        <Button DockPanel.Dock="Right" Content="Mettre à jour les dépôts cochés"
+                        <Button x:Name="UpdateRepositoriesButton"
+                                DockPanel.Dock="Right" Content="Mettre à jour les dépôts cochés"
                                 Padding="10,5" Click="UpdateRepositoriesClick" />
                     </DockPanel>
                 </Grid>

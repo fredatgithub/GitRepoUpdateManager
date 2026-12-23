@@ -9,6 +9,7 @@ namespace GitUpdateManager
   [XmlRoot("RepositorySettings")]
   public class RepositorySettings
   {
+    public string Language { get; set; }
     public string RepositoryPath { get; set; }
     public RepositoryItem[] Repositories { get; set; }
     public double WindowWidth { get; set; }
@@ -40,6 +41,7 @@ namespace GitUpdateManager
       {
         return new RepositorySettings
         {
+          Language = "fr",
           RepositoryPath = DefaultRepositoryPath,
           Repositories = new RepositoryItem[0]
         };

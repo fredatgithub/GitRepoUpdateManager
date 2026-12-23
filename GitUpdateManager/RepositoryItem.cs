@@ -64,7 +64,12 @@ namespace GitUpdateManager
 
     public string Visibility
     {
-      get { return IsPrivate ? "Privé" : "Public"; }
+      get { return UiText.Get(IsPrivate ? "GitHubPrivate" : "GitHubPublic"); }
+    }
+
+    public void NotifyLocalizationChanged()
+    {
+      OnPropertyChanged(nameof(Visibility));
     }
 
     [DataMember]

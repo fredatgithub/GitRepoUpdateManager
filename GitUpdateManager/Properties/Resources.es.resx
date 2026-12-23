@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="LanguageLabel" xml:space="preserve"><value>Idioma de la interfaz:</value></data>
+  <data name="GitHubTab" xml:space="preserve"><value>GitHub</value></data>
+  <data name="RepositoriesTab" xml:space="preserve"><value>Repositorios</value></data>
+  <data name="TokenTitle" xml:space="preserve"><value>Token de acceso personal de GitHub</value></data>
+  <data name="TokenDescription" xml:space="preserve"><value>El token se cifra para su cuenta de Windows y se guarda en tokent.txt junto a la aplicación.</value></data>
+  <data name="SaveTestToken" xml:space="preserve"><value>Guardar y probar el token</value></data>
+  <data name="LoadRepositories" xml:space="preserve"><value>Cargar repositorios</value></data>
+  <data name="RepositoryFolder" xml:space="preserve"><value>Carpeta de repositorios:</value></data>
+  <data name="Browse" xml:space="preserve"><value>Examinar...</value></data>
+  <data name="Refresh" xml:space="preserve"><value>Actualizar</value></data>
+  <data name="CloneSelected" xml:space="preserve"><value>Clonar repositorios seleccionados</value></data>
+  <data name="UpdateSelected" xml:space="preserve"><value>Actualizar repositorios seleccionados</value></data>
+  <data name="UpdateColumn" xml:space="preserve"><value>Actualizar</value></data>
+  <data name="CloneColumn" xml:space="preserve"><value>Clonar</value></data>
+  <data name="RepositoryColumn" xml:space="preserve"><value>Repositorio</value></data>
+  <data name="VisibilityColumn" xml:space="preserve"><value>Visibilidad</value></data>
+  <data name="LocalPathColumn" xml:space="preserve"><value>Ruta local</value></data>
+  <data name="GitHubPrivate" xml:space="preserve"><value>Privado</value></data>
+  <data name="GitHubPublic" xml:space="preserve"><value>Público</value></data>
+  <data name="SettingsLoadErrorTitle" xml:space="preserve"><value>Error de carga</value></data>
+  <data name="SettingsLoadErrorFormat" xml:space="preserve"><value>No se pudo cargar la configuración de la aplicación: {0}</value></data>
+  <data name="SettingsSaveErrorTitle" xml:space="preserve"><value>Error al guardar</value></data>
+  <data name="SettingsSaveErrorFormat" xml:space="preserve"><value>No se pudo guardar la configuración: {0}</value></data>
+  <data name="TokenRequiredTitle" xml:space="preserve"><value>Token obligatorio</value></data>
+  <data name="TokenRequired" xml:space="preserve"><value>Introduzca un token de GitHub.</value></data>
+  <data name="TokenSaveErrorTitle" xml:space="preserve"><value>Error al guardar</value></data>
+  <data name="TokenSaveErrorFormat" xml:space="preserve"><value>No se pudo guardar el token cifrado: {0}</value></data>
+  <data name="TokenTestWait" xml:space="preserve"><value>Comprobando el token de GitHub...</value></data>
+  <data name="TokenValidStatus" xml:space="preserve"><value>El token es válido.</value></data>
+  <data name="TokenTestFailedStatus" xml:space="preserve"><value>La validación del token ha fallado.</value></data>
+  <data name="TokenTestFailedTitle" xml:space="preserve"><value>Token no válido</value></data>
+  <data name="TokenTestFailedFormat" xml:space="preserve"><value>No se pudo validar el token: {0}</value></data>
+  <data name="TokenNeededForLoadStatus" xml:space="preserve"><value>Introduzca el token en la pestaña GitHub.</value></data>
+  <data name="LoadRepositoriesWait" xml:space="preserve"><value>Cargando repositorios de GitHub...</value></data>
+  <data name="RepositoriesLoadedFormat" xml:space="preserve"><value>Se cargaron {0} repositorios.</value></data>
+  <data name="LoadRepositoriesFailedStatus" xml:space="preserve"><value>No se pudieron cargar los repositorios.</value></data>
+  <data name="LoadRepositoriesFailedTitle" xml:space="preserve"><value>Error de GitHub</value></data>
+  <data name="LoadRepositoriesFailedFormat" xml:space="preserve"><value>No se pudieron cargar los repositorios de GitHub: {0}</value></data>
+  <data name="BrowseDescription" xml:space="preserve"><value>Elija la carpeta donde se guardarán los repositorios.</value></data>
+  <data name="SelectCloneRepository" xml:space="preserve"><value>Seleccione al menos un repositorio en la columna Clonar.</value></data>
+  <data name="SelectUpdateRepository" xml:space="preserve"><value>Seleccione al menos un repositorio en la columna Actualizar.</value></data>
+  <data name="NoSelectionTitle" xml:space="preserve"><value>No hay repositorios seleccionados</value></data>
+  <data name="TokenNeededForGit" xml:space="preserve"><value>Introduzca el token de GitHub en la primera pestaña.</value></data>
+  <data name="RepositoryFolderRequired" xml:space="preserve"><value>La carpeta de repositorios es obligatoria.</value></data>
+  <data name="InvalidRepositoryFolderTitle" xml:space="preserve"><value>Ruta no válida</value></data>
+  <data name="InvalidRepositoryFolderFormat" xml:space="preserve"><value>La carpeta de repositorios no es válida: {0}</value></data>
+  <data name="CloneRepositoriesWait" xml:space="preserve"><value>Clonando los repositorios seleccionados...</value></data>
+  <data name="UpdateRepositoriesWait" xml:space="preserve"><value>Actualizando los repositorios seleccionados...</value></data>
+  <data name="CloneDestinationExistsFormat" xml:space="preserve"><value>La ruta de destino ya existe: {0}</value></data>
+  <data name="LocalRepositoryMissingFormat" xml:space="preserve"><value>No se encuentra el repositorio local: {0}</value></data>
+  <data name="OperationStatusFormat" xml:space="preserve"><value>{0} repositorios {1}.</value></data>
+  <data name="OperationFailuresFormat" xml:space="preserve"><value>{0} operación(es) completada(s); {1} fallida(s): {2}</value></data>
+  <data name="OperationFailuresTitle" xml:space="preserve"><value>Operaciones completadas con errores</value></data>
+  <data name="CloneOperation" xml:space="preserve"><value>clonado(s)</value></data>
+  <data name="UpdateOperation" xml:space="preserve"><value>actualizado(s)</value></data>
+  <data name="OperationSuccessFormat" xml:space="preserve"><value>{0} repositorio(s) {1} correctamente.</value></data>
+  <data name="OperationSuccessTitle" xml:space="preserve"><value>Operaciones completadas</value></data>
+  <data name="RepositoryOutsideRoot" xml:space="preserve"><value>La ruta del repositorio está fuera de la carpeta de destino.</value></data>
+  <data name="GitStartFailed" xml:space="preserve"><value>No se pudo iniciar Git.</value></data>
+  <data name="GitExitCodeFormat" xml:space="preserve"><value>Git terminó con el código {0}. {1}</value></data>
+  <data name="GitConfigCountInvalid" xml:space="preserve"><value>La variable de entorno GIT_CONFIG_COUNT no es válida.</value></data>
+  <data name="GitHubResponseFormat" xml:space="preserve"><value>GitHub respondió {0} ({1}). {2}</value></data>
+  <data name="GitHubRepositoriesInvalid" xml:space="preserve"><value>GitHub no devolvió una lista válida de repositorios.</value></data>
+  <data name="GitHubRepositoryIncomplete" xml:space="preserve"><value>GitHub devolvió un repositorio incompleto.</value></data>
+  <data name="PleaseWait" xml:space="preserve"><value>Espere, por favor</value></data>
+</root>

@@ -78,6 +78,7 @@
     <Compile Include="RepositoryCacheStore.cs" />
     <Compile Include="RepositoryItem.cs" />
     <Compile Include="RepositorySettingsStore.cs" />
+    <Compile Include="UiText.cs" />
     <Compile Include="WaitingWindow.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -98,6 +99,9 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.en.resx" />
+    <EmbeddedResource Include="Properties\Resources.es.resx" />
+    <EmbeddedResource Include="Properties\Resources.de.resx" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>

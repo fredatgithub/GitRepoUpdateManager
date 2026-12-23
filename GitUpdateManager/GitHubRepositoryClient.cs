@@ -32,8 +32,11 @@ namespace GitUpdateManager
         {
           string content = await response.Content.ReadAsStringAsync();
           throw new InvalidOperationException(
-            "GitHub a répondu " + (int)response.StatusCode + " (" +
-            response.ReasonPhrase + "). " + content);
+            UiText.Format(
+              "GitHubResponseFormat",
+              (int)response.StatusCode,
+              response.ReasonPhrase,
+              content));
         }
       }
     }
@@ -52,8 +55,11 @@ namespace GitUpdateManager
           if (!response.IsSuccessStatusCode)
           {
             throw new InvalidOperationException(
-              "GitHub a répondu " + (int)response.StatusCode + " (" +
-              response.ReasonPhrase + "). " + content);
+              UiText.Format(
+                "GitHubResponseFormat",
+                (int)response.StatusCode,
+                response.ReasonPhrase,
+                content));
           }
 
           List<GitHubRepositoryDto> pageRepositories;
@@ -69,7 +75,7 @@ namespace GitUpdateManager
           if (pageRepositories == null)
           {
             throw new InvalidDataException(
-              "La réponse de GitHub ne contient pas une liste de dépôts valide.");
+              UiText.Get("GitHubRepositoriesInvalid"));
           }
 
           foreach (GitHubRepositoryDto repository in pageRepositories)
@@ -80,7 +86,7 @@ namespace GitUpdateManager
                 String.IsNullOrWhiteSpace(repository.CloneUrl))
             {
               throw new InvalidDataException(
-                "La réponse de GitHub contient un dépôt incomplet.");
+                UiText.Get("GitHubRepositoryIncomplete"));
             }
 
             repositories.Add(new RepositoryItem

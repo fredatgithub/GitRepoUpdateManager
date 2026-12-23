@@ -114,4 +114,69 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="LanguageLabel" xml:space="preserve"><value>Langue de l’interface :</value></data>
+  <data name="GitHubTab" xml:space="preserve"><value>GitHub</value></data>
+  <data name="RepositoriesTab" xml:space="preserve"><value>Dépôts</value></data>
+  <data name="TokenTitle" xml:space="preserve"><value>Jeton d’accès personnel GitHub</value></data>
+  <data name="TokenDescription" xml:space="preserve"><value>Le jeton est chiffré pour votre compte Windows et enregistré dans tokent.txt, à côté de l’application.</value></data>
+  <data name="SaveTestToken" xml:space="preserve"><value>Enregistrer et tester le jeton</value></data>
+  <data name="LoadRepositories" xml:space="preserve"><value>Charger les dépôts</value></data>
+  <data name="RepositoryFolder" xml:space="preserve"><value>Dossier des dépôts :</value></data>
+  <data name="Browse" xml:space="preserve"><value>Parcourir...</value></data>
+  <data name="Refresh" xml:space="preserve"><value>Actualiser</value></data>
+  <data name="CloneSelected" xml:space="preserve"><value>Cloner les dépôts cochés</value></data>
+  <data name="UpdateSelected" xml:space="preserve"><value>Mettre à jour les dépôts cochés</value></data>
+  <data name="UpdateColumn" xml:space="preserve"><value>À mettre à jour</value></data>
+  <data name="CloneColumn" xml:space="preserve"><value>À cloner</value></data>
+  <data name="RepositoryColumn" xml:space="preserve"><value>Dépôt</value></data>
+  <data name="VisibilityColumn" xml:space="preserve"><value>Visibilité</value></data>
+  <data name="LocalPathColumn" xml:space="preserve"><value>Chemin local</value></data>
+  <data name="GitHubPrivate" xml:space="preserve"><value>Privé</value></data>
+  <data name="GitHubPublic" xml:space="preserve"><value>Public</value></data>
+  <data name="SettingsLoadErrorTitle" xml:space="preserve"><value>Erreur de chargement</value></data>
+  <data name="SettingsLoadErrorFormat" xml:space="preserve"><value>Impossible de charger les paramètres de l’application : {0}</value></data>
+  <data name="SettingsSaveErrorTitle" xml:space="preserve"><value>Erreur d’enregistrement</value></data>
+  <data name="SettingsSaveErrorFormat" xml:space="preserve"><value>Impossible d’enregistrer les paramètres : {0}</value></data>
+  <data name="TokenRequiredTitle" xml:space="preserve"><value>Jeton manquant</value></data>
+  <data name="TokenRequired" xml:space="preserve"><value>Saisissez un jeton GitHub.</value></data>
+  <data name="TokenSaveErrorTitle" xml:space="preserve"><value>Erreur d’enregistrement</value></data>
+  <data name="TokenSaveErrorFormat" xml:space="preserve"><value>Impossible d’enregistrer le jeton chiffré : {0}</value></data>
+  <data name="TokenTestWait" xml:space="preserve"><value>Vérification du jeton GitHub…</value></data>
+  <data name="TokenValidStatus" xml:space="preserve"><value>Le jeton est valide.</value></data>
+  <data name="TokenTestFailedStatus" xml:space="preserve"><value>La vérification du jeton a échoué.</value></data>
+  <data name="TokenTestFailedTitle" xml:space="preserve"><value>Jeton invalide</value></data>
+  <data name="TokenTestFailedFormat" xml:space="preserve"><value>Le jeton n’a pas pu être validé : {0}</value></data>
+  <data name="TokenNeededForLoadStatus" xml:space="preserve"><value>Renseignez votre jeton dans l’onglet GitHub.</value></data>
+  <data name="LoadRepositoriesWait" xml:space="preserve"><value>Chargement des dépôts GitHub…</value></data>
+  <data name="RepositoriesLoadedFormat" xml:space="preserve"><value>{0} dépôt(s) chargé(s).</value></data>
+  <data name="LoadRepositoriesFailedStatus" xml:space="preserve"><value>Le chargement des dépôts a échoué.</value></data>
+  <data name="LoadRepositoriesFailedTitle" xml:space="preserve"><value>Erreur GitHub</value></data>
+  <data name="LoadRepositoriesFailedFormat" xml:space="preserve"><value>Impossible de charger les dépôts GitHub : {0}</value></data>
+  <data name="BrowseDescription" xml:space="preserve"><value>Choisissez le dossier où enregistrer les dépôts.</value></data>
+  <data name="SelectCloneRepository" xml:space="preserve"><value>Cochez au moins un dépôt dans la colonne « À cloner ».</value></data>
+  <data name="SelectUpdateRepository" xml:space="preserve"><value>Cochez au moins un dépôt dans la colonne « À mettre à jour ».</value></data>
+  <data name="NoSelectionTitle" xml:space="preserve"><value>Aucun dépôt sélectionné</value></data>
+  <data name="TokenNeededForGit" xml:space="preserve"><value>Renseignez votre jeton GitHub dans le premier onglet.</value></data>
+  <data name="RepositoryFolderRequired" xml:space="preserve"><value>Le dossier des dépôts est obligatoire.</value></data>
+  <data name="InvalidRepositoryFolderTitle" xml:space="preserve"><value>Chemin invalide</value></data>
+  <data name="InvalidRepositoryFolderFormat" xml:space="preserve"><value>Le dossier des dépôts n’est pas valide : {0}</value></data>
+  <data name="CloneRepositoriesWait" xml:space="preserve"><value>Clonage des dépôts sélectionnés…</value></data>
+  <data name="UpdateRepositoriesWait" xml:space="preserve"><value>Mise à jour des dépôts sélectionnés…</value></data>
+  <data name="CloneDestinationExistsFormat" xml:space="preserve"><value>Le chemin de destination existe déjà : {0}</value></data>
+  <data name="LocalRepositoryMissingFormat" xml:space="preserve"><value>Le dépôt local est introuvable : {0}</value></data>
+  <data name="OperationStatusFormat" xml:space="preserve"><value>{0} dépôt(s) {1}.</value></data>
+  <data name="OperationFailuresFormat" xml:space="preserve"><value>{0} opération(s) réussie(s), {1} en échec : {2}</value></data>
+  <data name="OperationFailuresTitle" xml:space="preserve"><value>Opérations terminées avec des erreurs</value></data>
+  <data name="CloneOperation" xml:space="preserve"><value>cloné(s)</value></data>
+  <data name="UpdateOperation" xml:space="preserve"><value>mis à jour</value></data>
+  <data name="OperationSuccessFormat" xml:space="preserve"><value>{0} dépôt(s) {1} avec succès.</value></data>
+  <data name="OperationSuccessTitle" xml:space="preserve"><value>Opérations terminées</value></data>
+  <data name="RepositoryOutsideRoot" xml:space="preserve"><value>Le chemin du dépôt sort du dossier de destination.</value></data>
+  <data name="GitStartFailed" xml:space="preserve"><value>Git n’a pas pu démarrer.</value></data>
+  <data name="GitExitCodeFormat" xml:space="preserve"><value>Git a quitté avec le code {0}. {1}</value></data>
+  <data name="GitConfigCountInvalid" xml:space="preserve"><value>La variable d’environnement GIT_CONFIG_COUNT n’est pas valide.</value></data>
+  <data name="GitHubResponseFormat" xml:space="preserve"><value>GitHub a répondu {0} ({1}). {2}</value></data>
+  <data name="GitHubRepositoriesInvalid" xml:space="preserve"><value>La réponse de GitHub ne contient pas une liste de dépôts valide.</value></data>
+  <data name="GitHubRepositoryIncomplete" xml:space="preserve"><value>La réponse de GitHub contient un dépôt incomplet.</value></data>
+  <data name="PleaseWait" xml:space="preserve"><value>Veuillez patienter</value></data>
 </root>

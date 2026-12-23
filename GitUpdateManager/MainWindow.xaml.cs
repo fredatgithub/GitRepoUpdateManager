@@ -18,6 +18,7 @@ namespace GitUpdateManager
       _repositories =
         new System.Collections.ObjectModel.ObservableCollection<RepositoryItem>();
     private string _token;
+    private bool _initializingLanguage = true;
 
     public MainWindow()
     {
@@ -27,9 +28,11 @@ namespace GitUpdateManager
       Closing += MainWindowClosing;
       Loaded += MainWindowLoaded;
 
+      string language = "fr";
       try
       {
         RepositorySettings settings = RepositorySettingsStore.Load();
+        language = settings.Language;
         RestoreWindowBounds(settings);
         RepositoryPathBox.Text = String.IsNullOrWhiteSpace(settings.RepositoryPath)
           ? RepositorySettingsStore.DefaultRepositoryPath
@@ -58,12 +61,63 @@ namespace GitUpdateManager
       {
         MessageBox.Show(
           this,
-          "Impossible de charger les paramètres de l’application : " +
-          exception.Message,
-          "Erreur de chargement",
+          UiText.Format("SettingsLoadErrorFormat", exception.Message),
+          UiText.Get("SettingsLoadErrorTitle"),
           MessageBoxButton.OK,
           MessageBoxImage.Error);
       }
+
+      if (!UiText.IsSupportedLanguage(language))
+      {
+        language = "fr";
+      }
+      LanguageComboBox.SelectedValue = language;
+      UiText.SetLanguage(language);
+      ApplyLocalization();
+      _initializingLanguage = false;
+    }
+
+    private void LanguageSelectionChanged(object sender, RoutedEventArgs e)
+    {
+      if (_initializingLanguage || LanguageComboBox.SelectedValue == null)
+      {
+        return;
+      }
+
+      string language = LanguageComboBox.SelectedValue.ToString();
+      if (!UiText.IsSupportedLanguage(language))
+      {
+        return;
+      }
+
+      UiText.SetLanguage(language);
+      ApplyLocalization();
+      foreach (RepositoryItem repository in _repositories)
+      {
+        repository.NotifyLocalizationChanged();
+      }
+    }
+
+    private void ApplyLocalization()
+    {
+      LanguageLabel.Text = UiText.Get("LanguageLabel");
+      GitHubTab.Header = UiText.Get("GitHubTab");
+      RepositoriesTab.Header = UiText.Get("RepositoriesTab");
+      TokenSectionTitle.Text = UiText.Get("TokenTitle");
+      TokenDescription.Text = UiText.Get("TokenDescription");
+      TestTokenButton.Content = UiText.Get("SaveTestToken");
+      LoadRepositoriesButton.Content = UiText.Get("LoadRepositories");
+      RepositoryFolderLabel.Text = UiText.Get("RepositoryFolder");
+      BrowsePathButton.Content = UiText.Get("Browse");
+      RepositoriesGrid.Columns[0].Header = UiText.Get("UpdateColumn");
+      RepositoriesGrid.Columns[1].Header = UiText.Get("CloneColumn");
+      RepositoriesGrid.Columns[2].Header = UiText.Get("RepositoryColumn");
+      RepositoriesGrid.Columns[3].Header = UiText.Get("VisibilityColumn");
+      RepositoriesGrid.Columns[4].Header = UiText.Get("LocalPathColumn");
+      RefreshRepositoriesButton.Content = UiText.Get("Refresh");
+      CloneRepositoriesButton.Content = UiText.Get("CloneSelected");
+      UpdateRepositoriesButton.Content = UiText.Get("UpdateSelected");
+      StatusText.Text = String.Empty;
     }
 
     private void RepositoryPathChanged(object sender, RoutedEventArgs e)
@@ -101,6 +155,9 @@ namespace GitUpdateManager
         RepositoryCacheStore.Save(_repositories);
         RepositorySettingsStore.Save(new RepositorySettings
         {
+          Language = LanguageComboBox.SelectedValue == null
+            ? "fr"
+            : LanguageComboBox.SelectedValue.ToString(),
           RepositoryPath = RepositoryPathBox.Text.Trim(),
           Repositories = new RepositoryItem[0],
           WindowWidth = bounds.Width,
@@ -117,8 +174,8 @@ namespace GitUpdateManager
         e.Cancel = true;
         MessageBox.Show(
           this,
-          "Impossible d’enregistrer les paramètres : " + exception.Message,
-          "Erreur d’enregistrement",
+          UiText.Format("SettingsSaveErrorFormat", exception.Message),
+          UiText.Get("SettingsSaveErrorTitle"),
           MessageBoxButton.OK,
           MessageBoxImage.Error);
       }
@@ -166,7 +223,7 @@ namespace GitUpdateManager
       if (String.IsNullOrWhiteSpace(token))
       {
         MessageBox.Show(
-          this, "Saisissez un jeton GitHub.", "Jeton manquant",
+          this, UiText.Get("TokenRequired"), UiText.Get("TokenRequiredTitle"),
           MessageBoxButton.OK, MessageBoxImage.Warning);
         return;
       }
@@ -180,8 +237,8 @@ namespace GitUpdateManager
       {
         MessageBox.Show(
           this,
-          "Impossible d’enregistrer le jeton chiffré : " + exception.Message,
-          "Erreur d’enregistrement",
+          UiText.Format("TokenSaveErrorFormat", exception.Message),
+          UiText.Get("TokenSaveErrorTitle"),
           MessageBoxButton.OK,
           MessageBoxImage.Error);
         return;
@@ -196,7 +253,7 @@ namespace GitUpdateManager
       try
       {
         await RunWithWaitingAsync(
-          "Vérification du jeton GitHub…",
+          UiText.Get("TokenTestWait"),
           async delegate
           {
             using (GitHubRepositoryClient client =
@@ -207,15 +264,15 @@ namespace GitUpdateManager
           });
         TestTokenButton.Background = Brushes.ForestGreen;
         TestTokenButton.Foreground = Brushes.White;
-        StatusText.Text = "Le jeton est valide.";
+        StatusText.Text = UiText.Get("TokenValidStatus");
       }
       catch (Exception exception)
       {
-        StatusText.Text = "La vérification du jeton a échoué.";
+        StatusText.Text = UiText.Get("TokenTestFailedStatus");
         MessageBox.Show(
           this,
-          "Le jeton n’a pas pu être validé : " + exception.Message,
-          "Jeton invalide",
+          UiText.Format("TokenTestFailedFormat", exception.Message),
+          UiText.Get("TokenTestFailedTitle"),
           MessageBoxButton.OK,
           MessageBoxImage.Error);
       }
@@ -243,14 +300,14 @@ namespace GitUpdateManager
       string token = TokenBox.Password.Trim();
       if (String.IsNullOrWhiteSpace(token))
       {
-        StatusText.Text = "Renseignez votre jeton dans l’onglet GitHub.";
+        StatusText.Text = UiText.Get("TokenNeededForLoadStatus");
         return;
       }
 
       try
       {
         await RunWithWaitingAsync(
-          "Chargement des dépôts GitHub…",
+          UiText.Get("LoadRepositoriesWait"),
           async delegate
           {
             List<RepositoryItem> loadedRepositories;
@@ -283,17 +340,18 @@ namespace GitUpdateManager
               _repositories.Add(repository);
             }
             UpdateLocalPaths();
-            StatusText.Text = _repositories.Count + " dépôt(s) chargé(s).";
+            StatusText.Text = UiText.Format(
+              "RepositoriesLoadedFormat", _repositories.Count);
             MainTabs.SelectedIndex = 1;
           });
       }
       catch (Exception exception)
       {
-        StatusText.Text = "Le chargement des dépôts a échoué.";
+        StatusText.Text = UiText.Get("LoadRepositoriesFailedStatus");
         MessageBox.Show(
           this,
-          "Impossible de charger les dépôts GitHub : " + exception.Message,
-          "Erreur GitHub",
+          UiText.Format("LoadRepositoriesFailedFormat", exception.Message),
+          UiText.Get("LoadRepositoriesFailedTitle"),
           MessageBoxButton.OK,
           MessageBoxImage.Error);
       }
@@ -304,7 +362,7 @@ namespace GitUpdateManager
       using (System.Windows.Forms.FolderBrowserDialog dialog =
         new System.Windows.Forms.FolderBrowserDialog())
       {
-        dialog.Description = "Choisissez le dossier où enregistrer les dépôts.";
+        dialog.Description = UiText.Get("BrowseDescription");
         dialog.SelectedPath = Directory.Exists(RepositoryPathBox.Text)
           ? RepositoryPathBox.Text
           : RepositorySettingsStore.DefaultRepositoryPath;
@@ -343,9 +401,9 @@ namespace GitUpdateManager
         MessageBox.Show(
           this,
           clone
-            ? "Cochez au moins un dépôt dans la colonne « À cloner »."
-            : "Cochez au moins un dépôt dans la colonne « À mettre à jour ».",
-          "Aucun dépôt sélectionné",
+            ? UiText.Get("SelectCloneRepository")
+            : UiText.Get("SelectUpdateRepository"),
+          UiText.Get("NoSelectionTitle"),
           MessageBoxButton.OK,
           MessageBoxImage.Information);
         return;
@@ -355,8 +413,9 @@ namespace GitUpdateManager
       if (String.IsNullOrWhiteSpace(_token))
       {
         MessageBox.Show(
-          this, "Renseignez votre jeton GitHub dans le premier onglet.",
-          "Jeton manquant", MessageBoxButton.OK, MessageBoxImage.Warning);
+          this, UiText.Get("TokenNeededForGit"),
+          UiText.Get("TokenRequiredTitle"), MessageBoxButton.OK,
+          MessageBoxImage.Warning);
         return;
       }
 
@@ -366,14 +425,15 @@ namespace GitUpdateManager
         rootPath = Path.GetFullPath(RepositoryPathBox.Text.Trim());
         if (String.IsNullOrWhiteSpace(RepositoryPathBox.Text))
         {
-          throw new ArgumentException("Le dossier des dépôts est obligatoire.");
+          throw new ArgumentException(UiText.Get("RepositoryFolderRequired"));
         }
       }
       catch (Exception exception)
       {
         MessageBox.Show(
-          this, "Le dossier des dépôts n’est pas valide : " + exception.Message,
-          "Chemin invalide", MessageBoxButton.OK, MessageBoxImage.Warning);
+          this, UiText.Format("InvalidRepositoryFolderFormat", exception.Message),
+          UiText.Get("InvalidRepositoryFolderTitle"),
+          MessageBoxButton.OK, MessageBoxImage.Warning);
         return;
       }
 
@@ -389,8 +449,8 @@ namespace GitUpdateManager
       }
 
       await RunWithWaitingAsync(
-        clone ? "Clonage des dépôts sélectionnés…" :
-          "Mise à jour des dépôts sélectionnés…",
+        clone ? UiText.Get("CloneRepositoriesWait") :
+          UiText.Get("UpdateRepositoriesWait"),
         async delegate
         {
           foreach (RepositoryItem repository in selected)
@@ -405,7 +465,7 @@ namespace GitUpdateManager
                     File.Exists(destination))
                 {
                   throw new IOException(
-                    "Le chemin de destination existe déjà : " + destination);
+                    UiText.Format("CloneDestinationExistsFormat", destination));
                 }
 
                 Directory.CreateDirectory(Path.GetDirectoryName(destination));
@@ -422,7 +482,7 @@ namespace GitUpdateManager
                      !File.Exists(Path.Combine(destination, ".git"))))
                 {
                   throw new DirectoryNotFoundException(
-                    "Le dépôt local est introuvable : " + destination);
+                    UiText.Format("LocalRepositoryMissingFormat", destination));
                 }
 
                 await RunGitAsync("pull --ff-only", destination, _token);
@@ -438,16 +498,21 @@ namespace GitUpdateManager
         });
 
       UpdateLocalPaths();
-      StatusText.Text = completed + " dépôt(s) " +
-        (clone ? "cloné(s)" : "mis à jour") + ".";
+      string operation = UiText.Get(
+        clone ? "CloneOperation" : "UpdateOperation");
+      StatusText.Text = UiText.Format(
+        "OperationStatusFormat", completed, operation);
 
       if (failures.Count > 0)
       {
         MessageBox.Show(
           this,
-          completed + " opération(s) réussie(s), " + failures.Count +
-          " en échec :\n\n" + String.Join("\n\n", failures),
-          "Opérations terminées avec des erreurs",
+          UiText.Format(
+            "OperationFailuresFormat",
+            completed,
+            failures.Count,
+            String.Join(Environment.NewLine + Environment.NewLine, failures)),
+          UiText.Get("OperationFailuresTitle"),
           MessageBoxButton.OK,
           MessageBoxImage.Warning);
       }
@@ -455,9 +520,8 @@ namespace GitUpdateManager
       {
         MessageBox.Show(
           this,
-          completed + " dépôt(s) " +
-          (clone ? "cloné(s)" : "mis à jour") + " avec succès.",
-          "Opérations terminées",
+          UiText.Format("OperationSuccessFormat", completed, operation),
+          UiText.Get("OperationSuccessTitle"),
           MessageBoxButton.OK,
           MessageBoxImage.Information);
       }
@@ -474,7 +538,7 @@ namespace GitUpdateManager
       if (!destination.StartsWith(rootPrefix, StringComparison.OrdinalIgnoreCase))
       {
         throw new InvalidOperationException(
-          "Le chemin du dépôt sort du dossier de destination.");
+          UiText.Get("RepositoryOutsideRoot"));
       }
       return destination;
     }
@@ -499,7 +563,7 @@ namespace GitUpdateManager
       {
         if (!process.Start())
         {
-          throw new InvalidOperationException("Git n’a pas pu démarrer.");
+          throw new InvalidOperationException(UiText.Get("GitStartFailed"));
         }
 
         Task<string> standardOutput = process.StandardOutput.ReadToEndAsync();
@@ -509,8 +573,7 @@ namespace GitUpdateManager
         if (process.ExitCode != 0)
         {
           throw new InvalidOperationException(
-            "Git a quitté avec le code " + process.ExitCode + ". " +
-            output.Trim());
+            UiText.Format("GitExitCodeFormat", process.ExitCode, output.Trim()));
         }
       }
     }
@@ -526,7 +589,7 @@ namespace GitUpdateManager
           !Int32.TryParse(configuredCount, out count))
       {
         throw new InvalidOperationException(
-          "La variable d’environnement GIT_CONFIG_COUNT n’est pas valide.");
+          UiText.Get("GitConfigCountInvalid"));
       }
 
       string credentials = Convert.ToBase64String(

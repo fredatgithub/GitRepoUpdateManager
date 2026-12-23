@@ -7,7 +7,7 @@ namespace GitUpdateManager
   {
     public WaitingWindow(string message)
     {
-      Title = "Veuillez patienter";
+      Title = UiText.Get("PleaseWait");
       Width = 360;
       SizeToContent = SizeToContent.Height;
       ResizeMode = ResizeMode.NoResize;
