@@ -29,6 +29,7 @@ namespace GitUpdateManager
       try
       {
         RepositorySettings settings = RepositorySettingsStore.Load();
+        RestoreWindowBounds(settings);
         RepositoryPathBox.Text = String.IsNullOrWhiteSpace(settings.RepositoryPath)
           ? RepositorySettingsStore.DefaultRepositoryPath
           : settings.RepositoryPath;
@@ -88,10 +89,20 @@ namespace GitUpdateManager
           System.Windows.Controls.DataGridEditingUnit.Cell, true);
         RepositoriesGrid.CommitEdit(
           System.Windows.Controls.DataGridEditingUnit.Row, true);
+        Rect bounds = WindowState == WindowState.Normal
+          ? new Rect(Left, Top, Width, Height)
+          : RestoreBounds;
         RepositorySettingsStore.Save(new RepositorySettings
         {
           RepositoryPath = RepositoryPathBox.Text.Trim(),
-          Repositories = _repositories.ToArray()
+          Repositories = _repositories.ToArray(),
+          WindowWidth = bounds.Width,
+          WindowHeight = bounds.Height,
+          WindowLeft = bounds.Left,
+          WindowTop = bounds.Top,
+          SavedWindowState = WindowState == WindowState.Maximized
+            ? WindowState.Maximized.ToString()
+            : WindowState.Normal.ToString()
         });
       }
       catch (Exception exception)
@@ -104,6 +115,42 @@ namespace GitUpdateManager
           MessageBoxButton.OK,
           MessageBoxImage.Error);
       }
+    }
+
+    private void RestoreWindowBounds(RepositorySettings settings)
+    {
+      bool hasSavedSize =
+        IsValidDimension(settings.WindowWidth, MinWidth) &&
+        IsValidDimension(settings.WindowHeight, MinHeight);
+      if (hasSavedSize)
+      {
+        Width = settings.WindowWidth;
+        Height = settings.WindowHeight;
+
+        if (IsFinite(settings.WindowLeft))
+        {
+          Left = settings.WindowLeft;
+        }
+        if (IsFinite(settings.WindowTop))
+        {
+          Top = settings.WindowTop;
+        }
+      }
+      if (hasSavedSize &&
+          settings.SavedWindowState == WindowState.Maximized.ToString())
+      {
+        WindowState = WindowState.Maximized;
+      }
+    }
+
+    private static bool IsValidDimension(double value, double minimum)
+    {
+      return IsFinite(value) && value >= minimum;
+    }
+
+    private static bool IsFinite(double value)
+    {
+      return !Double.IsNaN(value) && !Double.IsInfinity(value);
     }
 
     private async void SaveTokenAndLoadClick(object sender, RoutedEventArgs e)
@@ -182,6 +229,7 @@ namespace GitUpdateManager
 
             UpdateLocalPaths();
             StatusText.Text = _repositories.Count + " dépôt(s) chargé(s).";
+            MainTabs.SelectedIndex = 1;
           });
       }
       catch (Exception exception)

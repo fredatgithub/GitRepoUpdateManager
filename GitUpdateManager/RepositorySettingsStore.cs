@@ -11,6 +11,11 @@ namespace GitUpdateManager
   {
     public string RepositoryPath { get; set; }
     public RepositoryItem[] Repositories { get; set; }
+    public double WindowWidth { get; set; }
+    public double WindowHeight { get; set; }
+    public double WindowLeft { get; set; }
+    public double WindowTop { get; set; }
+    public string SavedWindowState { get; set; }
   }
 
   internal static class RepositorySettingsStore

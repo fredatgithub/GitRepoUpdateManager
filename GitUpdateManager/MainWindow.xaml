@@ -2,9 +2,9 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Git Repo Update Manager" Height="560" Width="900"
-        MinHeight="420" MinWidth="650">
+        MinHeight="420" MinWidth="650" WindowStartupLocation="Manual">
     <Grid Margin="12">
-        <TabControl>
+        <TabControl x:Name="MainTabs">
             <TabItem Header="GitHub">
                 <Grid Margin="18">
                     <Grid.RowDefinitions>
