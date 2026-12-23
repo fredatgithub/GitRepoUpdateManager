@@ -5,16 +5,22 @@ using System.Runtime.Serialization;
 
 namespace GitUpdateManager
 {
+  [DataContract]
   public class RepositoryItem : INotifyPropertyChanged
   {
     private bool _updateSelected;
     private bool _cloneSelected;
 
+    [DataMember]
     public string Name { get; set; }
+    [DataMember]
     public string Owner { get; set; }
+    [DataMember]
     public string CloneUrl { get; set; }
+    [DataMember]
     public bool IsPrivate { get; set; }
 
+    [IgnoreDataMember]
     [System.Xml.Serialization.XmlIgnore]
     public string LocalPath { get; private set; }
 
@@ -28,6 +34,7 @@ namespace GitUpdateManager
       get { return IsPrivate ? "Privé" : "Public"; }
     }
 
+    [DataMember]
     public bool UpdateSelected
     {
       get { return _updateSelected; }
@@ -41,6 +48,7 @@ namespace GitUpdateManager
       }
     }
 
+    [DataMember]
     public bool CloneSelected
     {
       get { return _cloneSelected; }

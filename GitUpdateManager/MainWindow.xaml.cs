@@ -33,12 +33,17 @@ namespace GitUpdateManager
         RepositoryPathBox.Text = String.IsNullOrWhiteSpace(settings.RepositoryPath)
           ? RepositorySettingsStore.DefaultRepositoryPath
           : settings.RepositoryPath;
-        if (settings.Repositories != null)
+        List<RepositoryItem> cachedRepositories = RepositoryCacheStore.Exists
+          ? RepositoryCacheStore.Load()
+          : new List<RepositoryItem>(
+            settings.Repositories ?? new RepositoryItem[0]);
+        foreach (RepositoryItem repository in cachedRepositories)
         {
-          foreach (RepositoryItem repository in settings.Repositories)
-          {
-            _repositories.Add(repository);
-          }
+          _repositories.Add(repository);
+        }
+        if (!RepositoryCacheStore.Exists && cachedRepositories.Count > 0)
+        {
+          RepositoryCacheStore.Save(cachedRepositories);
         }
         UpdateLocalPaths();
 
@@ -92,10 +97,11 @@ namespace GitUpdateManager
         Rect bounds = WindowState == WindowState.Normal
           ? new Rect(Left, Top, Width, Height)
           : RestoreBounds;
+        RepositoryCacheStore.Save(_repositories);
         RepositorySettingsStore.Save(new RepositorySettings
         {
           RepositoryPath = RepositoryPathBox.Text.Trim(),
-          Repositories = _repositories.ToArray(),
+          Repositories = new RepositoryItem[0],
           WindowWidth = bounds.Width,
           WindowHeight = bounds.Height,
           WindowLeft = bounds.Left,
@@ -224,9 +230,14 @@ namespace GitUpdateManager
                 repository.UpdateSelected = previous.UpdateSelected;
                 repository.CloneSelected = previous.CloneSelected;
               }
-              _repositories.Add(repository);
             }
 
+            RepositoryCacheStore.Save(loadedRepositories);
+            _repositories.Clear();
+            foreach (RepositoryItem repository in loadedRepositories)
+            {
+              _repositories.Add(repository);
+            }
             UpdateLocalPaths();
             StatusText.Text = _repositories.Count + " dépôt(s) chargé(s).";
             MainTabs.SelectedIndex = 1;

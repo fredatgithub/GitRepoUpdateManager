@@ -75,6 +75,7 @@
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="GitHubRepositoryClient.cs" />
+    <Compile Include="RepositoryCacheStore.cs" />
     <Compile Include="RepositoryItem.cs" />
     <Compile Include="RepositorySettingsStore.cs" />
     <Compile Include="WaitingWindow.cs" />
