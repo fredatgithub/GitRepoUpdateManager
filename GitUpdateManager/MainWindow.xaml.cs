@@ -21,6 +21,7 @@ namespace GitUpdateManager
     public MainWindow()
     {
       InitializeComponent();
+      Title = Title + " - v" + typeof(MainWindow).Assembly.GetName().Version;
       RepositoriesGrid.ItemsSource = _repositories;
       Loaded += MainWindowLoaded;
       Closing += MainWindowClosing;
