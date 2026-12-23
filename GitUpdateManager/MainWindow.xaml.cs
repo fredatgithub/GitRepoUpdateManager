@@ -25,6 +25,7 @@ namespace GitUpdateManager
       Title = Title + " - v" + typeof(MainWindow).Assembly.GetName().Version;
       RepositoriesGrid.ItemsSource = _repositories;
       Closing += MainWindowClosing;
+      Loaded += MainWindowLoaded;
 
       try
       {
@@ -75,6 +76,14 @@ namespace GitUpdateManager
       foreach (RepositoryItem repository in _repositories)
       {
         repository.UpdateLocalPath(RepositoryPathBox.Text);
+      }
+    }
+
+    private async void MainWindowLoaded(object sender, RoutedEventArgs e)
+    {
+      if (!String.IsNullOrWhiteSpace(_token))
+      {
+        await TestTokenAsync(_token);
       }
     }
 
@@ -162,7 +171,6 @@ namespace GitUpdateManager
         return;
       }
 
-      ResetTokenTestStatus();
       try
       {
         RepositorySettingsStore.SaveToken(token);
@@ -179,6 +187,12 @@ namespace GitUpdateManager
         return;
       }
 
+      await TestTokenAsync(token);
+    }
+
+    private async Task TestTokenAsync(string token)
+    {
+      ResetTokenTestStatus();
       try
       {
         await RunWithWaitingAsync(
@@ -193,7 +207,7 @@ namespace GitUpdateManager
           });
         TestTokenButton.Background = Brushes.ForestGreen;
         TestTokenButton.Foreground = Brushes.White;
-        StatusText.Text = "Le jeton est valide et a été enregistré.";
+        StatusText.Text = "Le jeton est valide.";
       }
       catch (Exception exception)
       {
