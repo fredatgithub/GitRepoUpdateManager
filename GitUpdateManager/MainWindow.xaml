@@ -43,7 +43,8 @@
                         <TextBlock Text="Dossier des dépôts :" VerticalAlignment="Center"
                                    Margin="0,0,8,0" />
                         <TextBox x:Name="RepositoryPathBox" Grid.Column="1"
-                                 VerticalContentAlignment="Center" />
+                                 VerticalContentAlignment="Center"
+                                 TextChanged="RepositoryPathChanged" />
                         <Button Grid.Column="2" Content="Parcourir..."
                                 Margin="8,0,0,0" Padding="10,4"
                                 Click="BrowsePathClick" />
@@ -63,6 +64,8 @@
                                 IsReadOnly="True" Width="*" />
                             <DataGridTextColumn Header="Visibilité" Binding="{Binding Visibility}"
                                 IsReadOnly="True" Width="95" />
+                            <DataGridTextColumn Header="Chemin local" Binding="{Binding LocalPath}"
+                                IsReadOnly="True" Width="2*" />
                         </DataGrid.Columns>
                     </DataGrid>
                     <DockPanel Grid.Row="2" Margin="0,10,0,0">

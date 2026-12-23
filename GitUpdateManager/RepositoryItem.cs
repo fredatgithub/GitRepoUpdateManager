@@ -15,6 +15,9 @@ namespace GitUpdateManager
     public string CloneUrl { get; set; }
     public bool IsPrivate { get; set; }
 
+    [System.Xml.Serialization.XmlIgnore]
+    public string LocalPath { get; private set; }
+
     public string FullName
     {
       get { return Owner + "/" + Name; }
@@ -52,6 +55,32 @@ namespace GitUpdateManager
     }
 
     public event PropertyChangedEventHandler PropertyChanged;
+
+    public void UpdateLocalPath(string repositoryRoot)
+    {
+      string separator = System.IO.Path.DirectorySeparatorChar.ToString();
+      string root = (repositoryRoot ?? String.Empty).TrimEnd(
+        System.IO.Path.DirectorySeparatorChar,
+        System.IO.Path.AltDirectorySeparatorChar);
+
+      if (root.Length == 0 && !String.IsNullOrWhiteSpace(repositoryRoot) &&
+          System.IO.Path.IsPathRooted(repositoryRoot))
+      {
+        root = separator;
+      }
+
+      string localPath = String.IsNullOrWhiteSpace(repositoryRoot)
+        ? String.Empty
+        : root + (root.Length == 0 || root.EndsWith(separator, StringComparison.Ordinal)
+          ? String.Empty
+          : separator) + Owner + separator + Name;
+
+      if (LocalPath != localPath)
+      {
+        LocalPath = localPath;
+        OnPropertyChanged(nameof(LocalPath));
+      }
+    }
 
     private void OnPropertyChanged([CallerMemberName] string propertyName = null)
     {

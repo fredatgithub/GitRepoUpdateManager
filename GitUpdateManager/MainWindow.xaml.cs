@@ -38,6 +38,7 @@ namespace GitUpdateManager
             _repositories.Add(repository);
           }
         }
+        UpdateLocalPaths();
 
         _token = RepositorySettingsStore.LoadToken();
         if (!String.IsNullOrEmpty(_token))
@@ -54,6 +55,19 @@ namespace GitUpdateManager
           "Erreur de chargement",
           MessageBoxButton.OK,
           MessageBoxImage.Error);
+      }
+    }
+
+    private void RepositoryPathChanged(object sender, RoutedEventArgs e)
+    {
+      UpdateLocalPaths();
+    }
+
+    private void UpdateLocalPaths()
+    {
+      foreach (RepositoryItem repository in _repositories)
+      {
+        repository.UpdateLocalPath(RepositoryPathBox.Text);
       }
     }
 
@@ -165,6 +179,7 @@ namespace GitUpdateManager
               _repositories.Add(repository);
             }
 
+            UpdateLocalPaths();
             StatusText.Text = _repositories.Count + " dépôt(s) chargé(s).";
           });
       }
