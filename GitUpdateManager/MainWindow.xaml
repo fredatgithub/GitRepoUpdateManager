@@ -54,12 +54,42 @@
                               IsReadOnly="False" SelectionMode="Extended"
                               HeadersVisibility="Column" GridLinesVisibility="Horizontal">
                         <DataGrid.Columns>
-                            <DataGridCheckBoxColumn Header="À mettre à jour"
-                                Binding="{Binding UpdateSelected, UpdateSourceTrigger=PropertyChanged}"
-                                Width="115" />
-                            <DataGridCheckBoxColumn Header="À cloner"
-                                Binding="{Binding CloneSelected, UpdateSourceTrigger=PropertyChanged}"
-                                Width="75" />
+                            <DataGridTemplateColumn Header="À mettre à jour" Width="115">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Grid Width="30" Height="24">
+                                            <CheckBox HorizontalAlignment="Center"
+                                                VerticalAlignment="Center"
+                                                IsChecked="{Binding UpdateSelected, UpdateSourceTrigger=PropertyChanged}"
+                                                IsEnabled="{Binding CanUpdate}" />
+                                            <TextBlock x:Name="MissingRepositoryMark" Text="✖"
+                                                Foreground="Red" FontWeight="Bold"
+                                                FontSize="16" HorizontalAlignment="Center"
+                                                VerticalAlignment="Center"
+                                                IsHitTestVisible="False"
+                                                Visibility="Collapsed"
+                                                ToolTip="Dépôt Git local absent." />
+                                        </Grid>
+                                        <DataTemplate.Triggers>
+                                            <DataTrigger Binding="{Binding CanUpdate}" Value="False">
+                                                <Setter TargetName="MissingRepositoryMark"
+                                                    Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                        </DataTemplate.Triggers>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTemplateColumn Header="À cloner" Width="75">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <CheckBox HorizontalAlignment="Center"
+                                            VerticalAlignment="Center"
+                                            IsChecked="{Binding CloneSelected, UpdateSourceTrigger=PropertyChanged}"
+                                            IsEnabled="{Binding CanClone}"
+                                            ToolTip="Le clonage est désactivé si la destination existe déjà." />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
                             <DataGridTextColumn Header="Dépôt" Binding="{Binding FullName}"
                                 IsReadOnly="True" Width="*" />
                             <DataGridTextColumn Header="Visibilité" Binding="{Binding Visibility}"

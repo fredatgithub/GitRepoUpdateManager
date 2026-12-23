@@ -10,6 +10,8 @@ namespace GitUpdateManager
   {
     private bool _updateSelected;
     private bool _cloneSelected;
+    private bool _canUpdate;
+    private bool _canClone;
 
     [DataMember]
     public string Name { get; set; }
@@ -23,6 +25,36 @@ namespace GitUpdateManager
     [IgnoreDataMember]
     [System.Xml.Serialization.XmlIgnore]
     public string LocalPath { get; private set; }
+
+    [IgnoreDataMember]
+    [System.Xml.Serialization.XmlIgnore]
+    public bool CanUpdate
+    {
+      get { return _canUpdate; }
+      private set
+      {
+        if (_canUpdate != value)
+        {
+          _canUpdate = value;
+          OnPropertyChanged();
+        }
+      }
+    }
+
+    [IgnoreDataMember]
+    [System.Xml.Serialization.XmlIgnore]
+    public bool CanClone
+    {
+      get { return _canClone; }
+      private set
+      {
+        if (_canClone != value)
+        {
+          _canClone = value;
+          OnPropertyChanged();
+        }
+      }
+    }
 
     public string FullName
     {
@@ -87,6 +119,24 @@ namespace GitUpdateManager
       {
         LocalPath = localPath;
         OnPropertyChanged(nameof(LocalPath));
+      }
+
+      bool directoryExists =
+        !String.IsNullOrEmpty(LocalPath) && System.IO.Directory.Exists(LocalPath);
+      bool isGitRepository = directoryExists &&
+        (System.IO.Directory.Exists(System.IO.Path.Combine(LocalPath, ".git")) ||
+         System.IO.File.Exists(System.IO.Path.Combine(LocalPath, ".git")));
+      CanClone = !directoryExists &&
+        !String.IsNullOrEmpty(LocalPath) && !System.IO.File.Exists(LocalPath);
+      CanUpdate = isGitRepository;
+
+      if (!CanClone && CloneSelected)
+      {
+        CloneSelected = false;
+      }
+      if (!CanUpdate && UpdateSelected)
+      {
+        UpdateSelected = false;
       }
     }
 

@@ -220,7 +220,6 @@ namespace GitUpdateManager
               _repositories.ToDictionary(
                 repository => repository.FullName,
                 StringComparer.OrdinalIgnoreCase);
-            _repositories.Clear();
 
             foreach (RepositoryItem repository in loadedRepositories)
             {
@@ -290,8 +289,8 @@ namespace GitUpdateManager
 
       List<RepositoryItem> selected = _repositories
         .Where(repository => clone
-          ? repository.CloneSelected
-          : repository.UpdateSelected)
+          ? repository.CloneSelected && repository.CanClone
+          : repository.UpdateSelected && repository.CanUpdate)
         .ToList();
 
       if (selected.Count == 0)
@@ -384,6 +383,7 @@ namespace GitUpdateManager
           }
         });
 
+      UpdateLocalPaths();
       StatusText.Text = completed + " dépôt(s) " +
         (clone ? "cloné(s)" : "mis à jour") + ".";
 
