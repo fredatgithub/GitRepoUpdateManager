@@ -123,11 +123,27 @@
                             <DataGridTemplateColumn Header="À cloner" Width="75">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <CheckBox HorizontalAlignment="Center"
-                                            VerticalAlignment="Center"
-                                            IsChecked="{Binding CloneSelected, UpdateSourceTrigger=PropertyChanged}"
-                                            IsEnabled="{Binding CanClone}"
-                                            />
+                                        <Grid Width="30" Height="24">
+                                            <CheckBox x:Name="CloneCheckBox"
+                                                HorizontalAlignment="Center"
+                                                VerticalAlignment="Center"
+                                                IsChecked="{Binding CloneSelected, UpdateSourceTrigger=PropertyChanged}"
+                                                IsEnabled="{Binding CanClone}" />
+                                            <TextBlock x:Name="CannotCloneMark" Text="✖"
+                                                Foreground="Red" FontWeight="Bold"
+                                                FontSize="16" HorizontalAlignment="Center"
+                                                VerticalAlignment="Center"
+                                                IsHitTestVisible="False"
+                                                Visibility="Collapsed" />
+                                        </Grid>
+                                        <DataTemplate.Triggers>
+                                            <DataTrigger Binding="{Binding CanUpdate}" Value="True">
+                                                <Setter TargetName="CloneCheckBox"
+                                                    Property="Visibility" Value="Collapsed" />
+                                                <Setter TargetName="CannotCloneMark"
+                                                    Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                        </DataTemplate.Triggers>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
