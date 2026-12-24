@@ -15,6 +15,8 @@
   <data name="Browse" xml:space="preserve"><value>Durchsuchen...</value></data>
   <data name="RepositoryFilterButton" xml:space="preserve"><value>Filtern</value></data>
   <data name="RepositoryFilterHint" xml:space="preserve"><value>Nach Repository-Namen filtern</value></data>
+  <data name="OpenRepositoryFailedTitle" xml:space="preserve"><value>Repository konnte nicht geöffnet werden</value></data>
+  <data name="OpenRepositoryFailedFormat" xml:space="preserve"><value>Lokaler Ordner "{0}" konnte nicht geöffnet werden: {1}</value></data>
   <data name="Refresh" xml:space="preserve"><value>Aktualisieren</value></data>
   <data name="CloneSelected" xml:space="preserve"><value>Ausgewählte Repositorys klonen</value></data>
   <data name="UpdateSelected" xml:space="preserve"><value>Ausgewählte Repositorys aktualisieren</value></data>

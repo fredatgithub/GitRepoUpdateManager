@@ -9,6 +9,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Data;
+using System.Windows.Input;
 using System.Windows.Media;
 
 namespace GitUpdateManager
@@ -148,6 +149,46 @@ namespace GitUpdateManager
     private void FilterRepositoriesClick(object sender, RoutedEventArgs e)
     {
       _repositoryView.Refresh();
+    }
+
+    private void RepositoriesGridMouseDoubleClick(
+      object sender, MouseButtonEventArgs e)
+    {
+      System.Windows.Controls.DataGridRow row =
+        System.Windows.Controls.ItemsControl.ContainerFromElement(
+          RepositoriesGrid, e.OriginalSource as DependencyObject)
+          as System.Windows.Controls.DataGridRow;
+      if (row == null)
+      {
+        return;
+      }
+
+      RepositoryItem repository = row.Item as RepositoryItem;
+      if (repository == null || !Directory.Exists(repository.LocalPath))
+      {
+        return;
+      }
+
+      try
+      {
+        Process.Start(new ProcessStartInfo
+        {
+          FileName = "explorer.exe",
+          Arguments = QuoteArgument(repository.LocalPath),
+          UseShellExecute = true
+        });
+      }
+      catch (Exception exception)
+      {
+        MessageBox.Show(
+          this,
+          UiText.Format(
+            "OpenRepositoryFailedFormat", repository.LocalPath, exception.Message),
+          UiText.Get("OpenRepositoryFailedTitle"),
+          MessageBoxButton.OK,
+          MessageBoxImage.Error);
+      }
+      e.Handled = true;
     }
 
     private void UpdateLocalPaths()

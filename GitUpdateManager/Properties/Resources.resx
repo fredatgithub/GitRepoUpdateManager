@@ -125,6 +125,8 @@
   <data name="Browse" xml:space="preserve"><value>Parcourir...</value></data>
   <data name="RepositoryFilterButton" xml:space="preserve"><value>Filtrer</value></data>
   <data name="RepositoryFilterHint" xml:space="preserve"><value>Filtrer par nom de dépôt</value></data>
+  <data name="OpenRepositoryFailedTitle" xml:space="preserve"><value>Impossible d’ouvrir le dépôt</value></data>
+  <data name="OpenRepositoryFailedFormat" xml:space="preserve"><value>Impossible d’ouvrir le dossier local « {0} » : {1}</value></data>
   <data name="Refresh" xml:space="preserve"><value>Actualiser</value></data>
   <data name="CloneSelected" xml:space="preserve"><value>Cloner les dépôts cochés</value></data>
   <data name="UpdateSelected" xml:space="preserve"><value>Mettre à jour les dépôts cochés</value></data>

@@ -91,7 +91,8 @@
                     <DataGrid x:Name="RepositoriesGrid" Grid.Row="2"
                               AutoGenerateColumns="False" CanUserAddRows="False"
                               IsReadOnly="False" SelectionMode="Extended"
-                              HeadersVisibility="Column" GridLinesVisibility="Horizontal">
+                              HeadersVisibility="Column" GridLinesVisibility="Horizontal"
+                              MouseDoubleClick="RepositoriesGridMouseDoubleClick">
                         <DataGrid.Columns>
                             <DataGridTemplateColumn Header="À mettre à jour" Width="115">
                                 <DataGridTemplateColumn.CellTemplate>
