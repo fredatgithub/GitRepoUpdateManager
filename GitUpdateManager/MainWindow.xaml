@@ -180,10 +180,12 @@
                         <Button x:Name="CloneRepositoriesButton"
                                 DockPanel.Dock="Right" Content="Cloner les dépôts cochés"
                                 Padding="10,5" Margin="8,0,0,0"
+                                IsEnabled="False"
                                 Click="CloneRepositoriesClick" />
                         <Button x:Name="UpdateRepositoriesButton"
                                 DockPanel.Dock="Right" Content="Mettre à jour les dépôts cochés"
-                                Padding="10,5" Click="UpdateRepositoriesClick" />
+                                Padding="10,5" IsEnabled="False"
+                                Click="UpdateRepositoriesClick" />
                     </DockPanel>
                 </Grid>
             </TabItem>

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
@@ -30,6 +31,7 @@ namespace GitUpdateManager
       _repositoryView = CollectionViewSource.GetDefaultView(_repositories);
       _repositoryView.Filter = RepositoryMatchesFilter;
       RepositoriesGrid.ItemsSource = _repositoryView;
+      _repositories.CollectionChanged += RepositoriesCollectionChanged;
       Closing += MainWindowClosing;
       Loaded += MainWindowLoaded;
 
@@ -156,6 +158,42 @@ namespace GitUpdateManager
     {
       RepositoryFilterBox.Clear();
       _repositoryView.Refresh();
+    }
+
+    private void RepositoriesCollectionChanged(
+      object sender, NotifyCollectionChangedEventArgs e)
+    {
+      if (e.OldItems != null)
+      {
+        foreach (RepositoryItem repository in e.OldItems)
+        {
+          repository.PropertyChanged -= RepositoryPropertyChanged;
+        }
+      }
+
+      if (e.NewItems != null)
+      {
+        foreach (RepositoryItem repository in e.NewItems)
+        {
+          repository.PropertyChanged += RepositoryPropertyChanged;
+        }
+      }
+
+      UpdateRepositoryActionButtons();
+    }
+
+    private void RepositoryPropertyChanged(
+      object sender, PropertyChangedEventArgs e)
+    {
+      UpdateRepositoryActionButtons();
+    }
+
+    private void UpdateRepositoryActionButtons()
+    {
+      CloneRepositoriesButton.IsEnabled = _repositories.Any(
+        repository => repository.CloneSelected && repository.CanClone);
+      UpdateRepositoriesButton.IsEnabled = _repositories.Any(
+        repository => repository.UpdateSelected && repository.CanUpdate);
     }
 
     private void RepositoriesGridMouseDoubleClick(
@@ -407,6 +445,10 @@ namespace GitUpdateManager
             }
 
             RepositoryCacheStore.Save(loadedRepositories);
+            foreach (RepositoryItem repository in _repositories)
+            {
+              repository.PropertyChanged -= RepositoryPropertyChanged;
+            }
             _repositories.Clear();
             foreach (RepositoryItem repository in loadedRepositories)
             {
