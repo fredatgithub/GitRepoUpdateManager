@@ -87,6 +87,7 @@
                                         <Grid Width="30" Height="24">
                                             <CheckBox HorizontalAlignment="Center"
                                                 VerticalAlignment="Center"
+                                                x:Name="UpdateCheckBox"
                                                 IsChecked="{Binding UpdateSelected, UpdateSourceTrigger=PropertyChanged}"
                                                 IsEnabled="{Binding CanUpdate}" />
                                             <TextBlock x:Name="MissingRepositoryMark" Text="✖"
@@ -110,6 +111,8 @@
                                                     Property="Visibility" Value="Visible" />
                                             </DataTrigger>
                                             <DataTrigger Binding="{Binding UpdateSucceeded}" Value="True">
+                                                <Setter TargetName="UpdateCheckBox"
+                                                    Property="Visibility" Value="Collapsed" />
                                                 <Setter TargetName="SuccessfulUpdateMark"
                                                     Property="Visibility" Value="Visible" />
                                             </DataTrigger>
