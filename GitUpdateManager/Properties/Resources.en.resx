@@ -13,6 +13,8 @@
   <data name="LoadRepositories" xml:space="preserve"><value>Load repositories</value></data>
   <data name="RepositoryFolder" xml:space="preserve"><value>Repository folder:</value></data>
   <data name="Browse" xml:space="preserve"><value>Browse...</value></data>
+  <data name="RepositoryFilterButton" xml:space="preserve"><value>Filter</value></data>
+  <data name="RepositoryFilterHint" xml:space="preserve"><value>Filter by repository name</value></data>
   <data name="Refresh" xml:space="preserve"><value>Refresh</value></data>
   <data name="CloneSelected" xml:space="preserve"><value>Clone selected repositories</value></data>
   <data name="UpdateSelected" xml:space="preserve"><value>Update selected repositories</value></data>

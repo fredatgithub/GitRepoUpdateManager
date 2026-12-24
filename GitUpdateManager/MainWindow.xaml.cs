@@ -8,6 +8,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Data;
 using System.Windows.Media;
 
 namespace GitUpdateManager
@@ -17,6 +18,7 @@ namespace GitUpdateManager
     private readonly System.Collections.ObjectModel.ObservableCollection<RepositoryItem>
       _repositories =
         new System.Collections.ObjectModel.ObservableCollection<RepositoryItem>();
+    private readonly ICollectionView _repositoryView;
     private string _token;
     private bool _initializingLanguage = true;
 
@@ -24,7 +26,9 @@ namespace GitUpdateManager
     {
       InitializeComponent();
       Title = Title + " - v" + typeof(MainWindow).Assembly.GetName().Version;
-      RepositoriesGrid.ItemsSource = _repositories;
+      _repositoryView = CollectionViewSource.GetDefaultView(_repositories);
+      _repositoryView.Filter = RepositoryMatchesFilter;
+      RepositoriesGrid.ItemsSource = _repositoryView;
       Closing += MainWindowClosing;
       Loaded += MainWindowLoaded;
 
@@ -109,6 +113,8 @@ namespace GitUpdateManager
       LoadRepositoriesButton.Content = UiText.Get("LoadRepositories");
       RepositoryFolderLabel.Text = UiText.Get("RepositoryFolder");
       BrowsePathButton.Content = UiText.Get("Browse");
+      RepositoryFilterBox.ToolTip = UiText.Get("RepositoryFilterHint");
+      FilterRepositoriesButton.Content = UiText.Get("RepositoryFilterButton");
       RepositoriesGrid.Columns[0].Header = UiText.Get("UpdateColumn");
       RepositoriesGrid.Columns[1].Header = UiText.Get("CloneColumn");
       RepositoriesGrid.Columns[2].Header = UiText.Get("RepositoryColumn");
@@ -123,6 +129,25 @@ namespace GitUpdateManager
     private void RepositoryPathChanged(object sender, RoutedEventArgs e)
     {
       UpdateLocalPaths();
+    }
+
+    private bool RepositoryMatchesFilter(object item)
+    {
+      RepositoryItem repository = item as RepositoryItem;
+      if (repository == null)
+      {
+        return false;
+      }
+
+      string filterText = RepositoryFilterBox.Text.Trim();
+      return String.IsNullOrWhiteSpace(filterText) ||
+        repository.FullName.IndexOf(
+          filterText, StringComparison.OrdinalIgnoreCase) >= 0;
+    }
+
+    private void FilterRepositoriesClick(object sender, RoutedEventArgs e)
+    {
+      _repositoryView.Refresh();
     }
 
     private void UpdateLocalPaths()
