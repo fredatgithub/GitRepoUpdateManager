@@ -63,12 +63,16 @@
   <data name="UpdateRepositoriesWait" xml:space="preserve"><value>Ausgewählte Repositorys werden aktualisiert...</value></data>
   <data name="CloneDestinationExistsFormat" xml:space="preserve"><value>Das Ziel ist bereits vorhanden: {0}</value></data>
   <data name="LocalRepositoryMissingFormat" xml:space="preserve"><value>Lokales Repository nicht gefunden: {0}</value></data>
-  <data name="OperationStatusFormat" xml:space="preserve"><value>{0} Repositorys {1}.</value></data>
+  <data name="OperationStatusFormat" xml:space="preserve"><value>{0} {1} {2}.</value></data>
   <data name="OperationFailuresFormat" xml:space="preserve"><value>{0} Vorgang(e) erfolgreich; {1} fehlgeschlagen: {2}</value></data>
   <data name="OperationFailuresTitle" xml:space="preserve"><value>Vorgänge mit Fehlern abgeschlossen</value></data>
-  <data name="CloneOperation" xml:space="preserve"><value>geklont</value></data>
-  <data name="UpdateOperation" xml:space="preserve"><value>aktualisiert</value></data>
-  <data name="OperationSuccessFormat" xml:space="preserve"><value>{0} Repository(s) erfolgreich {1}.</value></data>
+  <data name="OperationSuccessFormat" xml:space="preserve"><value>{0} {1} erfolgreich {2}.</value></data>
+  <data name="RepositorySingular" xml:space="preserve"><value>Repository</value></data>
+  <data name="RepositoryPlural" xml:space="preserve"><value>Repositorys</value></data>
+  <data name="CloneOperationSingular" xml:space="preserve"><value>geklont</value></data>
+  <data name="CloneOperationPlural" xml:space="preserve"><value>geklont</value></data>
+  <data name="UpdateOperationSingular" xml:space="preserve"><value>aktualisiert</value></data>
+  <data name="UpdateOperationPlural" xml:space="preserve"><value>aktualisiert</value></data>
   <data name="OperationSuccessTitle" xml:space="preserve"><value>Vorgänge abgeschlossen</value></data>
   <data name="RepositoryOutsideRoot" xml:space="preserve"><value>Der Repository-Pfad liegt außerhalb des Zielordners.</value></data>
   <data name="GitStartFailed" xml:space="preserve"><value>Git konnte nicht gestartet werden.</value></data>

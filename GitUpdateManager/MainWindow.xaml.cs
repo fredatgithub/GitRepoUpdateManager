@@ -635,10 +635,16 @@ namespace GitUpdateManager
         });
 
       UpdateLocalPaths();
-      string operation = UiText.Get(
-        clone ? "CloneOperation" : "UpdateOperation");
+      string repositoryLabel = UiText.Pluralize(
+        completed,
+        UiText.Get("RepositorySingular"),
+        UiText.Get("RepositoryPlural"));
+      string operationLabel = UiText.Pluralize(
+        completed,
+        UiText.Get(clone ? "CloneOperationSingular" : "UpdateOperationSingular"),
+        UiText.Get(clone ? "CloneOperationPlural" : "UpdateOperationPlural"));
       StatusText.Text = UiText.Format(
-        "OperationStatusFormat", completed, operation);
+        "OperationStatusFormat", completed, repositoryLabel, operationLabel);
 
       if (failures.Count > 0)
       {
@@ -657,7 +663,11 @@ namespace GitUpdateManager
       {
         MessageBox.Show(
           this,
-          UiText.Format("OperationSuccessFormat", completed, operation),
+          UiText.Format(
+            "OperationSuccessFormat",
+            completed,
+            repositoryLabel,
+            operationLabel),
           UiText.Get("OperationSuccessTitle"),
           MessageBoxButton.OK,
           MessageBoxImage.Information);

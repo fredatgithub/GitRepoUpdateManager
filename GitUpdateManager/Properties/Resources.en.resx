@@ -63,12 +63,16 @@
   <data name="UpdateRepositoriesWait" xml:space="preserve"><value>Updating selected repositories...</value></data>
   <data name="CloneDestinationExistsFormat" xml:space="preserve"><value>The destination already exists: {0}</value></data>
   <data name="LocalRepositoryMissingFormat" xml:space="preserve"><value>Local repository not found: {0}</value></data>
-  <data name="OperationStatusFormat" xml:space="preserve"><value>{0} repositories {1}.</value></data>
+  <data name="OperationStatusFormat" xml:space="preserve"><value>{0} {1} {2}.</value></data>
   <data name="OperationFailuresFormat" xml:space="preserve"><value>{0} operation(s) succeeded; {1} failed: {2}</value></data>
   <data name="OperationFailuresTitle" xml:space="preserve"><value>Operations completed with errors</value></data>
-  <data name="CloneOperation" xml:space="preserve"><value>cloned</value></data>
-  <data name="UpdateOperation" xml:space="preserve"><value>updated</value></data>
-  <data name="OperationSuccessFormat" xml:space="preserve"><value>{0} repositories {1} successfully.</value></data>
+  <data name="OperationSuccessFormat" xml:space="preserve"><value>{0} {1} {2} successfully.</value></data>
+  <data name="RepositorySingular" xml:space="preserve"><value>repository</value></data>
+  <data name="RepositoryPlural" xml:space="preserve"><value>repositories</value></data>
+  <data name="CloneOperationSingular" xml:space="preserve"><value>cloned</value></data>
+  <data name="CloneOperationPlural" xml:space="preserve"><value>cloned</value></data>
+  <data name="UpdateOperationSingular" xml:space="preserve"><value>updated</value></data>
+  <data name="UpdateOperationPlural" xml:space="preserve"><value>updated</value></data>
   <data name="OperationSuccessTitle" xml:space="preserve"><value>Operations completed</value></data>
   <data name="RepositoryOutsideRoot" xml:space="preserve"><value>The repository path is outside the destination folder.</value></data>
   <data name="GitStartFailed" xml:space="preserve"><value>Git could not be started.</value></data>

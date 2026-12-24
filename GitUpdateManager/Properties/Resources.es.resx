@@ -63,12 +63,16 @@
   <data name="UpdateRepositoriesWait" xml:space="preserve"><value>Actualizando los repositorios seleccionados...</value></data>
   <data name="CloneDestinationExistsFormat" xml:space="preserve"><value>La ruta de destino ya existe: {0}</value></data>
   <data name="LocalRepositoryMissingFormat" xml:space="preserve"><value>No se encuentra el repositorio local: {0}</value></data>
-  <data name="OperationStatusFormat" xml:space="preserve"><value>{0} repositorios {1}.</value></data>
+  <data name="OperationStatusFormat" xml:space="preserve"><value>{0} {1} {2}.</value></data>
   <data name="OperationFailuresFormat" xml:space="preserve"><value>{0} operación(es) completada(s); {1} fallida(s): {2}</value></data>
   <data name="OperationFailuresTitle" xml:space="preserve"><value>Operaciones completadas con errores</value></data>
-  <data name="CloneOperation" xml:space="preserve"><value>clonado(s)</value></data>
-  <data name="UpdateOperation" xml:space="preserve"><value>actualizado(s)</value></data>
-  <data name="OperationSuccessFormat" xml:space="preserve"><value>{0} repositorio(s) {1} correctamente.</value></data>
+  <data name="OperationSuccessFormat" xml:space="preserve"><value>{0} {1} {2} correctamente.</value></data>
+  <data name="RepositorySingular" xml:space="preserve"><value>repositorio</value></data>
+  <data name="RepositoryPlural" xml:space="preserve"><value>repositorios</value></data>
+  <data name="CloneOperationSingular" xml:space="preserve"><value>clonado</value></data>
+  <data name="CloneOperationPlural" xml:space="preserve"><value>clonados</value></data>
+  <data name="UpdateOperationSingular" xml:space="preserve"><value>actualizado</value></data>
+  <data name="UpdateOperationPlural" xml:space="preserve"><value>actualizados</value></data>
   <data name="OperationSuccessTitle" xml:space="preserve"><value>Operaciones completadas</value></data>
   <data name="RepositoryOutsideRoot" xml:space="preserve"><value>La ruta del repositorio está fuera de la carpeta de destino.</value></data>
   <data name="GitStartFailed" xml:space="preserve"><value>No se pudo iniciar Git.</value></data>

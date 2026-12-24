@@ -173,12 +173,16 @@
   <data name="UpdateRepositoriesWait" xml:space="preserve"><value>Mise à jour des dépôts sélectionnés…</value></data>
   <data name="CloneDestinationExistsFormat" xml:space="preserve"><value>Le chemin de destination existe déjà : {0}</value></data>
   <data name="LocalRepositoryMissingFormat" xml:space="preserve"><value>Le dépôt local est introuvable : {0}</value></data>
-  <data name="OperationStatusFormat" xml:space="preserve"><value>{0} dépôt(s) {1}.</value></data>
+  <data name="OperationStatusFormat" xml:space="preserve"><value>{0} {1} {2}.</value></data>
   <data name="OperationFailuresFormat" xml:space="preserve"><value>{0} opération(s) réussie(s), {1} en échec : {2}</value></data>
   <data name="OperationFailuresTitle" xml:space="preserve"><value>Opérations terminées avec des erreurs</value></data>
-  <data name="CloneOperation" xml:space="preserve"><value>cloné(s)</value></data>
-  <data name="UpdateOperation" xml:space="preserve"><value>mis à jour</value></data>
-  <data name="OperationSuccessFormat" xml:space="preserve"><value>{0} dépôt(s) {1} avec succès.</value></data>
+  <data name="OperationSuccessFormat" xml:space="preserve"><value>{0} {1} {2} avec succès.</value></data>
+  <data name="RepositorySingular" xml:space="preserve"><value>dépôt</value></data>
+  <data name="RepositoryPlural" xml:space="preserve"><value>dépôts</value></data>
+  <data name="CloneOperationSingular" xml:space="preserve"><value>cloné</value></data>
+  <data name="CloneOperationPlural" xml:space="preserve"><value>clonés</value></data>
+  <data name="UpdateOperationSingular" xml:space="preserve"><value>mis à jour</value></data>
+  <data name="UpdateOperationPlural" xml:space="preserve"><value>mis à jour</value></data>
   <data name="OperationSuccessTitle" xml:space="preserve"><value>Opérations terminées</value></data>
   <data name="RepositoryOutsideRoot" xml:space="preserve"><value>Le chemin du dépôt sort du dossier de destination.</value></data>
   <data name="GitStartFailed" xml:space="preserve"><value>Git n’a pas pu démarrer.</value></data>
