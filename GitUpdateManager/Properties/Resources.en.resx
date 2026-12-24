@@ -16,6 +16,8 @@
   <data name="RepositoryFilterButton" xml:space="preserve"><value>Filter</value></data>
   <data name="ClearRepositoryFilterButton" xml:space="preserve"><value>Clear</value></data>
   <data name="RepositoryFilterHint" xml:space="preserve"><value>Filter by repository name</value></data>
+  <data name="RepositoryCountFormat" xml:space="preserve"><value>Repositories: {0}</value></data>
+  <data name="WindowTitleRepositoryCountFormat" xml:space="preserve"><value>{0} ({1} repositories)</value></data>
   <data name="OpenRepositoryFailedTitle" xml:space="preserve"><value>Could not open repository</value></data>
   <data name="OpenRepositoryFailedFormat" xml:space="preserve"><value>Could not open local folder "{0}": {1}</value></data>
   <data name="Refresh" xml:space="preserve"><value>Refresh</value></data>
@@ -43,7 +45,8 @@
   <data name="TokenTestFailedFormat" xml:space="preserve"><value>The token could not be validated: {0}</value></data>
   <data name="TokenNeededForLoadStatus" xml:space="preserve"><value>Enter your token in the GitHub tab.</value></data>
   <data name="LoadRepositoriesWait" xml:space="preserve"><value>Loading GitHub repositories...</value></data>
-  <data name="RepositoriesLoadedFormat" xml:space="preserve"><value>{0} repositories loaded.</value></data>
+  <data name="RepositoriesLoadedSingularFormat" xml:space="preserve"><value>{0} repository loaded.</value></data>
+  <data name="RepositoriesLoadedPluralFormat" xml:space="preserve"><value>{0} repositories loaded.</value></data>
   <data name="LoadRepositoriesFailedStatus" xml:space="preserve"><value>Failed to load repositories.</value></data>
   <data name="LoadRepositoriesFailedTitle" xml:space="preserve"><value>GitHub error</value></data>
   <data name="LoadRepositoriesFailedFormat" xml:space="preserve"><value>Could not load GitHub repositories: {0}</value></data>

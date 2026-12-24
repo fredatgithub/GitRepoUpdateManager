@@ -21,13 +21,16 @@ namespace GitUpdateManager
       _repositories =
         new System.Collections.ObjectModel.ObservableCollection<RepositoryItem>();
     private readonly ICollectionView _repositoryView;
+    private string _windowTitleWithoutRepositoryCount;
     private string _token;
     private bool _initializingLanguage = true;
 
     public MainWindow()
     {
       InitializeComponent();
-      Title = Title + " - v" + typeof(MainWindow).Assembly.GetName().Version;
+      _windowTitleWithoutRepositoryCount =
+        Title + " - v" + typeof(MainWindow).Assembly.GetName().Version;
+      Title = _windowTitleWithoutRepositoryCount;
       _repositoryView = CollectionViewSource.GetDefaultView(_repositories);
       _repositoryView.Filter = RepositoryMatchesFilter;
       RepositoriesGrid.ItemsSource = _repositoryView;
@@ -127,6 +130,7 @@ namespace GitUpdateManager
       RefreshRepositoriesButton.Content = UiText.Get("Refresh");
       CloneRepositoriesButton.Content = UiText.Get("CloneSelected");
       UpdateRepositoriesButton.Content = UiText.Get("UpdateSelected");
+      UpdateRepositoryCount();
       StatusText.Text = String.Empty;
     }
 
@@ -179,7 +183,19 @@ namespace GitUpdateManager
         }
       }
 
+      UpdateRepositoryCount();
       UpdateRepositoryActionButtons();
+    }
+
+    private void UpdateRepositoryCount()
+    {
+      int repositoryCount = _repositories.Count;
+      RepositoryCountLabel.Text = UiText.Format(
+        "RepositoryCountFormat", repositoryCount);
+      Title = UiText.Format(
+        "WindowTitleRepositoryCountFormat",
+        _windowTitleWithoutRepositoryCount,
+        repositoryCount);
     }
 
     private void RepositoryPropertyChanged(
@@ -455,8 +471,13 @@ namespace GitUpdateManager
               _repositories.Add(repository);
             }
             UpdateLocalPaths();
-            StatusText.Text = UiText.Format(
-              "RepositoriesLoadedFormat", _repositories.Count);
+            int repositoryCount = _repositories.Count;
+            string repositoriesLoadedFormat = UiText.Pluralize(
+              repositoryCount,
+              UiText.Get("RepositoriesLoadedSingularFormat"),
+              UiText.Get("RepositoriesLoadedPluralFormat"));
+            StatusText.Text = String.Format(
+              UiText.Culture, repositoriesLoadedFormat, repositoryCount);
             MainTabs.SelectedIndex = 1;
           });
       }

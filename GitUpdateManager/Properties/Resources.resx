@@ -126,6 +126,8 @@
   <data name="RepositoryFilterButton" xml:space="preserve"><value>Filtrer</value></data>
   <data name="ClearRepositoryFilterButton" xml:space="preserve"><value>Effacer</value></data>
   <data name="RepositoryFilterHint" xml:space="preserve"><value>Filtrer par nom de dépôt</value></data>
+  <data name="RepositoryCountFormat" xml:space="preserve"><value>Nombre de dépôts : {0}</value></data>
+  <data name="WindowTitleRepositoryCountFormat" xml:space="preserve"><value>{0} ({1} dépôts)</value></data>
   <data name="OpenRepositoryFailedTitle" xml:space="preserve"><value>Impossible d’ouvrir le dépôt</value></data>
   <data name="OpenRepositoryFailedFormat" xml:space="preserve"><value>Impossible d’ouvrir le dossier local « {0} » : {1}</value></data>
   <data name="Refresh" xml:space="preserve"><value>Actualiser</value></data>
@@ -153,7 +155,8 @@
   <data name="TokenTestFailedFormat" xml:space="preserve"><value>Le jeton n’a pas pu être validé : {0}</value></data>
   <data name="TokenNeededForLoadStatus" xml:space="preserve"><value>Renseignez votre jeton dans l’onglet GitHub.</value></data>
   <data name="LoadRepositoriesWait" xml:space="preserve"><value>Chargement des dépôts GitHub…</value></data>
-  <data name="RepositoriesLoadedFormat" xml:space="preserve"><value>{0} dépôt(s) chargé(s).</value></data>
+  <data name="RepositoriesLoadedSingularFormat" xml:space="preserve"><value>{0} dépôt chargé.</value></data>
+  <data name="RepositoriesLoadedPluralFormat" xml:space="preserve"><value>{0} dépôts chargés.</value></data>
   <data name="LoadRepositoriesFailedStatus" xml:space="preserve"><value>Le chargement des dépôts a échoué.</value></data>
   <data name="LoadRepositoriesFailedTitle" xml:space="preserve"><value>Erreur GitHub</value></data>
   <data name="LoadRepositoriesFailedFormat" xml:space="preserve"><value>Impossible de charger les dépôts GitHub : {0}</value></data>

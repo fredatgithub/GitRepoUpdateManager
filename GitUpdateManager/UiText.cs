@@ -43,5 +43,10 @@ namespace GitUpdateManager
     {
       return String.Format(_culture, Get(key), arguments);
     }
+
+    public static string Pluralize(int count, string singular, string plural)
+    {
+      return count == 1 ? singular : plural;
+    }
   }
 }
