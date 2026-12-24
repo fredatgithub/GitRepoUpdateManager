@@ -81,12 +81,16 @@
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
                         <TextBox x:Name="RepositoryFilterBox"
                                  VerticalContentAlignment="Center" />
                         <Button x:Name="FilterRepositoriesButton" Grid.Column="1"
                                 Margin="8,0,0,0" Padding="10,4"
                                 Click="FilterRepositoriesClick" />
+                        <Button x:Name="ClearRepositoryFilterButton" Grid.Column="2"
+                                Margin="8,0,0,0" Padding="10,4"
+                                Click="ClearRepositoryFilterClick" />
                     </Grid>
                     <DataGrid x:Name="RepositoriesGrid" Grid.Row="2"
                               AutoGenerateColumns="False" CanUserAddRows="False"

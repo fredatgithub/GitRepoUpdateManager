@@ -14,6 +14,7 @@
   <data name="RepositoryFolder" xml:space="preserve"><value>Carpeta de repositorios:</value></data>
   <data name="Browse" xml:space="preserve"><value>Examinar...</value></data>
   <data name="RepositoryFilterButton" xml:space="preserve"><value>Filtrar</value></data>
+  <data name="ClearRepositoryFilterButton" xml:space="preserve"><value>Limpiar</value></data>
   <data name="RepositoryFilterHint" xml:space="preserve"><value>Filtrar por nombre del repositorio</value></data>
   <data name="OpenRepositoryFailedTitle" xml:space="preserve"><value>No se pudo abrir el repositorio</value></data>
   <data name="OpenRepositoryFailedFormat" xml:space="preserve"><value>No se pudo abrir la carpeta local "{0}": {1}</value></data>

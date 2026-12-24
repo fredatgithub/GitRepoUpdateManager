@@ -124,6 +124,7 @@
   <data name="RepositoryFolder" xml:space="preserve"><value>Dossier des dépôts :</value></data>
   <data name="Browse" xml:space="preserve"><value>Parcourir...</value></data>
   <data name="RepositoryFilterButton" xml:space="preserve"><value>Filtrer</value></data>
+  <data name="ClearRepositoryFilterButton" xml:space="preserve"><value>Effacer</value></data>
   <data name="RepositoryFilterHint" xml:space="preserve"><value>Filtrer par nom de dépôt</value></data>
   <data name="OpenRepositoryFailedTitle" xml:space="preserve"><value>Impossible d’ouvrir le dépôt</value></data>
   <data name="OpenRepositoryFailedFormat" xml:space="preserve"><value>Impossible d’ouvrir le dossier local « {0} » : {1}</value></data>

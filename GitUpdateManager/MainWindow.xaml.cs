@@ -116,6 +116,7 @@ namespace GitUpdateManager
       BrowsePathButton.Content = UiText.Get("Browse");
       RepositoryFilterBox.ToolTip = UiText.Get("RepositoryFilterHint");
       FilterRepositoriesButton.Content = UiText.Get("RepositoryFilterButton");
+      ClearRepositoryFilterButton.Content = UiText.Get("ClearRepositoryFilterButton");
       RepositoriesGrid.Columns[0].Header = UiText.Get("UpdateColumn");
       RepositoriesGrid.Columns[1].Header = UiText.Get("CloneColumn");
       RepositoriesGrid.Columns[2].Header = UiText.Get("RepositoryColumn");
@@ -148,6 +149,12 @@ namespace GitUpdateManager
 
     private void FilterRepositoriesClick(object sender, RoutedEventArgs e)
     {
+      _repositoryView.Refresh();
+    }
+
+    private void ClearRepositoryFilterClick(object sender, RoutedEventArgs e)
+    {
+      RepositoryFilterBox.Clear();
       _repositoryView.Refresh();
     }
 
