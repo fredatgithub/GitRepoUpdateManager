@@ -99,6 +99,7 @@
                               AutoGenerateColumns="False" CanUserAddRows="False"
                               IsReadOnly="False" SelectionMode="Extended"
                               HeadersVisibility="Column" GridLinesVisibility="Horizontal"
+                              ScrollViewer.HorizontalScrollBarVisibility="Auto"
                               MouseDoubleClick="RepositoriesGridMouseDoubleClick">
                         <DataGrid.Columns>
                             <DataGridTemplateColumn Header="À mettre à jour" Width="115">
@@ -168,14 +169,14 @@
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
                             <DataGridTextColumn Header="Dépôt" Binding="{Binding FullName}"
-                                IsReadOnly="True" Width="*" />
+                                IsReadOnly="True" MinWidth="180" Width="*" />
                             <DataGridTextColumn Header="Visibilité" Binding="{Binding Visibility}"
                                 IsReadOnly="True" Width="95" />
                             <DataGridTextColumn Header="Taille du dépôt (Ko)"
                                 Binding="{Binding SizeKilobytes, StringFormat={}{0:N0}}"
                                 IsReadOnly="True" Width="120" />
                             <DataGridTextColumn Header="Chemin local" Binding="{Binding LocalPath}"
-                                IsReadOnly="True" Width="2*" />
+                                IsReadOnly="True" MinWidth="220" Width="2*" />
                         </DataGrid.Columns>
                     </DataGrid>
                     <DockPanel Grid.Row="3" Margin="0,10,0,0">
