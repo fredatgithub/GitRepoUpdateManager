@@ -94,7 +94,8 @@ namespace GitUpdateManager
               Owner = repository.Owner.Login,
               Name = repository.Name,
               CloneUrl = repository.CloneUrl,
-              IsPrivate = repository.IsPrivate
+              IsPrivate = repository.IsPrivate,
+              SizeKilobytes = repository.SizeKilobytes
             });
           }
 

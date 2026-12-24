@@ -126,7 +126,8 @@ namespace GitUpdateManager
       RepositoriesGrid.Columns[1].Header = UiText.Get("CloneColumn");
       RepositoriesGrid.Columns[2].Header = UiText.Get("RepositoryColumn");
       RepositoriesGrid.Columns[3].Header = UiText.Get("VisibilityColumn");
-      RepositoriesGrid.Columns[4].Header = UiText.Get("LocalPathColumn");
+      RepositoriesGrid.Columns[4].Header = UiText.Get("RepositorySizeColumn");
+      RepositoriesGrid.Columns[5].Header = UiText.Get("LocalPathColumn");
       RefreshRepositoriesButton.Content = UiText.Get("Refresh");
       CloneRepositoriesButton.Content = UiText.Get("CloneSelected");
       UpdateRepositoriesButton.Content = UiText.Get("UpdateSelected");

@@ -27,6 +27,7 @@
   <data name="CloneColumn" xml:space="preserve"><value>Clone</value></data>
   <data name="RepositoryColumn" xml:space="preserve"><value>Repository</value></data>
   <data name="VisibilityColumn" xml:space="preserve"><value>Visibility</value></data>
+  <data name="RepositorySizeColumn" xml:space="preserve"><value>Repository size (KB)</value></data>
   <data name="LocalPathColumn" xml:space="preserve"><value>Local path</value></data>
   <data name="GitHubPrivate" xml:space="preserve"><value>Private</value></data>
   <data name="GitHubPublic" xml:space="preserve"><value>Public</value></data>

@@ -171,6 +171,9 @@
                                 IsReadOnly="True" Width="*" />
                             <DataGridTextColumn Header="Visibilité" Binding="{Binding Visibility}"
                                 IsReadOnly="True" Width="95" />
+                            <DataGridTextColumn Header="Taille du dépôt (Ko)"
+                                Binding="{Binding SizeKilobytes, StringFormat={}{0:N0}}"
+                                IsReadOnly="True" Width="120" />
                             <DataGridTextColumn Header="Chemin local" Binding="{Binding LocalPath}"
                                 IsReadOnly="True" Width="2*" />
                         </DataGrid.Columns>

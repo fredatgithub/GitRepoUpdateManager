@@ -137,6 +137,7 @@
   <data name="CloneColumn" xml:space="preserve"><value>À cloner</value></data>
   <data name="RepositoryColumn" xml:space="preserve"><value>Dépôt</value></data>
   <data name="VisibilityColumn" xml:space="preserve"><value>Visibilité</value></data>
+  <data name="RepositorySizeColumn" xml:space="preserve"><value>Taille du dépôt (Ko)</value></data>
   <data name="LocalPathColumn" xml:space="preserve"><value>Chemin local</value></data>
   <data name="GitHubPrivate" xml:space="preserve"><value>Privé</value></data>
   <data name="GitHubPublic" xml:space="preserve"><value>Public</value></data>

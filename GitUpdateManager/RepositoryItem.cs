@@ -22,6 +22,8 @@ namespace GitUpdateManager
     public string CloneUrl { get; set; }
     [DataMember]
     public bool IsPrivate { get; set; }
+    [DataMember]
+    public int? SizeKilobytes { get; set; }
 
     [IgnoreDataMember]
     [System.Xml.Serialization.XmlIgnore]
@@ -189,6 +191,9 @@ namespace GitUpdateManager
 
     [DataMember(Name = "private")]
     public bool IsPrivate { get; set; }
+
+    [DataMember(Name = "size")]
+    public int? SizeKilobytes { get; set; }
 
     [DataMember(Name = "owner")]
     public GitHubOwnerDto Owner { get; set; }
