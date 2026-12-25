@@ -41,6 +41,44 @@ namespace GitUpdateManager
       }
     }
 
+    internal async Task<GitHubParentRepositoryDto> GetRepositoryParentAsync(
+      string owner, string repositoryName)
+    {
+      string uri = "repos/" + Uri.EscapeDataString(owner) + "/" +
+        Uri.EscapeDataString(repositoryName);
+      using (HttpResponseMessage response = await _httpClient.GetAsync(uri))
+      {
+        string content = await response.Content.ReadAsStringAsync();
+        if (!response.IsSuccessStatusCode)
+        {
+          throw new InvalidOperationException(
+            UiText.Format(
+              "GitHubResponseFormat",
+              (int)response.StatusCode,
+              response.ReasonPhrase,
+              content));
+        }
+
+        GitHubRepositoryDto repository;
+        using (MemoryStream stream = new MemoryStream(
+          System.Text.Encoding.UTF8.GetBytes(content)))
+        {
+          DataContractJsonSerializer serializer =
+            new DataContractJsonSerializer(typeof(GitHubRepositoryDto));
+          repository =
+            (GitHubRepositoryDto)serializer.ReadObject(stream);
+        }
+
+        if (repository == null)
+        {
+          throw new InvalidDataException(
+            UiText.Get("GitHubRepositoryIncomplete"));
+        }
+
+        return repository.Parent;
+      }
+    }
+
     public async Task<List<RepositoryItem>> GetRepositoriesAsync()
     {
       List<RepositoryItem> repositories = new List<RepositoryItem>();

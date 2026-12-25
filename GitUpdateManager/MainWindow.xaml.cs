@@ -716,84 +716,114 @@ namespace GitUpdateManager
           : "LogUpdateOperation");
       WriteLog(UiText.Format("LogOperationStartedFormat", operation));
 
-      await RunWithWaitingAsync(
-        clone ? UiText.Get("CloneRepositoriesWait") :
-          updateForks
-            ? UiText.Get("UpdateForksWait")
-            : UiText.Get("UpdateRepositoriesWait"),
-        async delegate
-        {
-          foreach (RepositoryItem repository in selected)
+      using (GitHubRepositoryClient githubClient =
+        new GitHubRepositoryClient(_token))
+      {
+        await RunWithWaitingAsync(
+          clone ? UiText.Get("CloneRepositoriesWait") :
+            updateForks
+              ? UiText.Get("UpdateForksWait")
+              : UiText.Get("UpdateRepositoriesWait"),
+          async delegate
           {
-            string destination;
-            try
+            foreach (RepositoryItem repository in selected)
             {
-              WriteLog(UiText.Format(
-                "LogRepositoryOperationStartedFormat",
-                repository.FullName,
-                operation));
-              destination = GetRepositoryPath(rootPath, repository);
-              if (clone)
+              string destination;
+              try
               {
-                if (Directory.Exists(destination) ||
-                    File.Exists(destination))
+                WriteLog(UiText.Format(
+                  "LogRepositoryOperationStartedFormat",
+                  repository.FullName,
+                  operation));
+                destination = GetRepositoryPath(rootPath, repository);
+                if (clone)
                 {
-                  throw new IOException(
-                    UiText.Format("CloneDestinationExistsFormat", destination));
-                }
+                  if (Directory.Exists(destination) ||
+                      File.Exists(destination))
+                  {
+                    throw new IOException(
+                      UiText.Format("CloneDestinationExistsFormat", destination));
+                  }
 
-                Directory.CreateDirectory(Path.GetDirectoryName(destination));
-                await RunGitAsync(
-                  "clone -- " + QuoteArgument(repository.CloneUrl) + " " +
-                  QuoteArgument(destination),
-                  Path.GetDirectoryName(destination),
-                  _token);
-              }
-              else
-              {
-                if (!Directory.Exists(destination) ||
-                    (!Directory.Exists(Path.Combine(destination, ".git")) &&
-                     !File.Exists(Path.Combine(destination, ".git"))))
-                {
-                  throw new DirectoryNotFoundException(
-                    UiText.Format("LocalRepositoryMissingFormat", destination));
-                }
-
-                if (repository.IsFork)
-                {
-                  await EnsureUpstreamRemoteAsync(
-                    repository, destination, _token);
-                  await RunGitAsync("fetch upstream", destination, _token);
-                }
-
-                if (updateForks)
-                {
-                  await UpdateForkFromUpstreamAsync(
-                    repository, destination, _token);
+                  Directory.CreateDirectory(Path.GetDirectoryName(destination));
+                  await RunGitAsync(
+                    "clone -- " + QuoteArgument(repository.CloneUrl) + " " +
+                    QuoteArgument(destination),
+                    Path.GetDirectoryName(destination),
+                    _token);
                 }
                 else
                 {
-                  await RunGitAsync("pull --ff-only", destination, _token);
+                  if (!Directory.Exists(destination) ||
+                      (!Directory.Exists(Path.Combine(destination, ".git")) &&
+                       !File.Exists(Path.Combine(destination, ".git"))))
+                  {
+                    throw new DirectoryNotFoundException(
+                      UiText.Format("LocalRepositoryMissingFormat", destination));
+                  }
+
+                  if (repository.IsFork)
+                  {
+                    if (String.IsNullOrWhiteSpace(repository.UpstreamCloneUrl) ||
+                        (updateForks &&
+                         String.IsNullOrWhiteSpace(repository.DefaultBranch)))
+                    {
+                      GitHubParentRepositoryDto parent =
+                        await githubClient.GetRepositoryParentAsync(
+                          repository.Owner, repository.Name);
+                      if (parent != null)
+                      {
+                        repository.UpstreamCloneUrl = parent.CloneUrl;
+                        repository.DefaultBranch = parent.DefaultBranch;
+                      }
+                    }
+
+                    if (String.IsNullOrWhiteSpace(repository.UpstreamCloneUrl))
+                    {
+                      throw new InvalidOperationException(
+                        UiText.Get("ForkUpstreamUrlMissing"));
+                    }
+                    if (updateForks &&
+                        String.IsNullOrWhiteSpace(repository.DefaultBranch))
+                    {
+                      throw new InvalidOperationException(
+                        UiText.Get("ForkDefaultBranchMissing"));
+                    }
+
+                    await EnsureUpstreamRemoteAsync(
+                      repository, destination, _token);
+                    await RunGitAsync("fetch upstream", destination, _token);
+                  }
+
+                  if (updateForks)
+                  {
+                    await UpdateForkFromUpstreamAsync(
+                      repository, destination, _token);
+                  }
+                  else
+                  {
+                    await RunGitAsync("pull --ff-only", destination, _token);
+                  }
+                  repository.UpdateSucceeded = true;
                 }
-                repository.UpdateSucceeded = true;
+                completed++;
+                WriteLog(UiText.Format(
+                  "LogRepositoryOperationSucceededFormat",
+                  repository.FullName,
+                  operation));
               }
-              completed++;
-              WriteLog(UiText.Format(
-                "LogRepositoryOperationSucceededFormat",
-                repository.FullName,
-                operation));
+              catch (Exception exception)
+              {
+                failures.Add(repository.FullName + " : " + exception.Message);
+                WriteLog(UiText.Format(
+                  "LogRepositoryOperationFailedFormat",
+                  repository.FullName,
+                  operation,
+                  exception.Message), true);
+              }
             }
-            catch (Exception exception)
-            {
-              failures.Add(repository.FullName + " : " + exception.Message);
-              WriteLog(UiText.Format(
-                "LogRepositoryOperationFailedFormat",
-                repository.FullName,
-                operation,
-                exception.Message), true);
-            }
-          }
-        });
+          });
+      }
 
       UpdateLocalPaths();
       string repositoryLabel = UiText.Pluralize(
