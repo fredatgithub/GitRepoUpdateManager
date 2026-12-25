@@ -7,6 +7,31 @@
   <data name="LanguageLabel" xml:space="preserve"><value>Sprache der Benutzeroberfläche:</value></data>
   <data name="GitHubTab" xml:space="preserve"><value>GitHub</value></data>
   <data name="RepositoriesTab" xml:space="preserve"><value>Repositorys</value></data>
+  <data name="LogTab" xml:space="preserve"><value>Protokoll</value></data>
+  <data name="LogLevelInfo" xml:space="preserve"><value>INFO</value></data>
+  <data name="LogLevelError" xml:space="preserve"><value>FEHLER</value></data>
+  <data name="LogSessionStarted" xml:space="preserve"><value>Sitzung gestartet.</value></data>
+  <data name="LogSessionEnded" xml:space="preserve"><value>Sitzung beendet.</value></data>
+  <data name="LogTokenSaved" xml:space="preserve"><value>GitHub-Token gespeichert (Wert ausgeblendet).</value></data>
+  <data name="LogTokenRequired" xml:space="preserve"><value>Vorgang abgebrochen: GitHub-Token fehlt.</value></data>
+  <data name="LogTokenTestOperation" xml:space="preserve"><value>GitHub-Token testen</value></data>
+  <data name="LogLoadOperation" xml:space="preserve"><value>GitHub-Repositorys laden</value></data>
+  <data name="LogCloneOperation" xml:space="preserve"><value>Repositorys klonen</value></data>
+  <data name="LogUpdateOperation" xml:space="preserve"><value>Repositorys aktualisieren</value></data>
+  <data name="LogForkUpdateOperation" xml:space="preserve"><value>Forks synchronisieren</value></data>
+  <data name="LogOperationStartedFormat" xml:space="preserve"><value>Gestartet: {0}.</value></data>
+  <data name="LogOperationSucceededFormat" xml:space="preserve"><value>Abgeschlossen: {0}.</value></data>
+  <data name="LogOperationFailedFormat" xml:space="preserve"><value>{0} fehlgeschlagen: {1}</value></data>
+  <data name="LogRepositoryOperationStartedFormat" xml:space="preserve"><value>{0}: {1} gestartet.</value></data>
+  <data name="LogRepositoryOperationSucceededFormat" xml:space="preserve"><value>{0}: {1} erfolgreich abgeschlossen.</value></data>
+  <data name="LogRepositoryOperationFailedFormat" xml:space="preserve"><value>{0}: {1} fehlgeschlagen: {2}</value></data>
+  <data name="LogOperationSummaryFormat" xml:space="preserve"><value>Zusammenfassung: {0} erfolgreich, {1} fehlgeschlagen.</value></data>
+  <data name="LogGitCommandFormat" xml:space="preserve"><value>Git-Befehl: {0}</value></data>
+  <data name="LogGitCommandSucceededFormat" xml:space="preserve"><value>Git-Befehl abgeschlossen: {0}</value></data>
+  <data name="LogGitCommandFailedFormat" xml:space="preserve"><value>Git-Befehl "{0}" fehlgeschlagen: {1}</value></data>
+  <data name="LogGitOutputFormat" xml:space="preserve"><value>Git-Ausgabe: {0}</value></data>
+  <data name="LogFileWriteFailedTitle" xml:space="preserve"><value>Protokoll konnte nicht geschrieben werden</value></data>
+  <data name="LogFileWriteFailedFormat" xml:space="preserve"><value>Protokoll konnte nicht in "{0}" geschrieben werden: {1}</value></data>
   <data name="TokenTitle" xml:space="preserve"><value>Persönlicher GitHub-Zugriffstoken</value></data>
   <data name="TokenDescription" xml:space="preserve"><value>Der Token wird für Ihr Windows-Konto verschlüsselt und neben der Anwendung in tokent.txt gespeichert.</value></data>
   <data name="SaveTestToken" xml:space="preserve"><value>Token speichern und testen</value></data>
@@ -20,6 +45,7 @@
   <data name="WindowTitleRepositoryCountFormat" xml:space="preserve"><value>{0} ({1} Repositorys)</value></data>
   <data name="OpenRepositoryFailedTitle" xml:space="preserve"><value>Repository konnte nicht geöffnet werden</value></data>
   <data name="OpenRepositoryFailedFormat" xml:space="preserve"><value>Lokaler Ordner "{0}" konnte nicht geöffnet werden: {1}</value></data>
+  <data name="RepositoryPathInvalidLogFormat" xml:space="preserve"><value>Ungültiger Repository-Ordner: {0}</value></data>
   <data name="Refresh" xml:space="preserve"><value>Aktualisieren</value></data>
   <data name="CloneSelected" xml:space="preserve"><value>Ausgewählte Repositorys klonen</value></data>
   <data name="UpdateSelected" xml:space="preserve"><value>Ausgewählte Repositorys aktualisieren</value></data>

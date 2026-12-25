@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Diagnostics;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Security.Cryptography;
@@ -21,9 +22,15 @@ namespace GitUpdateManager
       _repositories =
         new System.Collections.ObjectModel.ObservableCollection<RepositoryItem>();
     private readonly ICollectionView _repositoryView;
+    private readonly string _logFilePath = Path.Combine(
+      AppDomain.CurrentDomain.BaseDirectory,
+      "LogGitRepoUpdateManager-" +
+        DateTime.Now.ToString("yyyy_MM_dd-HH_mm_ss", CultureInfo.InvariantCulture) +
+        ".log");
     private string _windowTitleWithoutRepositoryCount;
     private string _token;
     private bool _initializingLanguage = true;
+    private bool _logFileWriteErrorReported;
 
     public MainWindow()
     {
@@ -69,6 +76,8 @@ namespace GitUpdateManager
       }
       catch (Exception exception)
       {
+        WriteLog(
+          UiText.Format("SettingsLoadErrorFormat", exception.Message), true);
         MessageBox.Show(
           this,
           UiText.Format("SettingsLoadErrorFormat", exception.Message),
@@ -85,6 +94,7 @@ namespace GitUpdateManager
       UiText.SetLanguage(language);
       ApplyLocalization();
       _initializingLanguage = false;
+      WriteLog(UiText.Get("LogSessionStarted"));
     }
 
     private void LanguageSelectionChanged(object sender, RoutedEventArgs e)
@@ -113,6 +123,7 @@ namespace GitUpdateManager
       LanguageLabel.Text = UiText.Get("LanguageLabel");
       GitHubTab.Header = UiText.Get("GitHubTab");
       RepositoriesTab.Header = UiText.Get("RepositoriesTab");
+      LogTab.Header = UiText.Get("LogTab");
       TokenSectionTitle.Text = UiText.Get("TokenTitle");
       TokenDescription.Text = UiText.Get("TokenDescription");
       TestTokenButton.Content = UiText.Get("SaveTestToken");
@@ -136,6 +147,69 @@ namespace GitUpdateManager
       UpdateRepositoriesButton.Content = UiText.Get("UpdateSelected");
       UpdateRepositoryCount();
       StatusText.Text = String.Empty;
+    }
+
+    private void WriteLog(string message, bool isError = false)
+    {
+      string level = UiText.Get(isError ? "LogLevelError" : "LogLevelInfo");
+      string timestamp = DateTime.Now.ToString("G", UiText.Culture);
+      string singleLineMessage = message
+        .Replace("\r", " ")
+        .Replace("\n", " ");
+      string entry = String.Format(
+        UiText.Culture, "[{0}] [{1}] {2}", timestamp, level, singleLineMessage);
+      AppendLogEntry(entry);
+
+      try
+      {
+        File.AppendAllText(
+          _logFilePath, entry + Environment.NewLine, new UTF8Encoding(false));
+        _logFileWriteErrorReported = false;
+      }
+      catch (IOException exception)
+      {
+        ReportLogFileWriteError(exception);
+      }
+      catch (UnauthorizedAccessException exception)
+      {
+        ReportLogFileWriteError(exception);
+      }
+      catch (System.Security.SecurityException exception)
+      {
+        ReportLogFileWriteError(exception);
+      }
+    }
+
+    private void AppendLogEntry(string entry)
+    {
+      LogTextBox.AppendText(entry + Environment.NewLine);
+      LogTextBox.ScrollToEnd();
+    }
+
+    private void ReportLogFileWriteError(Exception exception)
+    {
+      string timestamp = DateTime.Now.ToString("G", UiText.Culture);
+      string entry = String.Format(
+        UiText.Culture,
+        "[{0}] [{1}] {2}",
+        timestamp,
+        UiText.Get("LogLevelError"),
+        UiText.Format(
+          "LogFileWriteFailedFormat", _logFilePath, exception.Message));
+      AppendLogEntry(entry);
+
+      if (_logFileWriteErrorReported)
+      {
+        return;
+      }
+
+      _logFileWriteErrorReported = true;
+      MessageBox.Show(
+        this,
+        UiText.Format("LogFileWriteFailedFormat", _logFilePath, exception.Message),
+        UiText.Get("LogFileWriteFailedTitle"),
+        MessageBoxButton.OK,
+        MessageBoxImage.Error);
     }
 
     private void RepositoryPathChanged(object sender, RoutedEventArgs e)
@@ -247,6 +321,10 @@ namespace GitUpdateManager
       }
       catch (Exception exception)
       {
+        WriteLog(
+          UiText.Format(
+            "OpenRepositoryFailedFormat", repository.LocalPath, exception.Message),
+          true);
         MessageBox.Show(
           this,
           UiText.Format(
@@ -301,9 +379,12 @@ namespace GitUpdateManager
             ? WindowState.Maximized.ToString()
             : WindowState.Normal.ToString()
         });
+        WriteLog(UiText.Get("LogSessionEnded"));
       }
       catch (Exception exception)
       {
+        WriteLog(
+          UiText.Format("SettingsSaveErrorFormat", exception.Message), true);
         e.Cancel = true;
         MessageBox.Show(
           this,
@@ -355,6 +436,7 @@ namespace GitUpdateManager
       string token = TokenBox.Password.Trim();
       if (String.IsNullOrWhiteSpace(token))
       {
+        WriteLog(UiText.Get("LogTokenRequired"), true);
         MessageBox.Show(
           this, UiText.Get("TokenRequired"), UiText.Get("TokenRequiredTitle"),
           MessageBoxButton.OK, MessageBoxImage.Warning);
@@ -365,9 +447,12 @@ namespace GitUpdateManager
       {
         RepositorySettingsStore.SaveToken(token);
         _token = token;
+        WriteLog(UiText.Get("LogTokenSaved"));
       }
       catch (Exception exception)
       {
+        WriteLog(
+          UiText.Format("TokenSaveErrorFormat", exception.Message), true);
         MessageBox.Show(
           this,
           UiText.Format("TokenSaveErrorFormat", exception.Message),
@@ -383,6 +468,8 @@ namespace GitUpdateManager
     private async Task TestTokenAsync(string token)
     {
       ResetTokenTestStatus();
+      string operation = UiText.Get("LogTokenTestOperation");
+      WriteLog(UiText.Format("LogOperationStartedFormat", operation));
       try
       {
         await RunWithWaitingAsync(
@@ -398,10 +485,14 @@ namespace GitUpdateManager
         TestTokenButton.Background = Brushes.ForestGreen;
         TestTokenButton.Foreground = Brushes.White;
         StatusText.Text = UiText.Get("TokenValidStatus");
+        WriteLog(UiText.Format("LogOperationSucceededFormat", operation));
       }
       catch (Exception exception)
       {
         StatusText.Text = UiText.Get("TokenTestFailedStatus");
+        WriteLog(
+          UiText.Format("LogOperationFailedFormat", operation, exception.Message),
+          true);
         MessageBox.Show(
           this,
           UiText.Format("TokenTestFailedFormat", exception.Message),
@@ -430,10 +521,13 @@ namespace GitUpdateManager
 
     private async Task RefreshRepositoriesAsync()
     {
+      string operation = UiText.Get("LogLoadOperation");
+      WriteLog(UiText.Format("LogOperationStartedFormat", operation));
       string token = TokenBox.Password.Trim();
       if (String.IsNullOrWhiteSpace(token))
       {
         StatusText.Text = UiText.Get("TokenNeededForLoadStatus");
+        WriteLog(UiText.Get("LogTokenRequired"), true);
         return;
       }
 
@@ -485,12 +579,17 @@ namespace GitUpdateManager
               UiText.Get("RepositoriesLoadedPluralFormat"));
             StatusText.Text = String.Format(
               UiText.Culture, repositoriesLoadedFormat, repositoryCount);
+            WriteLog(StatusText.Text);
+            WriteLog(UiText.Format("LogOperationSucceededFormat", operation));
             MainTabs.SelectedIndex = 1;
           });
       }
       catch (Exception exception)
       {
         StatusText.Text = UiText.Get("LoadRepositoriesFailedStatus");
+        WriteLog(
+          UiText.Format("LogOperationFailedFormat", operation, exception.Message),
+          true);
         MessageBox.Show(
           this,
           UiText.Format("LoadRepositoriesFailedFormat", exception.Message),
@@ -549,6 +648,11 @@ namespace GitUpdateManager
 
       if (selected.Count == 0)
       {
+        WriteLog(UiText.Get(clone
+          ? "SelectCloneRepository"
+          : updateForks
+            ? "SelectForkUpdateRepository"
+            : "SelectUpdateRepository"), true);
         MessageBox.Show(
           this,
           clone
@@ -565,6 +669,7 @@ namespace GitUpdateManager
       _token = TokenBox.Password.Trim();
       if (String.IsNullOrWhiteSpace(_token))
       {
+        WriteLog(UiText.Get("LogTokenRequired"), true);
         MessageBox.Show(
           this, UiText.Get("TokenNeededForGit"),
           UiText.Get("TokenRequiredTitle"), MessageBoxButton.OK,
@@ -583,6 +688,9 @@ namespace GitUpdateManager
       }
       catch (Exception exception)
       {
+        WriteLog(
+          UiText.Format("RepositoryPathInvalidLogFormat", exception.Message),
+          true);
         MessageBox.Show(
           this, UiText.Format("InvalidRepositoryFolderFormat", exception.Message),
           UiText.Get("InvalidRepositoryFolderTitle"),
@@ -601,6 +709,13 @@ namespace GitUpdateManager
         }
       }
 
+      string operation = UiText.Get(clone
+        ? "LogCloneOperation"
+        : updateForks
+          ? "LogForkUpdateOperation"
+          : "LogUpdateOperation");
+      WriteLog(UiText.Format("LogOperationStartedFormat", operation));
+
       await RunWithWaitingAsync(
         clone ? UiText.Get("CloneRepositoriesWait") :
           updateForks
@@ -613,6 +728,10 @@ namespace GitUpdateManager
             string destination;
             try
             {
+              WriteLog(UiText.Format(
+                "LogRepositoryOperationStartedFormat",
+                repository.FullName,
+                operation));
               destination = GetRepositoryPath(rootPath, repository);
               if (clone)
               {
@@ -659,10 +778,19 @@ namespace GitUpdateManager
                 repository.UpdateSucceeded = true;
               }
               completed++;
+              WriteLog(UiText.Format(
+                "LogRepositoryOperationSucceededFormat",
+                repository.FullName,
+                operation));
             }
             catch (Exception exception)
             {
               failures.Add(repository.FullName + " : " + exception.Message);
+              WriteLog(UiText.Format(
+                "LogRepositoryOperationFailedFormat",
+                repository.FullName,
+                operation,
+                exception.Message), true);
             }
           }
         });
@@ -680,6 +808,9 @@ namespace GitUpdateManager
           updateForks ? "ForkUpdateOperationPlural" : "UpdateOperationPlural"));
       StatusText.Text = UiText.Format(
         "OperationStatusFormat", completed, repositoryLabel, operationLabel);
+      WriteLog(UiText.Format(
+        "LogOperationSummaryFormat", completed, failures.Count),
+        failures.Count > 0);
 
       if (failures.Count > 0)
       {
@@ -709,7 +840,7 @@ namespace GitUpdateManager
       }
     }
 
-    private static async Task EnsureUpstreamRemoteAsync(
+    private async Task EnsureUpstreamRemoteAsync(
       RepositoryItem repository, string workingDirectory, string token)
     {
       if (String.IsNullOrWhiteSpace(repository.UpstreamCloneUrl))
@@ -729,7 +860,7 @@ namespace GitUpdateManager
         workingDirectory, token);
     }
 
-    private static async Task UpdateForkFromUpstreamAsync(
+    private async Task UpdateForkFromUpstreamAsync(
       RepositoryItem repository, string workingDirectory, string token)
     {
       if (String.IsNullOrWhiteSpace(repository.DefaultBranch))
@@ -786,9 +917,10 @@ namespace GitUpdateManager
       return destination;
     }
 
-    private static async Task<string> RunGitAsync(
+    private async Task<string> RunGitAsync(
       string arguments, string workingDirectory, string token)
     {
+      WriteLog(UiText.Format("LogGitCommandFormat", arguments));
       ProcessStartInfo startInfo = new ProcessStartInfo
       {
         FileName = "git",
@@ -806,7 +938,11 @@ namespace GitUpdateManager
       {
         if (!process.Start())
         {
-          throw new InvalidOperationException(UiText.Get("GitStartFailed"));
+          string startError = UiText.Get("GitStartFailed");
+          WriteLog(
+            UiText.Format("LogGitCommandFailedFormat", arguments, startError),
+            true);
+          throw new InvalidOperationException(startError);
         }
 
         Task<string> standardOutput = process.StandardOutput.ReadToEndAsync();
@@ -815,8 +951,20 @@ namespace GitUpdateManager
         string output = (await standardOutput) + (await standardError);
         if (process.ExitCode != 0)
         {
-          throw new InvalidOperationException(
-            UiText.Format("GitExitCodeFormat", process.ExitCode, output.Trim()));
+          string error = UiText.Format(
+            "GitExitCodeFormat", process.ExitCode, output.Trim());
+          WriteLog(
+            UiText.Format("LogGitCommandFailedFormat", arguments, error), true);
+          throw new InvalidOperationException(error);
+        }
+
+        if (String.IsNullOrWhiteSpace(output))
+        {
+          WriteLog(UiText.Format("LogGitCommandSucceededFormat", arguments));
+        }
+        else
+        {
+          WriteLog(UiText.Format("LogGitOutputFormat", output.Trim()));
         }
         return output;
       }

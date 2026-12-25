@@ -117,6 +117,31 @@
   <data name="LanguageLabel" xml:space="preserve"><value>Langue de l’interface :</value></data>
   <data name="GitHubTab" xml:space="preserve"><value>GitHub</value></data>
   <data name="RepositoriesTab" xml:space="preserve"><value>Dépôts</value></data>
+  <data name="LogTab" xml:space="preserve"><value>Log</value></data>
+  <data name="LogLevelInfo" xml:space="preserve"><value>INFO</value></data>
+  <data name="LogLevelError" xml:space="preserve"><value>ERREUR</value></data>
+  <data name="LogSessionStarted" xml:space="preserve"><value>Session démarrée.</value></data>
+  <data name="LogSessionEnded" xml:space="preserve"><value>Session terminée.</value></data>
+  <data name="LogTokenSaved" xml:space="preserve"><value>Jeton GitHub enregistré (valeur masquée).</value></data>
+  <data name="LogTokenRequired" xml:space="preserve"><value>Opération interrompue : jeton GitHub manquant.</value></data>
+  <data name="LogTokenTestOperation" xml:space="preserve"><value>test du jeton GitHub</value></data>
+  <data name="LogLoadOperation" xml:space="preserve"><value>chargement des dépôts GitHub</value></data>
+  <data name="LogCloneOperation" xml:space="preserve"><value>clonage des dépôts</value></data>
+  <data name="LogUpdateOperation" xml:space="preserve"><value>mise à jour des dépôts</value></data>
+  <data name="LogForkUpdateOperation" xml:space="preserve"><value>synchronisation des forks</value></data>
+  <data name="LogOperationStartedFormat" xml:space="preserve"><value>Début : {0}.</value></data>
+  <data name="LogOperationSucceededFormat" xml:space="preserve"><value>Terminé : {0}.</value></data>
+  <data name="LogOperationFailedFormat" xml:space="preserve"><value>Échec de {0} : {1}</value></data>
+  <data name="LogRepositoryOperationStartedFormat" xml:space="preserve"><value>{0} : début de {1}.</value></data>
+  <data name="LogRepositoryOperationSucceededFormat" xml:space="preserve"><value>{0} : {1} terminé avec succès.</value></data>
+  <data name="LogRepositoryOperationFailedFormat" xml:space="preserve"><value>{0} : échec de {1} : {2}</value></data>
+  <data name="LogOperationSummaryFormat" xml:space="preserve"><value>Bilan : {0} réussite(s), {1} échec(s).</value></data>
+  <data name="LogGitCommandFormat" xml:space="preserve"><value>Commande Git : {0}</value></data>
+  <data name="LogGitCommandSucceededFormat" xml:space="preserve"><value>Commande Git terminée : {0}</value></data>
+  <data name="LogGitCommandFailedFormat" xml:space="preserve"><value>Échec de la commande Git « {0} » : {1}</value></data>
+  <data name="LogGitOutputFormat" xml:space="preserve"><value>Sortie Git : {0}</value></data>
+  <data name="LogFileWriteFailedTitle" xml:space="preserve"><value>Échec d’écriture du journal</value></data>
+  <data name="LogFileWriteFailedFormat" xml:space="preserve"><value>Impossible d’écrire le journal dans « {0} » : {1}</value></data>
   <data name="TokenTitle" xml:space="preserve"><value>Jeton d’accès personnel GitHub</value></data>
   <data name="TokenDescription" xml:space="preserve"><value>Le jeton est chiffré pour votre compte Windows et enregistré dans tokent.txt, à côté de l’application.</value></data>
   <data name="SaveTestToken" xml:space="preserve"><value>Enregistrer et tester le jeton</value></data>
@@ -130,6 +155,7 @@
   <data name="WindowTitleRepositoryCountFormat" xml:space="preserve"><value>{0} ({1} dépôts)</value></data>
   <data name="OpenRepositoryFailedTitle" xml:space="preserve"><value>Impossible d’ouvrir le dépôt</value></data>
   <data name="OpenRepositoryFailedFormat" xml:space="preserve"><value>Impossible d’ouvrir le dossier local « {0} » : {1}</value></data>
+  <data name="RepositoryPathInvalidLogFormat" xml:space="preserve"><value>Chemin de dépôts invalide : {0}</value></data>
   <data name="Refresh" xml:space="preserve"><value>Actualiser</value></data>
   <data name="CloneSelected" xml:space="preserve"><value>Cloner les dépôts cochés</value></data>
   <data name="UpdateSelected" xml:space="preserve"><value>Mettre à jour les dépôts cochés</value></data>

@@ -7,6 +7,31 @@
   <data name="LanguageLabel" xml:space="preserve"><value>Interface language:</value></data>
   <data name="GitHubTab" xml:space="preserve"><value>GitHub</value></data>
   <data name="RepositoriesTab" xml:space="preserve"><value>Repositories</value></data>
+  <data name="LogTab" xml:space="preserve"><value>Log</value></data>
+  <data name="LogLevelInfo" xml:space="preserve"><value>INFO</value></data>
+  <data name="LogLevelError" xml:space="preserve"><value>ERROR</value></data>
+  <data name="LogSessionStarted" xml:space="preserve"><value>Session started.</value></data>
+  <data name="LogSessionEnded" xml:space="preserve"><value>Session ended.</value></data>
+  <data name="LogTokenSaved" xml:space="preserve"><value>GitHub token saved (value redacted).</value></data>
+  <data name="LogTokenRequired" xml:space="preserve"><value>Operation stopped: GitHub token is missing.</value></data>
+  <data name="LogTokenTestOperation" xml:space="preserve"><value>GitHub token test</value></data>
+  <data name="LogLoadOperation" xml:space="preserve"><value>GitHub repository load</value></data>
+  <data name="LogCloneOperation" xml:space="preserve"><value>repository clone</value></data>
+  <data name="LogUpdateOperation" xml:space="preserve"><value>repository update</value></data>
+  <data name="LogForkUpdateOperation" xml:space="preserve"><value>fork synchronization</value></data>
+  <data name="LogOperationStartedFormat" xml:space="preserve"><value>Started: {0}.</value></data>
+  <data name="LogOperationSucceededFormat" xml:space="preserve"><value>Completed: {0}.</value></data>
+  <data name="LogOperationFailedFormat" xml:space="preserve"><value>{0} failed: {1}</value></data>
+  <data name="LogRepositoryOperationStartedFormat" xml:space="preserve"><value>{0}: starting {1}.</value></data>
+  <data name="LogRepositoryOperationSucceededFormat" xml:space="preserve"><value>{0}: {1} completed successfully.</value></data>
+  <data name="LogRepositoryOperationFailedFormat" xml:space="preserve"><value>{0}: {1} failed: {2}</value></data>
+  <data name="LogOperationSummaryFormat" xml:space="preserve"><value>Summary: {0} succeeded, {1} failed.</value></data>
+  <data name="LogGitCommandFormat" xml:space="preserve"><value>Git command: {0}</value></data>
+  <data name="LogGitCommandSucceededFormat" xml:space="preserve"><value>Git command completed: {0}</value></data>
+  <data name="LogGitCommandFailedFormat" xml:space="preserve"><value>Git command "{0}" failed: {1}</value></data>
+  <data name="LogGitOutputFormat" xml:space="preserve"><value>Git output: {0}</value></data>
+  <data name="LogFileWriteFailedTitle" xml:space="preserve"><value>Log write failed</value></data>
+  <data name="LogFileWriteFailedFormat" xml:space="preserve"><value>Could not write the log to "{0}": {1}</value></data>
   <data name="TokenTitle" xml:space="preserve"><value>GitHub personal access token</value></data>
   <data name="TokenDescription" xml:space="preserve"><value>The token is encrypted for your Windows account and saved in tokent.txt next to the application.</value></data>
   <data name="SaveTestToken" xml:space="preserve"><value>Save and test token</value></data>
@@ -20,6 +45,7 @@
   <data name="WindowTitleRepositoryCountFormat" xml:space="preserve"><value>{0} ({1} repositories)</value></data>
   <data name="OpenRepositoryFailedTitle" xml:space="preserve"><value>Could not open repository</value></data>
   <data name="OpenRepositoryFailedFormat" xml:space="preserve"><value>Could not open local folder "{0}": {1}</value></data>
+  <data name="RepositoryPathInvalidLogFormat" xml:space="preserve"><value>Invalid repository folder: {0}</value></data>
   <data name="Refresh" xml:space="preserve"><value>Refresh</value></data>
   <data name="CloneSelected" xml:space="preserve"><value>Clone selected repositories</value></data>
   <data name="UpdateSelected" xml:space="preserve"><value>Update selected repositories</value></data>

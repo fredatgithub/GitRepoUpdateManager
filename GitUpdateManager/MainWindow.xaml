@@ -228,6 +228,17 @@
                     </DockPanel>
                 </Grid>
             </TabItem>
+            <TabItem x:Name="LogTab" Header="Log">
+                <Grid Margin="12">
+                    <TextBox x:Name="LogTextBox"
+                             IsReadOnly="True"
+                             AcceptsReturn="True"
+                             TextWrapping="Wrap"
+                             VerticalScrollBarVisibility="Auto"
+                             HorizontalScrollBarVisibility="Auto"
+                             FontFamily="Consolas" />
+                </Grid>
+            </TabItem>
         </TabControl>
     </Grid>
 </Window>

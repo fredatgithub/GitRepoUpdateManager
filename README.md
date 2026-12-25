@@ -10,6 +10,8 @@ Application WPF permettant de gérer les dépôts GitHub accessibles avec un jet
 
 La langue de l’interface peut être choisie dans le premier onglet : français, anglais, espagnol ou allemand. Le choix est mémorisé.
 
+Le troisième onglet **Log** affiche les opérations et leurs erreurs avec la date et l’heure au format de la langue sélectionnée. Un fichier `LogGitRepoUpdateManager-YYYY_MM_JJ-HH_MM_SS.log` est créé à côté de l’application pour chaque session.
+
 Le jeton est chiffré avec DPAPI pour le compte Windows courant dans `tokent.txt`, à côté de l’application. La liste des dépôts est mise en cache dans `repositories.json` après chaque chargement réussi et restaurée au démarrage ; son actualisation depuis GitHub se fait uniquement avec le bouton **Charger les dépôts**. Le chemin ainsi que la taille, la position et l’état de la fenêtre sont enregistrés dans `repositories.xml` à la fermeture.
 
 ## English
@@ -23,5 +25,7 @@ WPF application for managing GitHub repositories accessible with a personal acce
 3. Select repositories using **Clone** or **Update**, then run the corresponding action. For forks, Update also fetches `upstream`. Use **Update from upstream** to synchronize selected forks: it merges the parent's default branch into the local default branch, then pushes to GitHub without force-pushing. The working tree must be clean and the local default branch active. A successful update is marked with a green check; a red cross in the upstream column indicates the repository is not a fork. Git must be installed and available in `PATH`.
 
 Choose the interface language in the first tab: French, English, Spanish, or German. The selection is remembered.
+
+The third **Log** tab displays operations and errors with date and time formatted for the selected language. A `LogGitRepoUpdateManager-YYYY_MM_DD-HH_MM_SS.log` file is created next to the application for each session.
 
 The token is encrypted with DPAPI for the current Windows account and stored in `tokent.txt` next to the application. If a token is saved, it is tested at startup. The repository list is cached in `repositories.json` after each successful load and restored at startup; it is fetched from GitHub only when **Charger les dépôts** is clicked. The repository path and the window size, position, and state are saved in `repositories.xml` when the application closes.
