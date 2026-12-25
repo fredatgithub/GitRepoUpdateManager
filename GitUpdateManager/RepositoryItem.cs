@@ -13,6 +13,7 @@ namespace GitUpdateManager
     private bool _updateSucceeded;
     private bool _canUpdate;
     private bool _canClone;
+    private bool _forkUpdateSelected;
 
     [DataMember]
     public string Name { get; set; }
@@ -24,6 +25,12 @@ namespace GitUpdateManager
     public bool IsPrivate { get; set; }
     [DataMember]
     public int? SizeKilobytes { get; set; }
+    [DataMember]
+    public bool IsFork { get; set; }
+    [DataMember]
+    public string UpstreamCloneUrl { get; set; }
+    [DataMember]
+    public string DefaultBranch { get; set; }
 
     [IgnoreDataMember]
     [System.Xml.Serialization.XmlIgnore]
@@ -57,6 +64,13 @@ namespace GitUpdateManager
           OnPropertyChanged();
         }
       }
+    }
+
+    [IgnoreDataMember]
+    [System.Xml.Serialization.XmlIgnore]
+    public bool CanUpdateFork
+    {
+      get { return IsFork && CanUpdate; }
     }
 
     public string FullName
@@ -120,6 +134,20 @@ namespace GitUpdateManager
       }
     }
 
+    [DataMember]
+    public bool ForkUpdateSelected
+    {
+      get { return _forkUpdateSelected; }
+      set
+      {
+        if (_forkUpdateSelected != value)
+        {
+          _forkUpdateSelected = value;
+          OnPropertyChanged();
+        }
+      }
+    }
+
     public event PropertyChangedEventHandler PropertyChanged;
 
     public void UpdateLocalPath(string repositoryRoot)
@@ -155,6 +183,7 @@ namespace GitUpdateManager
       CanClone = !directoryExists &&
         !String.IsNullOrEmpty(LocalPath) && !System.IO.File.Exists(LocalPath);
       CanUpdate = isGitRepository;
+      OnPropertyChanged(nameof(CanUpdateFork));
 
       if (!CanClone && CloneSelected)
       {
@@ -163,6 +192,10 @@ namespace GitUpdateManager
       if (!CanUpdate && UpdateSelected)
       {
         UpdateSelected = false;
+      }
+      if (!CanUpdate && ForkUpdateSelected)
+      {
+        ForkUpdateSelected = false;
       }
       if (!CanUpdate)
       {
@@ -195,8 +228,24 @@ namespace GitUpdateManager
     [DataMember(Name = "size")]
     public int? SizeKilobytes { get; set; }
 
+    [DataMember(Name = "fork")]
+    public bool IsFork { get; set; }
+
+    [DataMember(Name = "parent")]
+    public GitHubParentRepositoryDto Parent { get; set; }
+
     [DataMember(Name = "owner")]
     public GitHubOwnerDto Owner { get; set; }
+  }
+
+  [DataContract]
+  internal class GitHubParentRepositoryDto
+  {
+    [DataMember(Name = "clone_url")]
+    public string CloneUrl { get; set; }
+
+    [DataMember(Name = "default_branch")]
+    public string DefaultBranch { get; set; }
   }
 
   [DataContract]

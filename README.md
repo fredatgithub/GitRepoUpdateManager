@@ -6,7 +6,7 @@ Application WPF permettant de gérer les dépôts GitHub accessibles avec un jet
 
 1. Dans l’onglet **GitHub**, saisissez un jeton d’accès personnel. Cliquez sur **Enregistrer et tester le jeton** pour le chiffrer et vérifier son accès à GitHub ; le bouton devient vert si le test réussit. Cliquez ensuite sur **Charger les dépôts**. Le jeton doit autoriser la lecture des dépôts que vous souhaitez gérer.
 2. Dans l’onglet **Dépôts**, choisissez le dossier racine. Les dépôts sont rangés dans un sous-dossier par propriétaire, puis par nom.
-3. Cochez les dépôts dans **À cloner** ou **À mettre à jour**, puis lancez l’action correspondante. Une mise à jour réussie est signalée par une coche verte. Git doit être installé et accessible dans le `PATH`.
+3. Cochez les dépôts dans **À cloner** ou **À mettre à jour**, puis lancez l’action correspondante. Pour les forks, la mise à jour récupère aussi `upstream`. La colonne **Mettre à jour upstream** permet de sélectionner les forks à synchroniser : l’action fusionne la branche par défaut du parent dans la branche par défaut locale, puis pousse vers GitHub sans force-push. Le dépôt doit être propre et la branche locale par défaut active. Une mise à jour réussie est signalée par une coche verte ; une croix rouge dans la colonne upstream indique que le dépôt n’est pas un fork. Git doit être installé et accessible dans le `PATH`.
 
 La langue de l’interface peut être choisie dans le premier onglet : français, anglais, espagnol ou allemand. Le choix est mémorisé.
 
@@ -20,7 +20,7 @@ WPF application for managing GitHub repositories accessible with a personal acce
 
 1. In the **GitHub** tab, enter a personal access token. Click **Save and test token** to encrypt it and check access to GitHub; the button turns green when the test succeeds. Click **Load repositories** to load the repositories. The token must grant read access to the repositories you want to manage.
 2. In the **Repositories** tab, choose the root folder. Repositories are placed in a subfolder for each owner, then in a folder named after the repository.
-3. Select repositories using **Clone** or **Update**, then run the corresponding action. A successful update is marked with a green check. Git must be installed and available in `PATH`.
+3. Select repositories using **Clone** or **Update**, then run the corresponding action. For forks, Update also fetches `upstream`. Use **Update from upstream** to synchronize selected forks: it merges the parent's default branch into the local default branch, then pushes to GitHub without force-pushing. The working tree must be clean and the local default branch active. A successful update is marked with a green check; a red cross in the upstream column indicates the repository is not a fork. Git must be installed and available in `PATH`.
 
 Choose the interface language in the first tab: French, English, Spanish, or German. The selection is remembered.
 

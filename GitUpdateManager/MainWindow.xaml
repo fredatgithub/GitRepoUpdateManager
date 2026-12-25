@@ -141,6 +141,33 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
+                            <DataGridTemplateColumn Header="Mettre à jour upstream" Width="Auto">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Grid Width="30" Height="24">
+                                            <CheckBox x:Name="ForkUpdateCheckBox"
+                                                HorizontalAlignment="Center"
+                                                VerticalAlignment="Center"
+                                                IsChecked="{Binding ForkUpdateSelected, UpdateSourceTrigger=PropertyChanged}"
+                                                IsEnabled="{Binding CanUpdateFork}" />
+                                            <TextBlock x:Name="NotForkMark" Text="✖"
+                                                Foreground="Red" FontWeight="Bold"
+                                                FontSize="16" HorizontalAlignment="Center"
+                                                VerticalAlignment="Center"
+                                                IsHitTestVisible="False"
+                                                Visibility="Collapsed" />
+                                        </Grid>
+                                        <DataTemplate.Triggers>
+                                            <DataTrigger Binding="{Binding IsFork}" Value="False">
+                                                <Setter TargetName="ForkUpdateCheckBox"
+                                                    Property="Visibility" Value="Collapsed" />
+                                                <Setter TargetName="NotForkMark"
+                                                    Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                        </DataTemplate.Triggers>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
                             <DataGridTemplateColumn Header="À cloner" Width="Auto">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
@@ -184,6 +211,11 @@
                                 DockPanel.Dock="Right" Content="Actualiser"
                                 Padding="10,5" Margin="8,0,0,0"
                                 Click="RefreshRepositoriesClick" />
+                        <Button x:Name="UpdateForksButton"
+                                DockPanel.Dock="Right" Content="Mettre à jour les forks cochés"
+                                Padding="10,5" Margin="8,0,0,0"
+                                IsEnabled="False"
+                                Click="UpdateForksClick" />
                         <Button x:Name="CloneRepositoriesButton"
                                 DockPanel.Dock="Right" Content="Cloner les dépôts cochés"
                                 Padding="10,5" Margin="8,0,0,0"

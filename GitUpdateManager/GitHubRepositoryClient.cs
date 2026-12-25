@@ -83,7 +83,11 @@ namespace GitUpdateManager
             if (repository.Owner == null ||
                 String.IsNullOrWhiteSpace(repository.Owner.Login) ||
                 String.IsNullOrWhiteSpace(repository.Name) ||
-                String.IsNullOrWhiteSpace(repository.CloneUrl))
+                String.IsNullOrWhiteSpace(repository.CloneUrl) ||
+                (repository.IsFork &&
+                  (repository.Parent == null ||
+                   String.IsNullOrWhiteSpace(repository.Parent.CloneUrl) ||
+                   String.IsNullOrWhiteSpace(repository.Parent.DefaultBranch))))
             {
               throw new InvalidDataException(
                 UiText.Get("GitHubRepositoryIncomplete"));
@@ -95,7 +99,14 @@ namespace GitUpdateManager
               Name = repository.Name,
               CloneUrl = repository.CloneUrl,
               IsPrivate = repository.IsPrivate,
-              SizeKilobytes = repository.SizeKilobytes
+              SizeKilobytes = repository.SizeKilobytes,
+              IsFork = repository.IsFork,
+              UpstreamCloneUrl = repository.Parent == null
+                ? null
+                : repository.Parent.CloneUrl,
+              DefaultBranch = repository.Parent == null
+                ? null
+                : repository.Parent.DefaultBranch
             });
           }
 

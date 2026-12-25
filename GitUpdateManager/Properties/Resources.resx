@@ -133,7 +133,10 @@
   <data name="Refresh" xml:space="preserve"><value>Actualiser</value></data>
   <data name="CloneSelected" xml:space="preserve"><value>Cloner les dépôts cochés</value></data>
   <data name="UpdateSelected" xml:space="preserve"><value>Mettre à jour les dépôts cochés</value></data>
+  <data name="UpdateForksSelected" xml:space="preserve"><value>Mettre à jour les forks cochés</value></data>
+  <data name="UpdateForksTooltip" xml:space="preserve"><value>Récupère upstream, fusionne dans la branche par défaut puis pousse sur GitHub, sans force-push.</value></data>
   <data name="UpdateColumn" xml:space="preserve"><value>À mettre à jour</value></data>
+  <data name="ForkUpdateColumn" xml:space="preserve"><value>Mettre à jour upstream</value></data>
   <data name="CloneColumn" xml:space="preserve"><value>À cloner</value></data>
   <data name="RepositoryColumn" xml:space="preserve"><value>Dépôt</value></data>
   <data name="VisibilityColumn" xml:space="preserve"><value>Visibilité</value></data>
@@ -164,6 +167,7 @@
   <data name="BrowseDescription" xml:space="preserve"><value>Choisissez le dossier où enregistrer les dépôts.</value></data>
   <data name="SelectCloneRepository" xml:space="preserve"><value>Cochez au moins un dépôt dans la colonne « À cloner ».</value></data>
   <data name="SelectUpdateRepository" xml:space="preserve"><value>Cochez au moins un dépôt dans la colonne « À mettre à jour ».</value></data>
+  <data name="SelectForkUpdateRepository" xml:space="preserve"><value>Cochez au moins un fork local dans la colonne « Mettre à jour upstream ».</value></data>
   <data name="NoSelectionTitle" xml:space="preserve"><value>Aucun dépôt sélectionné</value></data>
   <data name="TokenNeededForGit" xml:space="preserve"><value>Renseignez votre jeton GitHub dans le premier onglet.</value></data>
   <data name="RepositoryFolderRequired" xml:space="preserve"><value>Le dossier des dépôts est obligatoire.</value></data>
@@ -171,6 +175,7 @@
   <data name="InvalidRepositoryFolderFormat" xml:space="preserve"><value>Le dossier des dépôts n’est pas valide : {0}</value></data>
   <data name="CloneRepositoriesWait" xml:space="preserve"><value>Clonage des dépôts sélectionnés…</value></data>
   <data name="UpdateRepositoriesWait" xml:space="preserve"><value>Mise à jour des dépôts sélectionnés…</value></data>
+  <data name="UpdateForksWait" xml:space="preserve"><value>Synchronisation des forks sélectionnés avec leur dépôt parent…</value></data>
   <data name="CloneDestinationExistsFormat" xml:space="preserve"><value>Le chemin de destination existe déjà : {0}</value></data>
   <data name="LocalRepositoryMissingFormat" xml:space="preserve"><value>Le dépôt local est introuvable : {0}</value></data>
   <data name="OperationStatusFormat" xml:space="preserve"><value>{0} {1} {2}.</value></data>
@@ -183,11 +188,18 @@
   <data name="CloneOperationPlural" xml:space="preserve"><value>clonés</value></data>
   <data name="UpdateOperationSingular" xml:space="preserve"><value>mis à jour</value></data>
   <data name="UpdateOperationPlural" xml:space="preserve"><value>mis à jour</value></data>
+  <data name="ForkUpdateOperationSingular" xml:space="preserve"><value>synchronisé</value></data>
+  <data name="ForkUpdateOperationPlural" xml:space="preserve"><value>synchronisés</value></data>
   <data name="OperationSuccessTitle" xml:space="preserve"><value>Opérations terminées</value></data>
   <data name="RepositoryOutsideRoot" xml:space="preserve"><value>Le chemin du dépôt sort du dossier de destination.</value></data>
   <data name="GitStartFailed" xml:space="preserve"><value>Git n’a pas pu démarrer.</value></data>
   <data name="GitExitCodeFormat" xml:space="preserve"><value>Git a quitté avec le code {0}. {1}</value></data>
   <data name="GitConfigCountInvalid" xml:space="preserve"><value>La variable d’environnement GIT_CONFIG_COUNT n’est pas valide.</value></data>
+  <data name="ForkUpstreamUrlMissing" xml:space="preserve"><value>L’URL du dépôt parent est introuvable pour ce fork.</value></data>
+  <data name="ForkDefaultBranchMissing" xml:space="preserve"><value>La branche par défaut du dépôt parent est introuvable.</value></data>
+  <data name="ForkWorkingTreeNotClean" xml:space="preserve"><value>Le dépôt contient des modifications locales. Validez-les ou mettez-les de côté avant la synchronisation.</value></data>
+  <data name="ForkWrongBranchFormat" xml:space="preserve"><value>La synchronisation nécessite la branche « {0} », mais la branche active est « {1} ».</value></data>
+  <data name="ForkDetachedHead" xml:space="preserve"><value>aucune (HEAD détachée)</value></data>
   <data name="GitHubResponseFormat" xml:space="preserve"><value>GitHub a répondu {0} ({1}). {2}</value></data>
   <data name="GitHubRepositoriesInvalid" xml:space="preserve"><value>La réponse de GitHub ne contient pas une liste de dépôts valide.</value></data>
   <data name="GitHubRepositoryIncomplete" xml:space="preserve"><value>La réponse de GitHub contient un dépôt incomplet.</value></data>

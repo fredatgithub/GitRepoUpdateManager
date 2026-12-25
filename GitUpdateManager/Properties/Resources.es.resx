@@ -23,7 +23,10 @@
   <data name="Refresh" xml:space="preserve"><value>Actualizar</value></data>
   <data name="CloneSelected" xml:space="preserve"><value>Clonar repositorios seleccionados</value></data>
   <data name="UpdateSelected" xml:space="preserve"><value>Actualizar repositorios seleccionados</value></data>
+  <data name="UpdateForksSelected" xml:space="preserve"><value>Actualizar forks seleccionados</value></data>
+  <data name="UpdateForksTooltip" xml:space="preserve"><value>Obtiene upstream, fusiona en la rama predeterminada y luego envía los cambios a GitHub sin forzar el envío.</value></data>
   <data name="UpdateColumn" xml:space="preserve"><value>Actualizar</value></data>
+  <data name="ForkUpdateColumn" xml:space="preserve"><value>Actualizar desde upstream</value></data>
   <data name="CloneColumn" xml:space="preserve"><value>Clonar</value></data>
   <data name="RepositoryColumn" xml:space="preserve"><value>Repositorio</value></data>
   <data name="VisibilityColumn" xml:space="preserve"><value>Visibilidad</value></data>
@@ -54,6 +57,7 @@
   <data name="BrowseDescription" xml:space="preserve"><value>Elija la carpeta donde se guardarán los repositorios.</value></data>
   <data name="SelectCloneRepository" xml:space="preserve"><value>Seleccione al menos un repositorio en la columna Clonar.</value></data>
   <data name="SelectUpdateRepository" xml:space="preserve"><value>Seleccione al menos un repositorio en la columna Actualizar.</value></data>
+  <data name="SelectForkUpdateRepository" xml:space="preserve"><value>Seleccione al menos un fork local en la columna Actualizar desde upstream.</value></data>
   <data name="NoSelectionTitle" xml:space="preserve"><value>No hay repositorios seleccionados</value></data>
   <data name="TokenNeededForGit" xml:space="preserve"><value>Introduzca el token de GitHub en la primera pestaña.</value></data>
   <data name="RepositoryFolderRequired" xml:space="preserve"><value>La carpeta de repositorios es obligatoria.</value></data>
@@ -61,6 +65,7 @@
   <data name="InvalidRepositoryFolderFormat" xml:space="preserve"><value>La carpeta de repositorios no es válida: {0}</value></data>
   <data name="CloneRepositoriesWait" xml:space="preserve"><value>Clonando los repositorios seleccionados...</value></data>
   <data name="UpdateRepositoriesWait" xml:space="preserve"><value>Actualizando los repositorios seleccionados...</value></data>
+  <data name="UpdateForksWait" xml:space="preserve"><value>Sincronizando los forks seleccionados con sus repositorios principales...</value></data>
   <data name="CloneDestinationExistsFormat" xml:space="preserve"><value>La ruta de destino ya existe: {0}</value></data>
   <data name="LocalRepositoryMissingFormat" xml:space="preserve"><value>No se encuentra el repositorio local: {0}</value></data>
   <data name="OperationStatusFormat" xml:space="preserve"><value>{0} {1} {2}.</value></data>
@@ -73,11 +78,18 @@
   <data name="CloneOperationPlural" xml:space="preserve"><value>clonados</value></data>
   <data name="UpdateOperationSingular" xml:space="preserve"><value>actualizado</value></data>
   <data name="UpdateOperationPlural" xml:space="preserve"><value>actualizados</value></data>
+  <data name="ForkUpdateOperationSingular" xml:space="preserve"><value>sincronizado</value></data>
+  <data name="ForkUpdateOperationPlural" xml:space="preserve"><value>sincronizados</value></data>
   <data name="OperationSuccessTitle" xml:space="preserve"><value>Operaciones completadas</value></data>
   <data name="RepositoryOutsideRoot" xml:space="preserve"><value>La ruta del repositorio está fuera de la carpeta de destino.</value></data>
   <data name="GitStartFailed" xml:space="preserve"><value>No se pudo iniciar Git.</value></data>
   <data name="GitExitCodeFormat" xml:space="preserve"><value>Git terminó con el código {0}. {1}</value></data>
   <data name="GitConfigCountInvalid" xml:space="preserve"><value>La variable de entorno GIT_CONFIG_COUNT no es válida.</value></data>
+  <data name="ForkUpstreamUrlMissing" xml:space="preserve"><value>No se encontró la URL del repositorio principal de este fork.</value></data>
+  <data name="ForkDefaultBranchMissing" xml:space="preserve"><value>No se encontró la rama predeterminada del repositorio principal.</value></data>
+  <data name="ForkWorkingTreeNotClean" xml:space="preserve"><value>El repositorio tiene cambios locales. Confírmelos o guárdelos temporalmente antes de sincronizar.</value></data>
+  <data name="ForkWrongBranchFormat" xml:space="preserve"><value>La sincronización requiere la rama "{0}", pero la rama activa es "{1}".</value></data>
+  <data name="ForkDetachedHead" xml:space="preserve"><value>ninguna (HEAD separada)</value></data>
   <data name="GitHubResponseFormat" xml:space="preserve"><value>GitHub respondió {0} ({1}). {2}</value></data>
   <data name="GitHubRepositoriesInvalid" xml:space="preserve"><value>GitHub no devolvió una lista válida de repositorios.</value></data>
   <data name="GitHubRepositoryIncomplete" xml:space="preserve"><value>GitHub devolvió un repositorio incompleto.</value></data>

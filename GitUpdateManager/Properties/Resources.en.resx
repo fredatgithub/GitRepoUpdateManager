@@ -23,7 +23,10 @@
   <data name="Refresh" xml:space="preserve"><value>Refresh</value></data>
   <data name="CloneSelected" xml:space="preserve"><value>Clone selected repositories</value></data>
   <data name="UpdateSelected" xml:space="preserve"><value>Update selected repositories</value></data>
+  <data name="UpdateForksSelected" xml:space="preserve"><value>Update selected forks</value></data>
+  <data name="UpdateForksTooltip" xml:space="preserve"><value>Fetches upstream, merges into the default branch, then pushes to GitHub without force-pushing.</value></data>
   <data name="UpdateColumn" xml:space="preserve"><value>Update</value></data>
+  <data name="ForkUpdateColumn" xml:space="preserve"><value>Update from upstream</value></data>
   <data name="CloneColumn" xml:space="preserve"><value>Clone</value></data>
   <data name="RepositoryColumn" xml:space="preserve"><value>Repository</value></data>
   <data name="VisibilityColumn" xml:space="preserve"><value>Visibility</value></data>
@@ -54,6 +57,7 @@
   <data name="BrowseDescription" xml:space="preserve"><value>Choose the folder where repositories will be stored.</value></data>
   <data name="SelectCloneRepository" xml:space="preserve"><value>Select at least one repository in the Clone column.</value></data>
   <data name="SelectUpdateRepository" xml:space="preserve"><value>Select at least one repository in the Update column.</value></data>
+  <data name="SelectForkUpdateRepository" xml:space="preserve"><value>Select at least one local fork in the Update from upstream column.</value></data>
   <data name="NoSelectionTitle" xml:space="preserve"><value>No repositories selected</value></data>
   <data name="TokenNeededForGit" xml:space="preserve"><value>Enter your GitHub token in the first tab.</value></data>
   <data name="RepositoryFolderRequired" xml:space="preserve"><value>The repository folder is required.</value></data>
@@ -61,6 +65,7 @@
   <data name="InvalidRepositoryFolderFormat" xml:space="preserve"><value>The repository folder is invalid: {0}</value></data>
   <data name="CloneRepositoriesWait" xml:space="preserve"><value>Cloning selected repositories...</value></data>
   <data name="UpdateRepositoriesWait" xml:space="preserve"><value>Updating selected repositories...</value></data>
+  <data name="UpdateForksWait" xml:space="preserve"><value>Synchronizing selected forks with their parent repositories...</value></data>
   <data name="CloneDestinationExistsFormat" xml:space="preserve"><value>The destination already exists: {0}</value></data>
   <data name="LocalRepositoryMissingFormat" xml:space="preserve"><value>Local repository not found: {0}</value></data>
   <data name="OperationStatusFormat" xml:space="preserve"><value>{0} {1} {2}.</value></data>
@@ -73,11 +78,18 @@
   <data name="CloneOperationPlural" xml:space="preserve"><value>cloned</value></data>
   <data name="UpdateOperationSingular" xml:space="preserve"><value>updated</value></data>
   <data name="UpdateOperationPlural" xml:space="preserve"><value>updated</value></data>
+  <data name="ForkUpdateOperationSingular" xml:space="preserve"><value>synchronized</value></data>
+  <data name="ForkUpdateOperationPlural" xml:space="preserve"><value>synchronized</value></data>
   <data name="OperationSuccessTitle" xml:space="preserve"><value>Operations completed</value></data>
   <data name="RepositoryOutsideRoot" xml:space="preserve"><value>The repository path is outside the destination folder.</value></data>
   <data name="GitStartFailed" xml:space="preserve"><value>Git could not be started.</value></data>
   <data name="GitExitCodeFormat" xml:space="preserve"><value>Git exited with code {0}. {1}</value></data>
   <data name="GitConfigCountInvalid" xml:space="preserve"><value>The GIT_CONFIG_COUNT environment variable is invalid.</value></data>
+  <data name="ForkUpstreamUrlMissing" xml:space="preserve"><value>The parent repository URL could not be found for this fork.</value></data>
+  <data name="ForkDefaultBranchMissing" xml:space="preserve"><value>The parent repository's default branch could not be found.</value></data>
+  <data name="ForkWorkingTreeNotClean" xml:space="preserve"><value>The repository has local changes. Commit or stash them before synchronizing.</value></data>
+  <data name="ForkWrongBranchFormat" xml:space="preserve"><value>Synchronization requires branch "{0}", but the active branch is "{1}".</value></data>
+  <data name="ForkDetachedHead" xml:space="preserve"><value>none (detached HEAD)</value></data>
   <data name="GitHubResponseFormat" xml:space="preserve"><value>GitHub returned {0} ({1}). {2}</value></data>
   <data name="GitHubRepositoriesInvalid" xml:space="preserve"><value>GitHub did not return a valid repository list.</value></data>
   <data name="GitHubRepositoryIncomplete" xml:space="preserve"><value>GitHub returned an incomplete repository.</value></data>

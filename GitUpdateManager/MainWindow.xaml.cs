@@ -123,12 +123,15 @@ namespace GitUpdateManager
       FilterRepositoriesButton.Content = UiText.Get("RepositoryFilterButton");
       ClearRepositoryFilterButton.Content = UiText.Get("ClearRepositoryFilterButton");
       RepositoriesGrid.Columns[0].Header = UiText.Get("UpdateColumn");
-      RepositoriesGrid.Columns[1].Header = UiText.Get("CloneColumn");
-      RepositoriesGrid.Columns[2].Header = UiText.Get("RepositoryColumn");
-      RepositoriesGrid.Columns[3].Header = UiText.Get("VisibilityColumn");
-      RepositoriesGrid.Columns[4].Header = UiText.Get("RepositorySizeColumn");
-      RepositoriesGrid.Columns[5].Header = UiText.Get("LocalPathColumn");
+      RepositoriesGrid.Columns[1].Header = UiText.Get("ForkUpdateColumn");
+      RepositoriesGrid.Columns[2].Header = UiText.Get("CloneColumn");
+      RepositoriesGrid.Columns[3].Header = UiText.Get("RepositoryColumn");
+      RepositoriesGrid.Columns[4].Header = UiText.Get("VisibilityColumn");
+      RepositoriesGrid.Columns[5].Header = UiText.Get("RepositorySizeColumn");
+      RepositoriesGrid.Columns[6].Header = UiText.Get("LocalPathColumn");
       RefreshRepositoriesButton.Content = UiText.Get("Refresh");
+      UpdateForksButton.Content = UiText.Get("UpdateForksSelected");
+      UpdateForksButton.ToolTip = UiText.Get("UpdateForksTooltip");
       CloneRepositoriesButton.Content = UiText.Get("CloneSelected");
       UpdateRepositoriesButton.Content = UiText.Get("UpdateSelected");
       UpdateRepositoryCount();
@@ -211,6 +214,8 @@ namespace GitUpdateManager
         repository => repository.CloneSelected && repository.CanClone);
       UpdateRepositoriesButton.IsEnabled = _repositories.Any(
         repository => repository.UpdateSelected && repository.CanUpdate);
+      UpdateForksButton.IsEnabled = _repositories.Any(
+        repository => repository.ForkUpdateSelected && repository.CanUpdateFork);
     }
 
     private void RepositoriesGridMouseDoubleClick(
@@ -457,6 +462,7 @@ namespace GitUpdateManager
               {
                 repository.UpdateSelected = previous.UpdateSelected;
                 repository.CloneSelected = previous.CloneSelected;
+                repository.ForkUpdateSelected = previous.ForkUpdateSelected;
                 repository.UpdateSucceeded = previous.UpdateSucceeded;
               }
             }
@@ -520,7 +526,13 @@ namespace GitUpdateManager
       await ProcessSelectedRepositoriesAsync(true);
     }
 
-    private async Task ProcessSelectedRepositoriesAsync(bool clone)
+    private async void UpdateForksClick(object sender, RoutedEventArgs e)
+    {
+      await ProcessSelectedRepositoriesAsync(false, true);
+    }
+
+    private async Task ProcessSelectedRepositoriesAsync(
+      bool clone, bool updateForks = false)
     {
       RepositoriesGrid.CommitEdit(
         System.Windows.Controls.DataGridEditingUnit.Cell, true);
@@ -530,7 +542,9 @@ namespace GitUpdateManager
       List<RepositoryItem> selected = _repositories
         .Where(repository => clone
           ? repository.CloneSelected && repository.CanClone
-          : repository.UpdateSelected && repository.CanUpdate)
+          : updateForks
+            ? repository.ForkUpdateSelected && repository.CanUpdateFork
+            : repository.UpdateSelected && repository.CanUpdate)
         .ToList();
 
       if (selected.Count == 0)
@@ -539,7 +553,9 @@ namespace GitUpdateManager
           this,
           clone
             ? UiText.Get("SelectCloneRepository")
-            : UiText.Get("SelectUpdateRepository"),
+            : updateForks
+              ? UiText.Get("SelectForkUpdateRepository")
+              : UiText.Get("SelectUpdateRepository"),
           UiText.Get("NoSelectionTitle"),
           MessageBoxButton.OK,
           MessageBoxImage.Information);
@@ -587,7 +603,9 @@ namespace GitUpdateManager
 
       await RunWithWaitingAsync(
         clone ? UiText.Get("CloneRepositoriesWait") :
-          UiText.Get("UpdateRepositoriesWait"),
+          updateForks
+            ? UiText.Get("UpdateForksWait")
+            : UiText.Get("UpdateRepositoriesWait"),
         async delegate
         {
           foreach (RepositoryItem repository in selected)
@@ -622,7 +640,22 @@ namespace GitUpdateManager
                     UiText.Format("LocalRepositoryMissingFormat", destination));
                 }
 
-                await RunGitAsync("pull --ff-only", destination, _token);
+                if (repository.IsFork)
+                {
+                  await EnsureUpstreamRemoteAsync(
+                    repository, destination, _token);
+                  await RunGitAsync("fetch upstream", destination, _token);
+                }
+
+                if (updateForks)
+                {
+                  await UpdateForkFromUpstreamAsync(
+                    repository, destination, _token);
+                }
+                else
+                {
+                  await RunGitAsync("pull --ff-only", destination, _token);
+                }
                 repository.UpdateSucceeded = true;
               }
               completed++;
@@ -641,8 +674,10 @@ namespace GitUpdateManager
         UiText.Get("RepositoryPlural"));
       string operationLabel = UiText.Pluralize(
         completed,
-        UiText.Get(clone ? "CloneOperationSingular" : "UpdateOperationSingular"),
-        UiText.Get(clone ? "CloneOperationPlural" : "UpdateOperationPlural"));
+        UiText.Get(clone ? "CloneOperationSingular" :
+          updateForks ? "ForkUpdateOperationSingular" : "UpdateOperationSingular"),
+        UiText.Get(clone ? "CloneOperationPlural" :
+          updateForks ? "ForkUpdateOperationPlural" : "UpdateOperationPlural"));
       StatusText.Text = UiText.Format(
         "OperationStatusFormat", completed, repositoryLabel, operationLabel);
 
@@ -674,6 +709,67 @@ namespace GitUpdateManager
       }
     }
 
+    private static async Task EnsureUpstreamRemoteAsync(
+      RepositoryItem repository, string workingDirectory, string token)
+    {
+      if (String.IsNullOrWhiteSpace(repository.UpstreamCloneUrl))
+      {
+        throw new InvalidOperationException(
+          UiText.Get("ForkUpstreamUrlMissing"));
+      }
+
+      string remotes = await RunGitAsync("remote", workingDirectory, token);
+      bool hasUpstream = remotes.Split(new[] { '\r', '\n' },
+        StringSplitOptions.RemoveEmptyEntries).Any(
+          remote => String.Equals(
+            remote.Trim(), "upstream", StringComparison.Ordinal));
+      await RunGitAsync(
+        (hasUpstream ? "remote set-url upstream " : "remote add upstream ") +
+          QuoteArgument(repository.UpstreamCloneUrl),
+        workingDirectory, token);
+    }
+
+    private static async Task UpdateForkFromUpstreamAsync(
+      RepositoryItem repository, string workingDirectory, string token)
+    {
+      if (String.IsNullOrWhiteSpace(repository.DefaultBranch))
+      {
+        throw new InvalidOperationException(
+          UiText.Get("ForkDefaultBranchMissing"));
+      }
+
+      string status = await RunGitAsync(
+        "status --porcelain", workingDirectory, token);
+      if (!String.IsNullOrWhiteSpace(status))
+      {
+        throw new InvalidOperationException(
+          UiText.Get("ForkWorkingTreeNotClean"));
+      }
+
+      string currentBranch = (await RunGitAsync(
+        "branch --show-current", workingDirectory, token)).Trim();
+      if (!String.Equals(
+        currentBranch, repository.DefaultBranch, StringComparison.Ordinal))
+      {
+        throw new InvalidOperationException(
+          UiText.Format(
+            "ForkWrongBranchFormat",
+            repository.DefaultBranch,
+            String.IsNullOrEmpty(currentBranch)
+              ? UiText.Get("ForkDetachedHead")
+              : currentBranch));
+      }
+
+      await RunGitAsync(
+        "merge --no-edit " +
+          QuoteArgument("upstream/" + repository.DefaultBranch),
+        workingDirectory, token);
+      await RunGitAsync(
+        "push origin " +
+          QuoteArgument("HEAD:" + repository.DefaultBranch),
+        workingDirectory, token);
+    }
+
     private static string GetRepositoryPath(
       string rootPath, RepositoryItem repository)
     {
@@ -690,7 +786,7 @@ namespace GitUpdateManager
       return destination;
     }
 
-    private static async Task RunGitAsync(
+    private static async Task<string> RunGitAsync(
       string arguments, string workingDirectory, string token)
     {
       ProcessStartInfo startInfo = new ProcessStartInfo
@@ -722,6 +818,7 @@ namespace GitUpdateManager
           throw new InvalidOperationException(
             UiText.Format("GitExitCodeFormat", process.ExitCode, output.Trim()));
         }
+        return output;
       }
     }
 
