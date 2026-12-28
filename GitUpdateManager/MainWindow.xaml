@@ -144,12 +144,19 @@
                             <DataGridTemplateColumn Header="Mettre à jour upstream" Width="Auto">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <Grid Width="30" Height="24">
+                                        <Grid Width="200" Height="24">
                                             <CheckBox x:Name="ForkUpdateCheckBox"
-                                                HorizontalAlignment="Center"
+                                                HorizontalAlignment="Left"
                                                 VerticalAlignment="Center"
+                                                Margin="4,0,0,0"
                                                 IsChecked="{Binding ForkUpdateSelected, UpdateSourceTrigger=PropertyChanged}"
                                                 IsEnabled="{Binding CanUpdateFork}" />
+                                            <TextBlock x:Name="UpstreamStatusText"
+                                                Text="{Binding UpstreamStatus}"
+                                                ToolTip="{Binding UpstreamStatusError}"
+                                                Margin="25,0,0,0"
+                                                VerticalAlignment="Center"
+                                                TextTrimming="CharacterEllipsis" />
                                             <TextBlock x:Name="NotForkMark" Text="✖"
                                                 Foreground="Red" FontWeight="Bold"
                                                 FontSize="16" HorizontalAlignment="Center"
@@ -160,6 +167,8 @@
                                         <DataTemplate.Triggers>
                                             <DataTrigger Binding="{Binding IsFork}" Value="False">
                                                 <Setter TargetName="ForkUpdateCheckBox"
+                                                    Property="Visibility" Value="Collapsed" />
+                                                <Setter TargetName="UpstreamStatusText"
                                                     Property="Visibility" Value="Collapsed" />
                                                 <Setter TargetName="NotForkMark"
                                                     Property="Visibility" Value="Visible" />

@@ -6,6 +6,7 @@ using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Net.Http;
 using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
@@ -531,6 +532,7 @@ namespace GitUpdateManager
         return;
       }
 
+      List<string> upstreamCheckFailures = new List<string>();
       try
       {
         await RunWithWaitingAsync(
@@ -542,6 +544,41 @@ namespace GitUpdateManager
               new GitHubRepositoryClient(token))
             {
               loadedRepositories = await client.GetRepositoriesAsync();
+              foreach (RepositoryItem repository in loadedRepositories.Where(
+                item => item.IsFork))
+              {
+                try
+                {
+                  int behindCount =
+                    await client.GetUpstreamBehindCountAsync(repository);
+                  repository.SetUpstreamStatus(behindCount);
+                }
+                catch (HttpRequestException exception)
+                {
+                  RecordUpstreamCheckFailure(
+                    repository, exception, upstreamCheckFailures);
+                }
+                catch (InvalidOperationException exception)
+                {
+                  RecordUpstreamCheckFailure(
+                    repository, exception, upstreamCheckFailures);
+                }
+                catch (InvalidDataException exception)
+                {
+                  RecordUpstreamCheckFailure(
+                    repository, exception, upstreamCheckFailures);
+                }
+                catch (System.Runtime.Serialization.SerializationException exception)
+                {
+                  RecordUpstreamCheckFailure(
+                    repository, exception, upstreamCheckFailures);
+                }
+                catch (TaskCanceledException exception)
+                {
+                  RecordUpstreamCheckFailure(
+                    repository, exception, upstreamCheckFailures);
+                }
+              }
             }
 
             Dictionary<string, RepositoryItem> previousSelections =
@@ -556,7 +593,8 @@ namespace GitUpdateManager
               {
                 repository.UpdateSelected = previous.UpdateSelected;
                 repository.CloneSelected = previous.CloneSelected;
-                repository.ForkUpdateSelected = previous.ForkUpdateSelected;
+                repository.ForkUpdateSelected =
+                  previous.ForkUpdateSelected && repository.CanUpdateFork;
                 repository.UpdateSucceeded = previous.UpdateSucceeded;
               }
             }
@@ -579,6 +617,11 @@ namespace GitUpdateManager
               UiText.Get("RepositoriesLoadedPluralFormat"));
             StatusText.Text = String.Format(
               UiText.Culture, repositoriesLoadedFormat, repositoryCount);
+            if (upstreamCheckFailures.Count > 0)
+            {
+              StatusText.Text += " " + UiText.Format(
+                "UpstreamCheckFailuresFormat", upstreamCheckFailures.Count);
+            }
             WriteLog(StatusText.Text);
             WriteLog(UiText.Format("LogOperationSucceededFormat", operation));
             MainTabs.SelectedIndex = 1;
@@ -597,6 +640,19 @@ namespace GitUpdateManager
           MessageBoxButton.OK,
           MessageBoxImage.Error);
       }
+    }
+
+    private void RecordUpstreamCheckFailure(
+      RepositoryItem repository,
+      Exception exception,
+      IList<string> upstreamCheckFailures)
+    {
+      repository.SetUpstreamStatusUnavailable(exception.Message);
+      upstreamCheckFailures.Add(repository.FullName);
+      WriteLog(
+        UiText.Format(
+          "UpstreamCheckFailedFormat", repository.FullName, exception.Message),
+        true);
     }
 
     private void BrowsePathClick(object sender, RoutedEventArgs e)
@@ -677,25 +733,28 @@ namespace GitUpdateManager
         return;
       }
 
-      string rootPath;
-      try
+      string rootPath = null;
+      if (!updateForks || selected.Any(repository => repository.CanUpdate))
       {
-        rootPath = Path.GetFullPath(RepositoryPathBox.Text.Trim());
-        if (String.IsNullOrWhiteSpace(RepositoryPathBox.Text))
+        try
         {
-          throw new ArgumentException(UiText.Get("RepositoryFolderRequired"));
+          rootPath = Path.GetFullPath(RepositoryPathBox.Text.Trim());
+          if (String.IsNullOrWhiteSpace(RepositoryPathBox.Text))
+          {
+            throw new ArgumentException(UiText.Get("RepositoryFolderRequired"));
+          }
         }
-      }
-      catch (Exception exception)
-      {
-        WriteLog(
-          UiText.Format("RepositoryPathInvalidLogFormat", exception.Message),
-          true);
-        MessageBox.Show(
-          this, UiText.Format("InvalidRepositoryFolderFormat", exception.Message),
-          UiText.Get("InvalidRepositoryFolderTitle"),
-          MessageBoxButton.OK, MessageBoxImage.Warning);
-        return;
+        catch (Exception exception)
+        {
+          WriteLog(
+            UiText.Format("RepositoryPathInvalidLogFormat", exception.Message),
+            true);
+          MessageBox.Show(
+            this, UiText.Format("InvalidRepositoryFolderFormat", exception.Message),
+            UiText.Get("InvalidRepositoryFolderTitle"),
+            MessageBoxButton.OK, MessageBoxImage.Warning);
+          return;
+        }
       }
 
       List<string> failures = new List<string>();
@@ -735,9 +794,9 @@ namespace GitUpdateManager
                   "LogRepositoryOperationStartedFormat",
                   repository.FullName,
                   operation));
-                destination = GetRepositoryPath(rootPath, repository);
                 if (clone)
                 {
+                  destination = GetRepositoryPath(rootPath, repository);
                   if (Directory.Exists(destination) ||
                       File.Exists(destination))
                   {
@@ -752,8 +811,17 @@ namespace GitUpdateManager
                     Path.GetDirectoryName(destination),
                     _token);
                 }
+                else if (updateForks && !repository.CanUpdate)
+                {
+                  await githubClient.MergeUpstreamAsync(
+                    repository.Owner,
+                    repository.Name,
+                    repository.UpstreamDefaultBranch);
+                  repository.SetUpstreamStatus(0);
+                }
                 else
                 {
+                  destination = GetRepositoryPath(rootPath, repository);
                   if (!Directory.Exists(destination) ||
                       (!Directory.Exists(Path.Combine(destination, ".git")) &&
                        !File.Exists(Path.Combine(destination, ".git"))))
@@ -766,7 +834,9 @@ namespace GitUpdateManager
                   {
                     if (String.IsNullOrWhiteSpace(repository.UpstreamCloneUrl) ||
                         (updateForks &&
-                         String.IsNullOrWhiteSpace(repository.DefaultBranch)))
+                         (String.IsNullOrWhiteSpace(repository.DefaultBranch) ||
+                          String.IsNullOrWhiteSpace(
+                            repository.UpstreamDefaultBranch))))
                     {
                       GitHubParentRepositoryDto parent =
                         await githubClient.GetRepositoryParentAsync(
@@ -774,7 +844,11 @@ namespace GitUpdateManager
                       if (parent != null)
                       {
                         repository.UpstreamCloneUrl = parent.CloneUrl;
-                        repository.DefaultBranch = parent.DefaultBranch;
+                        repository.UpstreamOwner = parent.Owner == null
+                          ? null
+                          : parent.Owner.Login;
+                        repository.UpstreamName = parent.Name;
+                        repository.UpstreamDefaultBranch = parent.DefaultBranch;
                       }
                     }
 
@@ -784,7 +858,9 @@ namespace GitUpdateManager
                         UiText.Get("ForkUpstreamUrlMissing"));
                     }
                     if (updateForks &&
-                        String.IsNullOrWhiteSpace(repository.DefaultBranch))
+                        (String.IsNullOrWhiteSpace(repository.DefaultBranch) ||
+                         String.IsNullOrWhiteSpace(
+                           repository.UpstreamDefaultBranch)))
                     {
                       throw new InvalidOperationException(
                         UiText.Get("ForkDefaultBranchMissing"));
@@ -799,6 +875,7 @@ namespace GitUpdateManager
                   {
                     await UpdateForkFromUpstreamAsync(
                       repository, destination, _token);
+                    repository.SetUpstreamStatus(0);
                   }
                   else
                   {
@@ -923,7 +1000,7 @@ namespace GitUpdateManager
 
       await RunGitAsync(
         "merge --no-edit " +
-          QuoteArgument("upstream/" + repository.DefaultBranch),
+          QuoteArgument("upstream/" + repository.UpstreamDefaultBranch),
         workingDirectory, token);
       await RunGitAsync(
         "push origin " +

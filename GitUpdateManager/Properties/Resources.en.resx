@@ -50,9 +50,14 @@
   <data name="CloneSelected" xml:space="preserve"><value>Clone selected repositories</value></data>
   <data name="UpdateSelected" xml:space="preserve"><value>Update selected repositories</value></data>
   <data name="UpdateForksSelected" xml:space="preserve"><value>Update selected forks</value></data>
-  <data name="UpdateForksTooltip" xml:space="preserve"><value>Fetches upstream, merges into the default branch, then pushes to GitHub without force-pushing.</value></data>
+  <data name="UpdateForksTooltip" xml:space="preserve"><value>With a local clone, fetches upstream, merges, and pushes to GitHub. Without one, asks GitHub to synchronize the fork.</value></data>
   <data name="UpdateColumn" xml:space="preserve"><value>Update</value></data>
   <data name="ForkUpdateColumn" xml:space="preserve"><value>Update from upstream</value></data>
+  <data name="UpstreamStatusCurrent" xml:space="preserve"><value>Up to date</value></data>
+  <data name="UpstreamStatusBehindFormat" xml:space="preserve"><value>Behind by {0} commit(s)</value></data>
+  <data name="UpstreamStatusUnknown" xml:space="preserve"><value>Upstream status unknown</value></data>
+  <data name="UpstreamCheckFailuresFormat" xml:space="preserve"><value>Could not check upstream for {0} fork(s); see the log.</value></data>
+  <data name="UpstreamCheckFailedFormat" xml:space="preserve"><value>Could not check upstream status for {0}: {1}</value></data>
   <data name="CloneColumn" xml:space="preserve"><value>Clone</value></data>
   <data name="RepositoryColumn" xml:space="preserve"><value>Repository</value></data>
   <data name="VisibilityColumn" xml:space="preserve"><value>Visibility</value></data>
@@ -83,7 +88,7 @@
   <data name="BrowseDescription" xml:space="preserve"><value>Choose the folder where repositories will be stored.</value></data>
   <data name="SelectCloneRepository" xml:space="preserve"><value>Select at least one repository in the Clone column.</value></data>
   <data name="SelectUpdateRepository" xml:space="preserve"><value>Select at least one repository in the Update column.</value></data>
-  <data name="SelectForkUpdateRepository" xml:space="preserve"><value>Select at least one local fork in the Update from upstream column.</value></data>
+  <data name="SelectForkUpdateRepository" xml:space="preserve"><value>Select at least one fork that is behind in the Update from upstream column.</value></data>
   <data name="NoSelectionTitle" xml:space="preserve"><value>No repositories selected</value></data>
   <data name="TokenNeededForGit" xml:space="preserve"><value>Enter your GitHub token in the first tab.</value></data>
   <data name="RepositoryFolderRequired" xml:space="preserve"><value>The repository folder is required.</value></data>

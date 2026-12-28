@@ -160,9 +160,14 @@
   <data name="CloneSelected" xml:space="preserve"><value>Cloner les dépôts cochés</value></data>
   <data name="UpdateSelected" xml:space="preserve"><value>Mettre à jour les dépôts cochés</value></data>
   <data name="UpdateForksSelected" xml:space="preserve"><value>Mettre à jour les forks cochés</value></data>
-  <data name="UpdateForksTooltip" xml:space="preserve"><value>Récupère upstream, fusionne dans la branche par défaut puis pousse sur GitHub, sans force-push.</value></data>
+  <data name="UpdateForksTooltip" xml:space="preserve"><value>Avec un clone local, récupère upstream, fusionne puis pousse sur GitHub. Sans clone local, demande à GitHub de synchroniser le fork.</value></data>
   <data name="UpdateColumn" xml:space="preserve"><value>À mettre à jour</value></data>
   <data name="ForkUpdateColumn" xml:space="preserve"><value>Mettre à jour upstream</value></data>
+  <data name="UpstreamStatusCurrent" xml:space="preserve"><value>À jour</value></data>
+  <data name="UpstreamStatusBehindFormat" xml:space="preserve"><value>En retard de {0} commit(s)</value></data>
+  <data name="UpstreamStatusUnknown" xml:space="preserve"><value>État upstream inconnu</value></data>
+  <data name="UpstreamCheckFailuresFormat" xml:space="preserve"><value>Vérification upstream impossible pour {0} fork(s) ; consultez le journal.</value></data>
+  <data name="UpstreamCheckFailedFormat" xml:space="preserve"><value>Impossible de vérifier l’état upstream de {0} : {1}</value></data>
   <data name="CloneColumn" xml:space="preserve"><value>À cloner</value></data>
   <data name="RepositoryColumn" xml:space="preserve"><value>Dépôt</value></data>
   <data name="VisibilityColumn" xml:space="preserve"><value>Visibilité</value></data>
@@ -193,7 +198,7 @@
   <data name="BrowseDescription" xml:space="preserve"><value>Choisissez le dossier où enregistrer les dépôts.</value></data>
   <data name="SelectCloneRepository" xml:space="preserve"><value>Cochez au moins un dépôt dans la colonne « À cloner ».</value></data>
   <data name="SelectUpdateRepository" xml:space="preserve"><value>Cochez au moins un dépôt dans la colonne « À mettre à jour ».</value></data>
-  <data name="SelectForkUpdateRepository" xml:space="preserve"><value>Cochez au moins un fork local dans la colonne « Mettre à jour upstream ».</value></data>
+  <data name="SelectForkUpdateRepository" xml:space="preserve"><value>Cochez au moins un fork en retard dans la colonne « Mettre à jour upstream ».</value></data>
   <data name="NoSelectionTitle" xml:space="preserve"><value>Aucun dépôt sélectionné</value></data>
   <data name="TokenNeededForGit" xml:space="preserve"><value>Renseignez votre jeton GitHub dans le premier onglet.</value></data>
   <data name="RepositoryFolderRequired" xml:space="preserve"><value>Le dossier des dépôts est obligatoire.</value></data>

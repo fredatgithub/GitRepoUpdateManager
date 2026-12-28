@@ -4,6 +4,7 @@ using System.IO;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Runtime.Serialization.Json;
+using System.Text;
 using System.Threading.Tasks;
 
 namespace GitUpdateManager
@@ -79,6 +80,103 @@ namespace GitUpdateManager
       }
     }
 
+    internal async Task<int> GetUpstreamBehindCountAsync(
+      RepositoryItem repository)
+    {
+      if (String.IsNullOrWhiteSpace(repository.UpstreamOwner) ||
+          String.IsNullOrWhiteSpace(repository.UpstreamName) ||
+          String.IsNullOrWhiteSpace(repository.UpstreamDefaultBranch) ||
+          String.IsNullOrWhiteSpace(repository.Owner) ||
+          String.IsNullOrWhiteSpace(repository.DefaultBranch))
+      {
+        throw new InvalidDataException(
+          UiText.Get("GitHubRepositoryIncomplete"));
+      }
+
+      string comparison =
+        Uri.EscapeDataString(repository.UpstreamDefaultBranch) + "..." +
+        Uri.EscapeDataString(
+          repository.Owner + ":" + repository.DefaultBranch);
+      string uri = "repos/" + Uri.EscapeDataString(repository.UpstreamOwner) +
+        "/" + Uri.EscapeDataString(repository.UpstreamName) +
+        "/compare/" + comparison;
+      using (HttpResponseMessage response = await _httpClient.GetAsync(uri))
+      {
+        string content = await response.Content.ReadAsStringAsync();
+        if (!response.IsSuccessStatusCode)
+        {
+          throw new InvalidOperationException(
+            UiText.Format(
+              "GitHubResponseFormat",
+              (int)response.StatusCode,
+              response.ReasonPhrase,
+              content));
+        }
+
+        GitHubCompareDto comparisonResult;
+        using (MemoryStream stream = new MemoryStream(
+          Encoding.UTF8.GetBytes(content)))
+        {
+          DataContractJsonSerializer serializer =
+            new DataContractJsonSerializer(typeof(GitHubCompareDto));
+          comparisonResult =
+            (GitHubCompareDto)serializer.ReadObject(stream);
+        }
+
+        if (comparisonResult == null || !comparisonResult.BehindBy.HasValue)
+        {
+          throw new InvalidDataException(
+            UiText.Get("GitHubRepositoryIncomplete"));
+        }
+
+        return comparisonResult.BehindBy.Value;
+      }
+    }
+
+    internal async Task MergeUpstreamAsync(
+      string owner, string repositoryName, string branch)
+    {
+      if (String.IsNullOrWhiteSpace(branch))
+      {
+        throw new InvalidOperationException(
+          UiText.Get("ForkDefaultBranchMissing"));
+      }
+
+      string uri = "repos/" + Uri.EscapeDataString(owner) + "/" +
+        Uri.EscapeDataString(repositoryName) + "/merge-upstream";
+      byte[] requestBytes;
+      using (MemoryStream stream = new MemoryStream())
+      {
+        DataContractJsonSerializer serializer =
+          new DataContractJsonSerializer(
+            typeof(GitHubMergeUpstreamRequestDto));
+        serializer.WriteObject(stream, new GitHubMergeUpstreamRequestDto
+        {
+          Branch = branch
+        });
+        requestBytes = stream.ToArray();
+      }
+
+      using (StringContent requestContent = new StringContent(
+        Encoding.UTF8.GetString(requestBytes),
+        Encoding.UTF8,
+        "application/json"))
+      using (HttpResponseMessage response =
+        await _httpClient.PostAsync(uri, requestContent))
+      {
+        if (!response.IsSuccessStatusCode)
+        {
+          string content = await response.Content.ReadAsStringAsync();
+          throw new InvalidOperationException(
+            UiText.Format(
+              "GitHubResponseFormat",
+              (int)response.StatusCode,
+              response.ReasonPhrase,
+              content));
+        }
+      }
+    }
+
     public async Task<List<RepositoryItem>> GetRepositoriesAsync()
     {
       List<RepositoryItem> repositories = new List<RepositoryItem>();
@@ -135,10 +233,18 @@ namespace GitUpdateManager
               IsPrivate = repository.IsPrivate,
               SizeKilobytes = repository.SizeKilobytes,
               IsFork = repository.IsFork,
+              DefaultBranch = repository.DefaultBranch,
               UpstreamCloneUrl = repository.Parent == null
                 ? null
                 : repository.Parent.CloneUrl,
-              DefaultBranch = repository.Parent == null
+              UpstreamOwner = repository.Parent == null ||
+                repository.Parent.Owner == null
+                ? null
+                : repository.Parent.Owner.Login,
+              UpstreamName = repository.Parent == null
+                ? null
+                : repository.Parent.Name,
+              UpstreamDefaultBranch = repository.Parent == null
                 ? null
                 : repository.Parent.DefaultBranch
             });

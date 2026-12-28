@@ -14,6 +14,8 @@ namespace GitUpdateManager
     private bool _canUpdate;
     private bool _canClone;
     private bool _forkUpdateSelected;
+    private int? _upstreamBehindCount;
+    private string _upstreamStatusError;
 
     [DataMember]
     public string Name { get; set; }
@@ -31,6 +33,12 @@ namespace GitUpdateManager
     public string UpstreamCloneUrl { get; set; }
     [DataMember]
     public string DefaultBranch { get; set; }
+    [DataMember]
+    public string UpstreamOwner { get; set; }
+    [DataMember]
+    public string UpstreamName { get; set; }
+    [DataMember]
+    public string UpstreamDefaultBranch { get; set; }
 
     [IgnoreDataMember]
     [System.Xml.Serialization.XmlIgnore]
@@ -70,7 +78,38 @@ namespace GitUpdateManager
     [System.Xml.Serialization.XmlIgnore]
     public bool CanUpdateFork
     {
-      get { return IsFork && CanUpdate; }
+      get { return IsFork && _upstreamBehindCount.GetValueOrDefault() > 0; }
+    }
+
+    [IgnoreDataMember]
+    [System.Xml.Serialization.XmlIgnore]
+    public bool IsBehindUpstream
+    {
+      get { return _upstreamBehindCount.GetValueOrDefault() > 0; }
+    }
+
+    [IgnoreDataMember]
+    [System.Xml.Serialization.XmlIgnore]
+    public string UpstreamStatus
+    {
+      get
+      {
+        if (!IsFork || !_upstreamBehindCount.HasValue)
+        {
+          return UiText.Get("UpstreamStatusUnknown");
+        }
+        return _upstreamBehindCount.Value == 0
+          ? UiText.Get("UpstreamStatusCurrent")
+          : UiText.Format(
+            "UpstreamStatusBehindFormat", _upstreamBehindCount.Value);
+      }
+    }
+
+    [IgnoreDataMember]
+    [System.Xml.Serialization.XmlIgnore]
+    public string UpstreamStatusError
+    {
+      get { return _upstreamStatusError; }
     }
 
     public string FullName
@@ -86,6 +125,7 @@ namespace GitUpdateManager
     public void NotifyLocalizationChanged()
     {
       OnPropertyChanged(nameof(Visibility));
+      OnPropertyChanged(nameof(UpstreamStatus));
     }
 
     [DataMember]
@@ -193,14 +233,40 @@ namespace GitUpdateManager
       {
         UpdateSelected = false;
       }
-      if (!CanUpdate && ForkUpdateSelected)
-      {
-        ForkUpdateSelected = false;
-      }
       if (!CanUpdate)
       {
         UpdateSucceeded = false;
       }
+    }
+
+    public void SetUpstreamStatus(int behindCount)
+    {
+      if (behindCount < 0)
+      {
+        throw new ArgumentOutOfRangeException(nameof(behindCount));
+      }
+
+      _upstreamBehindCount = behindCount;
+      _upstreamStatusError = null;
+      OnPropertyChanged(nameof(UpstreamStatus));
+      OnPropertyChanged(nameof(UpstreamStatusError));
+      OnPropertyChanged(nameof(IsBehindUpstream));
+      OnPropertyChanged(nameof(CanUpdateFork));
+      if (!CanUpdateFork)
+      {
+        ForkUpdateSelected = false;
+      }
+    }
+
+    public void SetUpstreamStatusUnavailable(string error)
+    {
+      _upstreamBehindCount = null;
+      _upstreamStatusError = error;
+      OnPropertyChanged(nameof(UpstreamStatus));
+      OnPropertyChanged(nameof(UpstreamStatusError));
+      OnPropertyChanged(nameof(IsBehindUpstream));
+      OnPropertyChanged(nameof(CanUpdateFork));
+      ForkUpdateSelected = false;
     }
 
     private void OnPropertyChanged([CallerMemberName] string propertyName = null)
@@ -231,6 +297,9 @@ namespace GitUpdateManager
     [DataMember(Name = "fork")]
     public bool IsFork { get; set; }
 
+    [DataMember(Name = "default_branch")]
+    public string DefaultBranch { get; set; }
+
     [DataMember(Name = "parent")]
     public GitHubParentRepositoryDto Parent { get; set; }
 
@@ -241,11 +310,17 @@ namespace GitUpdateManager
   [DataContract]
   internal class GitHubParentRepositoryDto
   {
+    [DataMember(Name = "name")]
+    public string Name { get; set; }
+
     [DataMember(Name = "clone_url")]
     public string CloneUrl { get; set; }
 
     [DataMember(Name = "default_branch")]
     public string DefaultBranch { get; set; }
+
+    [DataMember(Name = "owner")]
+    public GitHubOwnerDto Owner { get; set; }
   }
 
   [DataContract]
@@ -253,5 +328,19 @@ namespace GitUpdateManager
   {
     [DataMember(Name = "login")]
     public string Login { get; set; }
+  }
+
+  [DataContract]
+  internal class GitHubCompareDto
+  {
+    [DataMember(Name = "behind_by")]
+    public int? BehindBy { get; set; }
+  }
+
+  [DataContract]
+  internal class GitHubMergeUpstreamRequestDto
+  {
+    [DataMember(Name = "branch")]
+    public string Branch { get; set; }
   }
 }

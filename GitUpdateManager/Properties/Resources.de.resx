@@ -50,9 +50,14 @@
   <data name="CloneSelected" xml:space="preserve"><value>Ausgewählte Repositorys klonen</value></data>
   <data name="UpdateSelected" xml:space="preserve"><value>Ausgewählte Repositorys aktualisieren</value></data>
   <data name="UpdateForksSelected" xml:space="preserve"><value>Ausgewählte Forks aktualisieren</value></data>
-  <data name="UpdateForksTooltip" xml:space="preserve"><value>Ruft upstream ab, führt es in den Standardbranch zusammen und pusht anschließend ohne Force-Push zu GitHub.</value></data>
+  <data name="UpdateForksTooltip" xml:space="preserve"><value>Mit lokalem Klon wird upstream abgerufen, zusammengeführt und zu GitHub gepusht. Ohne lokalen Klon bittet die App GitHub, den Fork zu synchronisieren.</value></data>
   <data name="UpdateColumn" xml:space="preserve"><value>Aktualisieren</value></data>
   <data name="ForkUpdateColumn" xml:space="preserve"><value>Von Upstream aktualisieren</value></data>
+  <data name="UpstreamStatusCurrent" xml:space="preserve"><value>Aktuell</value></data>
+  <data name="UpstreamStatusBehindFormat" xml:space="preserve"><value>{0} Commit(s) hinter upstream</value></data>
+  <data name="UpstreamStatusUnknown" xml:space="preserve"><value>Upstream-Status unbekannt</value></data>
+  <data name="UpstreamCheckFailuresFormat" xml:space="preserve"><value>Upstream konnte für {0} Fork(s) nicht geprüft werden; siehe Protokoll.</value></data>
+  <data name="UpstreamCheckFailedFormat" xml:space="preserve"><value>Upstream-Status für {0} konnte nicht geprüft werden: {1}</value></data>
   <data name="CloneColumn" xml:space="preserve"><value>Klonen</value></data>
   <data name="RepositoryColumn" xml:space="preserve"><value>Repository</value></data>
   <data name="VisibilityColumn" xml:space="preserve"><value>Sichtbarkeit</value></data>
@@ -83,7 +88,7 @@
   <data name="BrowseDescription" xml:space="preserve"><value>Wählen Sie den Ordner, in dem die Repositorys gespeichert werden.</value></data>
   <data name="SelectCloneRepository" xml:space="preserve"><value>Wählen Sie mindestens ein Repository in der Spalte Klonen aus.</value></data>
   <data name="SelectUpdateRepository" xml:space="preserve"><value>Wählen Sie mindestens ein Repository in der Spalte Aktualisieren aus.</value></data>
-  <data name="SelectForkUpdateRepository" xml:space="preserve"><value>Wählen Sie mindestens einen lokalen Fork in der Spalte Von Upstream aktualisieren aus.</value></data>
+  <data name="SelectForkUpdateRepository" xml:space="preserve"><value>Wählen Sie mindestens einen veralteten Fork in der Spalte Von Upstream aktualisieren aus.</value></data>
   <data name="NoSelectionTitle" xml:space="preserve"><value>Keine Repositorys ausgewählt</value></data>
   <data name="TokenNeededForGit" xml:space="preserve"><value>Geben Sie Ihren GitHub-Token im ersten Tab ein.</value></data>
   <data name="RepositoryFolderRequired" xml:space="preserve"><value>Der Repository-Ordner ist erforderlich.</value></data>
