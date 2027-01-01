@@ -118,13 +118,6 @@
                                                 IsHitTestVisible="False"
                                                 Visibility="Collapsed"
                                                 />
-                                            <TextBlock x:Name="SuccessfulUpdateMark" Text="✓"
-                                                Foreground="Green" FontWeight="Bold"
-                                                FontSize="16" HorizontalAlignment="Center"
-                                                VerticalAlignment="Center"
-                                                IsHitTestVisible="False"
-                                                Visibility="Collapsed"
-                                                />
                                         </Grid>
                                         <DataTemplate.Triggers>
                                             <DataTrigger Binding="{Binding CanUpdate}" Value="False">
@@ -133,9 +126,7 @@
                                             </DataTrigger>
                                             <DataTrigger Binding="{Binding UpdateSucceeded}" Value="True">
                                                 <Setter TargetName="UpdateCheckBox"
-                                                    Property="Visibility" Value="Collapsed" />
-                                                <Setter TargetName="SuccessfulUpdateMark"
-                                                    Property="Visibility" Value="Visible" />
+                                                    Property="IsEnabled" Value="False" />
                                             </DataTrigger>
                                         </DataTemplate.Triggers>
                                     </DataTemplate>
