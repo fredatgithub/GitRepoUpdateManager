@@ -5,7 +5,7 @@ Application WPF permettant de gérer les dépôts GitHub accessibles avec un jet
 ## Utilisation
 
 1. Dans l’onglet **GitHub**, saisissez un jeton d’accès personnel. Cliquez sur **Enregistrer et tester le jeton** pour le chiffrer et vérifier son accès à GitHub ; le bouton devient vert si le test réussit. Cliquez ensuite sur **Charger les dépôts**. Le jeton doit autoriser la lecture des dépôts que vous souhaitez gérer.
-2. Dans l’onglet **Dépôts**, choisissez le dossier racine. Les dépôts sont rangés dans un sous-dossier par nom.
+2. Dans l’onglet **Dépôts**, choisissez le dossier racine. Les dépôts sont rangés  par nom.
 3. Cochez les dépôts dans **À cloner** ou **À mettre à jour**, puis lancez l’action correspondante. Pour les forks, la mise à jour récupère aussi `upstream`. La colonne **Mettre à jour upstream** permet de sélectionner les forks à synchroniser : l’action fusionne la branche par défaut du parent dans la branche par défaut locale, puis pousse vers GitHub sans force-push. Le dépôt doit être propre et la branche locale par défaut active. Une mise à jour réussie est signalée par une coche verte ; une croix rouge dans la colonne upstream indique que le dépôt n’est pas un fork. Git doit être installé et accessible dans le `PATH`.
 
 La langue de l’interface peut être choisie dans le premier onglet : français, anglais, espagnol ou allemand. Le choix est mémorisé.
