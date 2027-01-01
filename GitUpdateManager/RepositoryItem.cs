@@ -1,5 +1,6 @@
 using System;
 using System.ComponentModel;
+using System.IO;
 using System.Runtime.CompilerServices;
 using System.Runtime.Serialization;
 
@@ -192,13 +193,13 @@ namespace GitUpdateManager
 
     public void UpdateLocalPath(string repositoryRoot)
     {
-      string separator = System.IO.Path.DirectorySeparatorChar.ToString();
+      string separator = Path.DirectorySeparatorChar.ToString();
       string root = (repositoryRoot ?? String.Empty).TrimEnd(
-        System.IO.Path.DirectorySeparatorChar,
-        System.IO.Path.AltDirectorySeparatorChar);
+        Path.DirectorySeparatorChar,
+        Path.AltDirectorySeparatorChar);
 
       if (root.Length == 0 && !String.IsNullOrWhiteSpace(repositoryRoot) &&
-          System.IO.Path.IsPathRooted(repositoryRoot))
+          Path.IsPathRooted(repositoryRoot))
       {
         root = separator;
       }
@@ -207,7 +208,7 @@ namespace GitUpdateManager
         ? String.Empty
         : root + (root.Length == 0 || root.EndsWith(separator, StringComparison.Ordinal)
           ? String.Empty
-          : separator) + Owner + separator + Name;
+          : separator) + Name;
 
       if (LocalPath != localPath)
       {
@@ -216,12 +217,12 @@ namespace GitUpdateManager
       }
 
       bool directoryExists =
-        !String.IsNullOrEmpty(LocalPath) && System.IO.Directory.Exists(LocalPath);
+        !String.IsNullOrEmpty(LocalPath) && Directory.Exists(LocalPath);
       bool isGitRepository = directoryExists &&
-        (System.IO.Directory.Exists(System.IO.Path.Combine(LocalPath, ".git")) ||
-         System.IO.File.Exists(System.IO.Path.Combine(LocalPath, ".git")));
+        (Directory.Exists(Path.Combine(LocalPath, ".git")) ||
+         File.Exists(Path.Combine(LocalPath, ".git")));
       CanClone = !directoryExists &&
-        !String.IsNullOrEmpty(LocalPath) && !System.IO.File.Exists(LocalPath);
+        !String.IsNullOrEmpty(LocalPath) && !File.Exists(LocalPath);
       CanUpdate = isGitRepository;
       OnPropertyChanged(nameof(CanUpdateFork));
 

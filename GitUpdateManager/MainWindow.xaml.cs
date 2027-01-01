@@ -1012,7 +1012,7 @@ namespace GitUpdateManager
       string rootPath, RepositoryItem repository)
     {
       string destination = Path.GetFullPath(
-        Path.Combine(rootPath, repository.Owner, repository.Name));
+        Path.Combine(rootPath, repository.Name));
       string rootPrefix = rootPath.TrimEnd(
         Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar) +
         Path.DirectorySeparatorChar;

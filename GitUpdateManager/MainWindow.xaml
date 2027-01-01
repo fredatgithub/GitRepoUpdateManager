@@ -204,7 +204,7 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
-                            <DataGridTextColumn Header="Dépôt" Binding="{Binding FullName}"
+                            <DataGridTextColumn Header="Dépôt" Binding="{Binding Name}"
                                 IsReadOnly="True" MinWidth="180" Width="Auto" />
                             <DataGridTextColumn Header="Visibilité" Binding="{Binding Visibility}"
                                 IsReadOnly="True" Width="Auto" />
