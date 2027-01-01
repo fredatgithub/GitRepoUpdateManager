@@ -163,12 +163,18 @@
   <data name="UpdateForksTooltip" xml:space="preserve"><value>Avec un clone local, récupère upstream, fusionne puis pousse sur GitHub. Sans clone local, demande à GitHub de synchroniser le fork.</value></data>
   <data name="UpdateColumn" xml:space="preserve"><value>À mettre à jour</value></data>
   <data name="ForkUpdateColumn" xml:space="preserve"><value>Mettre à jour upstream</value></data>
+  <data name="SelectForUpdate" xml:space="preserve"><value>Cocher « À mettre à jour »</value></data>
+  <data name="DeselectForUpdate" xml:space="preserve"><value>Décocher « À mettre à jour »</value></data>
+  <data name="SelectForUpstreamUpdate" xml:space="preserve"><value>Cocher « Mettre à jour upstream »</value></data>
+  <data name="DeselectForUpstreamUpdate" xml:space="preserve"><value>Décocher « Mettre à jour upstream »</value></data>
   <data name="UpstreamStatusCurrent" xml:space="preserve"><value>À jour</value></data>
   <data name="UpstreamStatusBehindFormat" xml:space="preserve"><value>En retard de {0} commit(s)</value></data>
   <data name="UpstreamStatusUnknown" xml:space="preserve"><value>État upstream inconnu</value></data>
   <data name="UpstreamCheckFailuresFormat" xml:space="preserve"><value>Vérification upstream impossible pour {0} fork(s) ; consultez le journal.</value></data>
   <data name="UpstreamCheckFailedFormat" xml:space="preserve"><value>Impossible de vérifier l’état upstream de {0} : {1}</value></data>
   <data name="CloneColumn" xml:space="preserve"><value>À cloner</value></data>
+  <data name="SelectForClone" xml:space="preserve"><value>Cocher « À cloner »</value></data>
+  <data name="DeselectForClone" xml:space="preserve"><value>Décocher « À cloner »</value></data>
   <data name="RepositoryColumn" xml:space="preserve"><value>Dépôt</value></data>
   <data name="VisibilityColumn" xml:space="preserve"><value>Visibilité</value></data>
   <data name="RepositorySizeColumn" xml:space="preserve"><value>Taille du dépôt (Ko)</value></data>

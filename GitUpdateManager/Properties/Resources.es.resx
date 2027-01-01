@@ -53,12 +53,18 @@
   <data name="UpdateForksTooltip" xml:space="preserve"><value>Con un clon local, obtiene upstream, fusiona y envía a GitHub. Sin clon local, solicita a GitHub que sincronice el fork.</value></data>
   <data name="UpdateColumn" xml:space="preserve"><value>Actualizar</value></data>
   <data name="ForkUpdateColumn" xml:space="preserve"><value>Actualizar desde upstream</value></data>
+  <data name="SelectForUpdate" xml:space="preserve"><value>Marcar « Actualizar »</value></data>
+  <data name="DeselectForUpdate" xml:space="preserve"><value>Desmarcar « Actualizar »</value></data>
+  <data name="SelectForUpstreamUpdate" xml:space="preserve"><value>Marcar « Actualizar desde upstream »</value></data>
+  <data name="DeselectForUpstreamUpdate" xml:space="preserve"><value>Desmarcar « Actualizar desde upstream »</value></data>
   <data name="UpstreamStatusCurrent" xml:space="preserve"><value>Al día</value></data>
   <data name="UpstreamStatusBehindFormat" xml:space="preserve"><value>Retrasado {0} commit(s)</value></data>
   <data name="UpstreamStatusUnknown" xml:space="preserve"><value>Estado upstream desconocido</value></data>
   <data name="UpstreamCheckFailuresFormat" xml:space="preserve"><value>No se pudo comprobar upstream para {0} fork(s); consulte el registro.</value></data>
   <data name="UpstreamCheckFailedFormat" xml:space="preserve"><value>No se pudo comprobar el estado upstream de {0}: {1}</value></data>
   <data name="CloneColumn" xml:space="preserve"><value>Clonar</value></data>
+  <data name="SelectForClone" xml:space="preserve"><value>Marcar « Clonar »</value></data>
+  <data name="DeselectForClone" xml:space="preserve"><value>Desmarcar « Clonar »</value></data>
   <data name="RepositoryColumn" xml:space="preserve"><value>Repositorio</value></data>
   <data name="VisibilityColumn" xml:space="preserve"><value>Visibilidad</value></data>
   <data name="RepositorySizeColumn" xml:space="preserve"><value>Tamaño del repositorio (KB)</value></data>

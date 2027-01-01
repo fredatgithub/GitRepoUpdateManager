@@ -11,6 +11,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Media;
@@ -19,10 +20,26 @@ namespace GitUpdateManager
 {
   public partial class MainWindow : Window
   {
+    private enum RepositorySelectionAction
+    {
+      SelectUpdate,
+      DeselectUpdate,
+      SelectUpstreamUpdate,
+      DeselectUpstreamUpdate,
+      SelectClone,
+      DeselectClone
+    }
+
     private readonly System.Collections.ObjectModel.ObservableCollection<RepositoryItem>
       _repositories =
         new System.Collections.ObjectModel.ObservableCollection<RepositoryItem>();
     private readonly ICollectionView _repositoryView;
+    private MenuItem _selectUpdateMenuItem;
+    private MenuItem _deselectUpdateMenuItem;
+    private MenuItem _selectUpstreamUpdateMenuItem;
+    private MenuItem _deselectUpstreamUpdateMenuItem;
+    private MenuItem _selectCloneMenuItem;
+    private MenuItem _deselectCloneMenuItem;
     private readonly string _logFilePath = Path.Combine(
       AppDomain.CurrentDomain.BaseDirectory,
       "LogGitRepoUpdateManager-" +
@@ -36,6 +53,7 @@ namespace GitUpdateManager
     public MainWindow()
     {
       InitializeComponent();
+      InitializeRepositoryContextMenu();
       _windowTitleWithoutRepositoryCount =
         Title + " - v" + typeof(MainWindow).Assembly.GetName().Version;
       Title = _windowTitleWithoutRepositoryCount;
@@ -141,6 +159,14 @@ namespace GitUpdateManager
       RepositoriesGrid.Columns[4].Header = UiText.Get("VisibilityColumn");
       RepositoriesGrid.Columns[5].Header = UiText.Get("RepositorySizeColumn");
       RepositoriesGrid.Columns[6].Header = UiText.Get("LocalPathColumn");
+      _selectUpdateMenuItem.Header = UiText.Get("SelectForUpdate");
+      _deselectUpdateMenuItem.Header = UiText.Get("DeselectForUpdate");
+      _selectUpstreamUpdateMenuItem.Header =
+        UiText.Get("SelectForUpstreamUpdate");
+      _deselectUpstreamUpdateMenuItem.Header =
+        UiText.Get("DeselectForUpstreamUpdate");
+      _selectCloneMenuItem.Header = UiText.Get("SelectForClone");
+      _deselectCloneMenuItem.Header = UiText.Get("DeselectForClone");
       RefreshRepositoriesButton.Content = UiText.Get("Refresh");
       UpdateForksButton.Content = UiText.Get("UpdateForksSelected");
       UpdateForksButton.ToolTip = UiText.Get("UpdateForksTooltip");
@@ -148,6 +174,84 @@ namespace GitUpdateManager
       UpdateRepositoriesButton.Content = UiText.Get("UpdateSelected");
       UpdateRepositoryCount();
       StatusText.Text = String.Empty;
+    }
+
+    private void InitializeRepositoryContextMenu()
+    {
+      _selectUpdateMenuItem =
+        CreateRepositorySelectionMenuItem(RepositorySelectionAction.SelectUpdate);
+      _deselectUpdateMenuItem =
+        CreateRepositorySelectionMenuItem(RepositorySelectionAction.DeselectUpdate);
+      _selectUpstreamUpdateMenuItem =
+        CreateRepositorySelectionMenuItem(
+          RepositorySelectionAction.SelectUpstreamUpdate);
+      _deselectUpstreamUpdateMenuItem =
+        CreateRepositorySelectionMenuItem(
+          RepositorySelectionAction.DeselectUpstreamUpdate);
+      _selectCloneMenuItem =
+        CreateRepositorySelectionMenuItem(RepositorySelectionAction.SelectClone);
+      _deselectCloneMenuItem =
+        CreateRepositorySelectionMenuItem(RepositorySelectionAction.DeselectClone);
+
+      ContextMenu contextMenu = new ContextMenu();
+      contextMenu.Items.Add(_selectUpdateMenuItem);
+      contextMenu.Items.Add(_deselectUpdateMenuItem);
+      contextMenu.Items.Add(new Separator());
+      contextMenu.Items.Add(_selectUpstreamUpdateMenuItem);
+      contextMenu.Items.Add(_deselectUpstreamUpdateMenuItem);
+      contextMenu.Items.Add(new Separator());
+      contextMenu.Items.Add(_selectCloneMenuItem);
+      contextMenu.Items.Add(_deselectCloneMenuItem);
+      RepositoriesGrid.ContextMenu = contextMenu;
+    }
+
+    private MenuItem CreateRepositorySelectionMenuItem(
+      RepositorySelectionAction action)
+    {
+      MenuItem menuItem = new MenuItem { Tag = action };
+      menuItem.Click += RepositorySelectionMenuItemClick;
+      return menuItem;
+    }
+
+    private void RepositorySelectionMenuItemClick(
+      object sender, RoutedEventArgs e)
+    {
+      RepositorySelectionAction action =
+        (RepositorySelectionAction)((MenuItem)sender).Tag;
+      foreach (RepositoryItem repository in
+        RepositoriesGrid.SelectedItems.Cast<RepositoryItem>())
+      {
+        switch (action)
+        {
+          case RepositorySelectionAction.SelectUpdate:
+            if (repository.CanUpdate && !repository.UpdateSucceeded)
+            {
+              repository.UpdateSelected = true;
+            }
+            break;
+          case RepositorySelectionAction.DeselectUpdate:
+            repository.UpdateSelected = false;
+            break;
+          case RepositorySelectionAction.SelectUpstreamUpdate:
+            if (repository.CanUpdateFork)
+            {
+              repository.ForkUpdateSelected = true;
+            }
+            break;
+          case RepositorySelectionAction.DeselectUpstreamUpdate:
+            repository.ForkUpdateSelected = false;
+            break;
+          case RepositorySelectionAction.SelectClone:
+            if (repository.CanClone)
+            {
+              repository.CloneSelected = true;
+            }
+            break;
+          case RepositorySelectionAction.DeselectClone:
+            repository.CloneSelected = false;
+            break;
+        }
+      }
     }
 
     private void WriteLog(string message, bool isError = false)
