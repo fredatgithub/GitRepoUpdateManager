@@ -881,6 +881,7 @@ namespace GitUpdateManager
                   {
                     await RunGitAsync("pull --ff-only", destination, _token);
                   }
+                  repository.UpdateSelected = false;
                   repository.UpdateSucceeded = true;
                 }
                 completed++;
