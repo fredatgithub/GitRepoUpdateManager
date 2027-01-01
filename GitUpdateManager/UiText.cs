@@ -15,8 +15,7 @@ namespace GitUpdateManager
 
     public static bool IsSupportedLanguage(string language)
     {
-      return language == "fr" || language == "en" ||
-        language == "es" || language == "de";
+      return language == "fr" || language == "en" || language == "es" || language == "de";
     }
 
     public static void SetLanguage(string language)
@@ -25,18 +24,14 @@ namespace GitUpdateManager
       {
         throw new ArgumentException("Unsupported UI language.", nameof(language));
       }
+
       _culture = CultureInfo.GetCultureInfo(language);
     }
 
     public static string Get(string key)
     {
       string value = Properties.Resources.ResourceManager.GetString(key, _culture);
-      if (value == null)
-      {
-        throw new MissingManifestResourceException(
-          "Missing UI resource: " + key + " (" + _culture.Name + ").");
-      }
-      return value;
+      return value == null ? throw new MissingManifestResourceException("Missing UI resource: " + key + " (" + _culture.Name + ").") : value;
     }
 
     public static string Format(string key, params object[] arguments)
