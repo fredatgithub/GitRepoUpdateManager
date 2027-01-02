@@ -31,7 +31,7 @@ namespace GitUpdateManager
     public static string Get(string key)
     {
       string value = Properties.Resources.ResourceManager.GetString(key, _culture);
-      return value == null ? throw new MissingManifestResourceException("Missing UI resource: " + key + " (" + _culture.Name + ").") : value;
+      return value ?? throw new MissingManifestResourceException("Missing UI resource: " + key + " (" + _culture.Name + ").");
     }
 
     public static string Format(string key, params object[] arguments)
