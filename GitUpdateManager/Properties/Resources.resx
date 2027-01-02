@@ -241,4 +241,5 @@
   <data name="GitHubRepositoriesInvalid" xml:space="preserve"><value>La réponse de GitHub ne contient pas une liste de dépôts valide.</value></data>
   <data name="GitHubRepositoryIncomplete" xml:space="preserve"><value>La réponse de GitHub contient un dépôt incomplet.</value></data>
   <data name="PleaseWait" xml:space="preserve"><value>Veuillez patienter</value></data>
+  <data name="StartupLoadingMessage" xml:space="preserve"><value>Veuillez patienter pendant le chargement de l'application</value></data>
 </root>

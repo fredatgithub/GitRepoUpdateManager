@@ -131,4 +131,5 @@
   <data name="GitHubRepositoriesInvalid" xml:space="preserve"><value>GitHub did not return a valid repository list.</value></data>
   <data name="GitHubRepositoryIncomplete" xml:space="preserve"><value>GitHub returned an incomplete repository.</value></data>
   <data name="PleaseWait" xml:space="preserve"><value>Please wait</value></data>
+  <data name="StartupLoadingMessage" xml:space="preserve"><value>Please wait while the application loads</value></data>
 </root>

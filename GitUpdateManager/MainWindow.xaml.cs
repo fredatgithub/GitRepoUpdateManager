@@ -49,9 +49,16 @@ namespace GitUpdateManager
     private string _token;
     private bool _initializingLanguage = true;
     private bool _logFileWriteErrorReported;
+    private readonly WaitingWindow _startupLoadingWindow;
 
     public MainWindow()
+      : this(null)
     {
+    }
+
+    internal MainWindow(WaitingWindow startupLoadingWindow)
+    {
+      _startupLoadingWindow = startupLoadingWindow;
       InitializeComponent();
       InitializeRepositoryContextMenu();
       _windowTitleWithoutRepositoryCount =
@@ -451,9 +458,19 @@ namespace GitUpdateManager
 
     private async void MainWindowLoaded(object sender, RoutedEventArgs e)
     {
-      if (!String.IsNullOrWhiteSpace(_token))
+      try
       {
-        await TestTokenAsync(_token);
+        if (!String.IsNullOrWhiteSpace(_token))
+        {
+          await TestTokenAsync(_token, _startupLoadingWindow == null);
+        }
+      }
+      finally
+      {
+        if (_startupLoadingWindow != null && _startupLoadingWindow.IsVisible)
+        {
+          _startupLoadingWindow.Close();
+        }
       }
     }
 
@@ -570,23 +587,29 @@ namespace GitUpdateManager
       await TestTokenAsync(token);
     }
 
-    private async Task TestTokenAsync(string token)
+    private async Task TestTokenAsync(string token, bool showWaitingWindow = true)
     {
       ResetTokenTestStatus();
       string operation = UiText.Get("LogTokenTestOperation");
       WriteLog(UiText.Format("LogOperationStartedFormat", operation));
       try
       {
-        await RunWithWaitingAsync(
-          UiText.Get("TokenTestWait"),
-          async delegate
+        Func<Task> testToken = async delegate
+        {
+          using (GitHubRepositoryClient client =
+            new GitHubRepositoryClient(token))
           {
-            using (GitHubRepositoryClient client =
-              new GitHubRepositoryClient(token))
-            {
-              await client.TestTokenAsync();
-            }
-          });
+            await client.TestTokenAsync();
+          }
+        };
+        if (showWaitingWindow)
+        {
+          await RunWithWaitingAsync(UiText.Get("TokenTestWait"), testToken);
+        }
+        else
+        {
+          await testToken();
+        }
         TestTokenButton.Background = Brushes.ForestGreen;
         TestTokenButton.Foreground = Brushes.White;
         StatusText.Text = UiText.Get("TokenValidStatus");
