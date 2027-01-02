@@ -159,9 +159,7 @@ namespace GitUpdateManager
       RepositoryFilterBox.ToolTip = UiText.Get("RepositoryFilterHint");
       FilterRepositoriesButton.Content = UiText.Get("RepositoryFilterButton");
       ClearRepositoryFilterButton.Content = UiText.Get("ClearRepositoryFilterButton");
-      RepositoriesGrid.Columns[0].Header = UiText.Get("UpdateColumn");
-      RepositoriesGrid.Columns[1].Header = UiText.Get("ForkUpdateColumn");
-      RepositoriesGrid.Columns[2].Header = UiText.Get("CloneColumn");
+      UpdateSelectionColumnHeaders();
       RepositoriesGrid.Columns[3].Header = UiText.Get("RepositoryColumn");
       RepositoriesGrid.Columns[4].Header = UiText.Get("VisibilityColumn");
       RepositoriesGrid.Columns[5].Header = UiText.Get("RepositorySizeColumn");
@@ -374,6 +372,7 @@ namespace GitUpdateManager
       }
 
       UpdateRepositoryCount();
+      UpdateSelectionColumnHeaders();
       UpdateRepositoryActionButtons();
     }
 
@@ -391,7 +390,32 @@ namespace GitUpdateManager
     private void RepositoryPropertyChanged(
       object sender, PropertyChangedEventArgs e)
     {
+      if (e.PropertyName == nameof(RepositoryItem.UpdateSelected) ||
+          e.PropertyName == nameof(RepositoryItem.ForkUpdateSelected) ||
+          e.PropertyName == nameof(RepositoryItem.CloneSelected))
+      {
+        UpdateSelectionColumnHeaders();
+      }
       UpdateRepositoryActionButtons();
+    }
+
+    private void UpdateSelectionColumnHeaders()
+    {
+      RepositoriesGrid.Columns[0].Header = String.Format(
+        UiText.Culture,
+        "{0} ({1})",
+        UiText.Get("UpdateColumn"),
+        _repositories.Count(repository => repository.UpdateSelected));
+      RepositoriesGrid.Columns[1].Header = String.Format(
+        UiText.Culture,
+        "{0} ({1})",
+        UiText.Get("ForkUpdateColumn"),
+        _repositories.Count(repository => repository.ForkUpdateSelected));
+      RepositoriesGrid.Columns[2].Header = String.Format(
+        UiText.Culture,
+        "{0} ({1})",
+        UiText.Get("CloneColumn"),
+        _repositories.Count(repository => repository.CloneSelected));
     }
 
     private void UpdateRepositoryActionButtons()
