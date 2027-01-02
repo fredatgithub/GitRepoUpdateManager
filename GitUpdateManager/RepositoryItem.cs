@@ -11,7 +11,7 @@ namespace GitUpdateManager
   {
     private bool _updateSelected;
     private bool _cloneSelected;
-    private bool _updateSucceeded;
+    private DateTime? _lastUpdateSucceededAtUtc;
     private bool _canUpdate;
     private bool _canClone;
     private bool _forkUpdateSelected;
@@ -139,25 +139,36 @@ namespace GitUpdateManager
         {
           _updateSelected = value;
           OnPropertyChanged();
-          if (!value)
-          {
-            UpdateSucceeded = false;
-          }
         }
       }
     }
 
     [DataMember]
-    public bool UpdateSucceeded
+    public DateTime? LastUpdateSucceededAtUtc
     {
-      get { return _updateSucceeded; }
+      get { return _lastUpdateSucceededAtUtc; }
       set
       {
-        if (_updateSucceeded != value)
+        if (_lastUpdateSucceededAtUtc != value)
         {
-          _updateSucceeded = value;
-          OnPropertyChanged();
+          _lastUpdateSucceededAtUtc = value;
+          OnPropertyChanged(nameof(UpdateSucceeded));
         }
+      }
+    }
+
+    [IgnoreDataMember]
+    [System.Xml.Serialization.XmlIgnore]
+    public bool UpdateSucceeded
+    {
+      get
+      {
+        return _lastUpdateSucceededAtUtc.HasValue &&
+          _lastUpdateSucceededAtUtc.Value.ToLocalTime().Date == DateTime.Today;
+      }
+      set
+      {
+        LastUpdateSucceededAtUtc = value ? DateTime.UtcNow : (DateTime?)null;
       }
     }
 
@@ -233,10 +244,6 @@ namespace GitUpdateManager
       if (!CanUpdate && UpdateSelected)
       {
         UpdateSelected = false;
-      }
-      if (!CanUpdate)
-      {
-        UpdateSucceeded = false;
       }
     }
 
