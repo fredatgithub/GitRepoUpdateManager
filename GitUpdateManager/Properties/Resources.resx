@@ -213,6 +213,7 @@
   <data name="CloneRepositoriesWait" xml:space="preserve"><value>Clonage des dépôts sélectionnés…</value></data>
   <data name="UpdateRepositoriesWait" xml:space="preserve"><value>Mise à jour des dépôts sélectionnés…</value></data>
   <data name="UpdateForksWait" xml:space="preserve"><value>Synchronisation des forks sélectionnés avec leur dépôt parent…</value></data>
+  <data name="RepositoryProgressFormat" xml:space="preserve"><value>Dépôt {0}/{1} : {2}</value></data>
   <data name="CloneDestinationExistsFormat" xml:space="preserve"><value>Le chemin de destination existe déjà : {0}</value></data>
   <data name="LocalRepositoryMissingFormat" xml:space="preserve"><value>Le dépôt local est introuvable : {0}</value></data>
   <data name="OperationStatusFormat" xml:space="preserve"><value>{0} {1} {2}.</value></data>

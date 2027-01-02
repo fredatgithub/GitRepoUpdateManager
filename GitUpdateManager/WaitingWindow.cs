@@ -5,6 +5,9 @@ namespace GitUpdateManager
 {
   internal sealed class WaitingWindow : Window
   {
+    private readonly TextBlock _progressText;
+    private readonly ProgressBar _progressBar;
+
     public WaitingWindow(string message)
     {
       Title = UiText.Get("PleaseWait");
@@ -22,12 +25,30 @@ namespace GitUpdateManager
         TextWrapping = TextWrapping.Wrap,
         Margin = new Thickness(0, 0, 0, 14)
       });
-      content.Children.Add(new ProgressBar
+      _progressText = new TextBlock
+      {
+        Margin = new Thickness(0, 0, 0, 10),
+        TextWrapping = TextWrapping.Wrap,
+        Visibility = Visibility.Collapsed
+      };
+      content.Children.Add(_progressText);
+      _progressBar = new ProgressBar
       {
         IsIndeterminate = true,
         Height = 18
-      });
+      };
+      content.Children.Add(_progressBar);
       Content = content;
+    }
+
+    public void UpdateProgress(int current, int total, string repositoryName)
+    {
+      _progressText.Text = UiText.Format(
+        "RepositoryProgressFormat", current, total, repositoryName);
+      _progressText.Visibility = Visibility.Visible;
+      _progressBar.IsIndeterminate = false;
+      _progressBar.Maximum = total;
+      _progressBar.Value = current;
     }
   }
 }

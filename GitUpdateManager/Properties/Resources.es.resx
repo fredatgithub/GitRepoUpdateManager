@@ -103,6 +103,7 @@
   <data name="CloneRepositoriesWait" xml:space="preserve"><value>Clonando los repositorios seleccionados...</value></data>
   <data name="UpdateRepositoriesWait" xml:space="preserve"><value>Actualizando los repositorios seleccionados...</value></data>
   <data name="UpdateForksWait" xml:space="preserve"><value>Sincronizando los forks seleccionados con sus repositorios principales...</value></data>
+  <data name="RepositoryProgressFormat" xml:space="preserve"><value>Repositorio {0}/{1}: {2}</value></data>
   <data name="CloneDestinationExistsFormat" xml:space="preserve"><value>La ruta de destino ya existe: {0}</value></data>
   <data name="LocalRepositoryMissingFormat" xml:space="preserve"><value>No se encuentra el repositorio local: {0}</value></data>
   <data name="OperationStatusFormat" xml:space="preserve"><value>{0} {1} {2}.</value></data>

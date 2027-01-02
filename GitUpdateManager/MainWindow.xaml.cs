@@ -604,7 +604,9 @@ namespace GitUpdateManager
         };
         if (showWaitingWindow)
         {
-          await RunWithWaitingAsync(UiText.Get("TokenTestWait"), testToken);
+          await RunWithWaitingAsync(
+            UiText.Get("TokenTestWait"),
+            delegate(WaitingWindow waitingWindow) { return testToken(); });
         }
         else
         {
@@ -664,7 +666,7 @@ namespace GitUpdateManager
       {
         await RunWithWaitingAsync(
           UiText.Get("LoadRepositoriesWait"),
-          async delegate
+          async delegate(WaitingWindow waitingWindow)
           {
             List<RepositoryItem> loadedRepositories;
             using (GitHubRepositoryClient client =
@@ -910,10 +912,13 @@ namespace GitUpdateManager
             updateForks
               ? UiText.Get("UpdateForksWait")
               : UiText.Get("UpdateRepositoriesWait"),
-          async delegate
+          async delegate(WaitingWindow waitingWindow)
           {
-            foreach (RepositoryItem repository in selected)
+            for (int index = 0; index < selected.Count; index++)
             {
+              RepositoryItem repository = selected[index];
+              waitingWindow.UpdateProgress(
+                index + 1, selected.Count, repository.FullName);
               string destination;
               try
               {
@@ -1257,14 +1262,15 @@ namespace GitUpdateManager
       return quoted.ToString();
     }
 
-    private async Task RunWithWaitingAsync(string message, Func<Task> operation)
+    private async Task RunWithWaitingAsync(
+      string message, Func<WaitingWindow, Task> operation)
     {
       WaitingWindow waitingWindow = new WaitingWindow(message) { Owner = this };
       IsEnabled = false;
       try
       {
         waitingWindow.Show();
-        await operation();
+        await operation(waitingWindow);
       }
       finally
       {
