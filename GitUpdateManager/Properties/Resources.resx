@@ -175,6 +175,8 @@
   <data name="CloneColumn" xml:space="preserve"><value>À cloner</value></data>
   <data name="SelectForClone" xml:space="preserve"><value>Cocher « À cloner »</value></data>
   <data name="DeselectForClone" xml:space="preserve"><value>Décocher « À cloner »</value></data>
+  <data name="SelectAllButton" xml:space="preserve"><value>Tout cocher</value></data>
+  <data name="DeselectAllButton" xml:space="preserve"><value>Tout décocher</value></data>
   <data name="RepositoryColumn" xml:space="preserve"><value>Dépôt</value></data>
   <data name="VisibilityColumn" xml:space="preserve"><value>Visibilité</value></data>
   <data name="RepositorySizeColumn" xml:space="preserve"><value>Taille du dépôt (Ko)</value></data>

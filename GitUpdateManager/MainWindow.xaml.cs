@@ -40,6 +40,8 @@ namespace GitUpdateManager
     private MenuItem _deselectUpstreamUpdateMenuItem;
     private MenuItem _selectCloneMenuItem;
     private MenuItem _deselectCloneMenuItem;
+    private readonly TextBlock[] _selectionColumnLabels = new TextBlock[3];
+    private readonly Button[] _selectionColumnButtons = new Button[3];
     private readonly string _logFilePath = Path.Combine(
       AppDomain.CurrentDomain.BaseDirectory,
       "LogGitRepoUpdateManager-" +
@@ -59,6 +61,7 @@ namespace GitUpdateManager
     {
       _startupLoadingWindow = startupLoadingWindow;
       InitializeComponent();
+      InitializeSelectionColumnHeaders();
       InitializeRepositoryContextMenu();
       _windowTitleWithoutRepositoryCount =
         Title + " - v" + typeof(MainWindow).Assembly.GetName().Version;
@@ -87,10 +90,12 @@ namespace GitUpdateManager
         {
           _repositories.Add(repository);
         }
+
         if (!RepositoryCacheStore.Exists && cachedRepositories.Count > 0)
         {
           RepositoryCacheStore.Save(cachedRepositories);
         }
+
         UpdateLocalPaths();
 
         _token = RepositorySettingsStore.LoadToken();
@@ -103,8 +108,7 @@ namespace GitUpdateManager
       {
         WriteLog(
           UiText.Format("SettingsLoadErrorFormat", exception.Message), true);
-        MessageBox.Show(
-          this,
+        MessageBox.Show(this,
           UiText.Format("SettingsLoadErrorFormat", exception.Message),
           UiText.Get("SettingsLoadErrorTitle"),
           MessageBoxButton.OK,
@@ -258,6 +262,80 @@ namespace GitUpdateManager
       }
     }
 
+    private void InitializeSelectionColumnHeaders()
+    {
+      RepositorySelectionAction[] actions =
+      {
+        RepositorySelectionAction.SelectUpdate,
+        RepositorySelectionAction.SelectUpstreamUpdate,
+        RepositorySelectionAction.SelectClone
+      };
+
+      for (int index = 0; index < actions.Length; index++)
+      {
+        StackPanel header = new StackPanel();
+        _selectionColumnButtons[index] = new Button
+        {
+          Tag = actions[index],
+          Padding = new Thickness(4, 1, 4, 1),
+          HorizontalAlignment = HorizontalAlignment.Left
+        };
+        _selectionColumnButtons[index].Click += ToggleAllRepositoriesClick;
+        _selectionColumnLabels[index] = new TextBlock
+        {
+          Margin = new Thickness(0, 3, 0, 0)
+        };
+        header.Children.Add(_selectionColumnButtons[index]);
+        header.Children.Add(_selectionColumnLabels[index]);
+        RepositoriesGrid.Columns[index].Header = header;
+      }
+    }
+
+    private void ToggleAllRepositoriesClick(object sender, RoutedEventArgs e)
+    {
+      RepositorySelectionAction action =
+        (RepositorySelectionAction)((Button)sender).Tag;
+      List<RepositoryItem> eligibleRepositories;
+      Func<RepositoryItem, bool> isSelected;
+      Action<RepositoryItem, bool> setSelected;
+
+      switch (action)
+      {
+        case RepositorySelectionAction.SelectUpdate:
+          eligibleRepositories = _repositories
+            .Where(repository => repository.CanUpdate &&
+              !repository.UpdateSucceeded).ToList();
+          isSelected = repository => repository.UpdateSelected;
+          setSelected = (repository, selected) =>
+            repository.UpdateSelected = selected;
+          break;
+        case RepositorySelectionAction.SelectUpstreamUpdate:
+          eligibleRepositories = _repositories
+            .Where(repository => repository.CanUpdateFork).ToList();
+          isSelected = repository => repository.ForkUpdateSelected;
+          setSelected = (repository, selected) =>
+            repository.ForkUpdateSelected = selected;
+          break;
+        case RepositorySelectionAction.SelectClone:
+          eligibleRepositories = _repositories
+            .Where(repository => repository.CanClone).ToList();
+          isSelected = repository => repository.CloneSelected;
+          setSelected = (repository, selected) =>
+            repository.CloneSelected = selected;
+          break;
+        default:
+          throw new InvalidOperationException(
+            "Unsupported repository selection action.");
+      }
+
+      bool selectAll = eligibleRepositories.Any(repository =>
+        !isSelected(repository));
+      foreach (RepositoryItem repository in eligibleRepositories)
+      {
+        setSelected(repository, selectAll);
+      }
+    }
+
     private void WriteLog(string message, bool isError = false)
     {
       string level = UiText.Get(isError ? "LogLevelError" : "LogLevelInfo");
@@ -391,7 +469,11 @@ namespace GitUpdateManager
     {
       if (e.PropertyName == nameof(RepositoryItem.UpdateSelected) ||
           e.PropertyName == nameof(RepositoryItem.ForkUpdateSelected) ||
-          e.PropertyName == nameof(RepositoryItem.CloneSelected))
+          e.PropertyName == nameof(RepositoryItem.CloneSelected) ||
+          e.PropertyName == nameof(RepositoryItem.CanUpdate) ||
+          e.PropertyName == nameof(RepositoryItem.CanUpdateFork) ||
+          e.PropertyName == nameof(RepositoryItem.CanClone) ||
+          e.PropertyName == nameof(RepositoryItem.UpdateSucceeded))
       {
         UpdateSelectionColumnHeaders();
       }
@@ -400,21 +482,44 @@ namespace GitUpdateManager
 
     private void UpdateSelectionColumnHeaders()
     {
-      RepositoriesGrid.Columns[0].Header = String.Format(
+      UpdateSelectionColumnHeader(
+        0,
+        "UpdateColumn",
+        repository => repository.CanUpdate && !repository.UpdateSucceeded,
+        repository => repository.UpdateSelected);
+      UpdateSelectionColumnHeader(
+        1,
+        "ForkUpdateColumn",
+        repository => repository.CanUpdateFork,
+        repository => repository.ForkUpdateSelected);
+      UpdateSelectionColumnHeader(
+        2,
+        "CloneColumn",
+        repository => repository.CanClone,
+        repository => repository.CloneSelected);
+    }
+
+    private void UpdateSelectionColumnHeader(
+      int columnIndex,
+      string headerTextKey,
+      Func<RepositoryItem, bool> isEligible,
+      Func<RepositoryItem, bool> isSelected)
+    {
+      int selectedCount = _repositories.Count(isSelected);
+      List<RepositoryItem> eligibleRepositories =
+        _repositories.Where(isEligible).ToList();
+
+      _selectionColumnLabels[columnIndex].Text = String.Format(
         UiText.Culture,
         "{0} ({1})",
-        UiText.Get("UpdateColumn"),
-        _repositories.Count(repository => repository.UpdateSelected));
-      RepositoriesGrid.Columns[1].Header = String.Format(
-        UiText.Culture,
-        "{0} ({1})",
-        UiText.Get("ForkUpdateColumn"),
-        _repositories.Count(repository => repository.ForkUpdateSelected));
-      RepositoriesGrid.Columns[2].Header = String.Format(
-        UiText.Culture,
-        "{0} ({1})",
-        UiText.Get("CloneColumn"),
-        _repositories.Count(repository => repository.CloneSelected));
+        UiText.Get(headerTextKey),
+        selectedCount);
+      bool shouldSelectAll = eligibleRepositories.Count == 0 ||
+        eligibleRepositories.Any(repository => !isSelected(repository));
+      _selectionColumnButtons[columnIndex].Content =
+        UiText.Get(shouldSelectAll ? "SelectAllButton" : "DeselectAllButton");
+      _selectionColumnButtons[columnIndex].IsEnabled =
+        eligibleRepositories.Count > 0;
     }
 
     private void UpdateRepositoryActionButtons()

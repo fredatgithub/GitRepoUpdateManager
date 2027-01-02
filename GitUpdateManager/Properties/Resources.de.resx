@@ -65,6 +65,8 @@
   <data name="CloneColumn" xml:space="preserve"><value>Klonen</value></data>
   <data name="SelectForClone" xml:space="preserve"><value>„Klonen“ auswählen</value></data>
   <data name="DeselectForClone" xml:space="preserve"><value>„Klonen“ abwählen</value></data>
+  <data name="SelectAllButton" xml:space="preserve"><value>Alle auswählen</value></data>
+  <data name="DeselectAllButton" xml:space="preserve"><value>Alle abwählen</value></data>
   <data name="RepositoryColumn" xml:space="preserve"><value>Repository</value></data>
   <data name="VisibilityColumn" xml:space="preserve"><value>Sichtbarkeit</value></data>
   <data name="RepositorySizeColumn" xml:space="preserve"><value>Repositorygröße (KB)</value></data>
