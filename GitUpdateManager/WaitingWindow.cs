@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media;
 
 namespace GitUpdateManager
 {
@@ -41,7 +42,12 @@ namespace GitUpdateManager
       };
 
       content.Children.Add(_progressBar);
-      Content = content;
+      Content = new Border
+      {
+        BorderBrush = Brushes.Black,
+        BorderThickness = new Thickness(1),
+        Child = content
+      };
     }
 
     public void UpdateProgress(int current, int total, string repositoryName)
