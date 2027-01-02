@@ -51,8 +51,7 @@ namespace GitUpdateManager
     private bool _logFileWriteErrorReported;
     private readonly WaitingWindow _startupLoadingWindow;
 
-    public MainWindow()
-      : this(null)
+    public MainWindow() : this(null)
     {
     }
 
